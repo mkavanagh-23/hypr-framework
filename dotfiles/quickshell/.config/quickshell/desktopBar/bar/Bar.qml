@@ -10,7 +10,12 @@ Scope {
 
     // Create the panel window for the bar
     PanelWindow {
+      id: bar
+
       required property var modelData
+
+      // Space between the workspaces and the title, and between the tray and the right modules
+      readonly property int moduleGap: 36
 
       screen: modelData
 
@@ -44,7 +49,7 @@ Scope {
           HyprlandWorkspaces {}
         }
 
-        // Focused window title, centered in the space between the workspaces and the clock
+        // Focused window title, next to the workspaces and cut off before the clock
         WindowTitle {
           screen: modelData
 
@@ -52,11 +57,9 @@ Scope {
             left: leftModules.right
             right: centerModules.left
             verticalCenter: parent.verticalCenter
-            leftMargin: 20
+            leftMargin: bar.moduleGap
             rightMargin: 20
           }
-
-          horizontalAlignment: Text.AlignHCenter
         }
 
         // Center Modules
@@ -72,17 +75,12 @@ Scope {
           Clock {}
         }
 
-        // Tray, centered in the space between the clock and the right modules
-        Item {
+        // Tray, next to the right modules
+        Tray {
           anchors {
-            left: centerModules.right
             right: rightModules.left
-            top: parent.top
-            bottom: parent.bottom
-          }
-
-          Tray {
-            anchors.centerIn: parent
+            verticalCenter: parent.verticalCenter
+            rightMargin: bar.moduleGap
           }
         }
 
