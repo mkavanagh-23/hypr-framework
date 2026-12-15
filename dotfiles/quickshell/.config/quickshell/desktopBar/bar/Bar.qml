@@ -30,6 +30,8 @@ Scope {
 
         // Left modules
         RowLayout {
+          id: leftModules
+
           anchors {
             left: parent.left
             verticalCenter: parent.verticalCenter
@@ -42,8 +44,25 @@ Scope {
           HyprlandWorkspaces {}
         }
 
+        // Focused window title, centered in the space between the workspaces and the clock
+        WindowTitle {
+          screen: modelData
+
+          anchors {
+            left: leftModules.right
+            right: centerModules.left
+            verticalCenter: parent.verticalCenter
+            leftMargin: 20
+            rightMargin: 20
+          }
+
+          horizontalAlignment: Text.AlignHCenter
+        }
+
         // Center Modules
         RowLayout {
+          id: centerModules
+
           anchors {
             centerIn: parent
           }
@@ -53,8 +72,24 @@ Scope {
           Clock {}
         }
 
+        // Tray, centered in the space between the clock and the right modules
+        Item {
+          anchors {
+            left: centerModules.right
+            right: rightModules.left
+            top: parent.top
+            bottom: parent.bottom
+          }
+
+          Tray {
+            anchors.centerIn: parent
+          }
+        }
+
         //Right Modules
         RowLayout {
+          id: rightModules
+
           anchors {
             right: parent.right
             verticalCenter: parent.verticalCenter
