@@ -23,7 +23,7 @@ exec(m .. "D", "discord")
 exec(m .. "SHIFT + T", "$HOME/.scripts/gh-new-repo.sh")
 exec("Print", "grimshot --notify savecopy screen", { locked = true })
 exec("SHIFT + Print", "grimshot --notify savecopy anything", { locked = true })
-exec(m .. "SHIFT + P", "grimshot --notify savecopy screen")
+exec(m .. "SHIFT + P", "grimshot --notify savecopy area")
 exec(m .. "P", "grimshot --notify savecopy anything")
 exec(m .. "SHIFT + H", "killall qs || qs -c desktopBar")
 --local shaders = { "none", "dark", "crt", "chromatic", "drugs", "retro", "vhs1", "vhs2", "vhs3" }

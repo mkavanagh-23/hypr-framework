@@ -16,5 +16,5 @@ hl.env("CLUTTER_BACKEND", "wayland")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1")
 
-hl.env("XDG_SCREENSHOTS_DIR", "$HOME/Pictures/Screenshots")
+hl.env("XDG_SCREENSHOTS_DIR", os.getenv("HOME") .. "/Pictures/Screenshots")
 hl.env("TERMINAL", "ghostty")
