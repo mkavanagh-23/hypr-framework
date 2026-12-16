@@ -2,7 +2,10 @@
 window-decoration = false
 
 theme = oldworld
-background-opacity = 0.7
+# Matches the quickshell bar background (#8A161617, 0x8A/255)
+background-opacity = 0.5412
+# Ghostty applies opacity in linear light, which renders the theme's #161617 slightly too bright
+background = #141415
 window-padding-x = 4,2
 
 mouse-hide-while-typing = true

@@ -20,6 +20,8 @@ end
 for _, namespace in ipairs({ "waybar", "quickshell" }) do
     hl.layer_rule({ match = { namespace = namespace }, blur = true, ignore_alpha = 0, blur_popups = true })
 end
+-- Use the same cached wallpaper blur as tiled windows, so the bar blends into ghostty
+hl.layer_rule({ match = { namespace = "quickshell" }, xray = true })
 hl.layer_rule({ match = { namespace = "rofi" }, blur = true, ignore_alpha = 0.1, dim_around = true })
 hl.layer_rule({ match = { namespace = "notifications" }, blur = true, ignore_alpha = 0 })
 hl.layer_rule({ match = { namespace = "zen" }, blur_popups = true })
