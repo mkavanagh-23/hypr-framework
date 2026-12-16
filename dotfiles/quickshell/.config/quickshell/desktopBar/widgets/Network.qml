@@ -3,12 +3,28 @@ import Quickshell.Io
 import QtQuick
 
 Item {
+  id: root
+
   implicitWidth: networkText.implicitWidth
   implicitHeight: networkText.implicitHeight
 
   property string connectionType: "disconnected"
   property string connectionName: ""
+  property string deviceName: ""
   property int wifiSignal: 0
+  property string ssid: ""
+
+  // Shown in the tooltip
+  property string localIp: ""
+  property string publicIp: ""
+
+  // Look up the IPs, keeping the previous ones on screen until the new ones arrive
+  function refreshIps() {
+    if (connectionType === "disconnected") return
+
+    localIpProc.running = true
+    publicIpProc.running = true
+  }
 
   // Get the connected network
   Process {
@@ -26,8 +42,9 @@ Item {
 
     stdout: StdioCollector {
       onStreamFinished: {
-        connectionType = "disconnected"
-        connectionName = ""
+        let newType = "disconnected"
+        let newName = ""
+        let newDevice = ""
 
         const lines = this.text.trim().split("\n")
 
@@ -48,12 +65,27 @@ Item {
           }
 
           if (type === "ethernet") {
-            connectionType = "ethernet"
-            connectionName = connection
-          } else if (type === "wifi" && connectionType !== "ethernet") {
-            connectionType = "wifi"
-            connectionName = connection
+            newType = "ethernet"
+            newName = connection
+            newDevice = device
+          } else if (type === "wifi" && newType !== "ethernet") {
+            newType = "wifi"
+            newName = connection
+            newDevice = device
           }
+        }
+
+        const changed = newDevice !== deviceName || newName !== connectionName
+
+        connectionType = newType
+        connectionName = newName
+        deviceName = newDevice
+
+        // The old IPs don't apply to the new connection
+        if (changed) {
+          localIp = ""
+          publicIp = ""
+          if (hover.hovered) refreshIps()
         }
       }
     }
@@ -67,7 +99,7 @@ Item {
       "nmcli",
       "-t",
       "-f",
-      "IN-USE,SIGNAL",
+      "IN-USE,SIGNAL,SSID",
       "device",
       "wifi"
     ]
@@ -77,6 +109,7 @@ Item {
     stdout: StdioCollector {
       onStreamFinished: {
         wifiSignal = 0
+        let newSsid = ""
 
         const lines = this.text.trim().split("\n")
 
@@ -85,10 +118,37 @@ Item {
 
           if (parts.length >= 2 && parts[0] === "*") {
             wifiSignal = parseInt(parts[1])
+            // nmcli escapes colons and backslashes
+            newSsid = parts.slice(2).join(":").replace(/\\(.)/g, "$1")
             break
           }
         }
+
+        ssid = newSsid
       }
+    }
+  }
+
+  // Get the local IP with its subnet, e.g. 192.168.1.2/24
+  Process {
+    id: localIpProc
+
+    command: ["nmcli", "-g", "IP4.ADDRESS", "device", "show", root.deviceName]
+
+    stdout: StdioCollector {
+      // Multiple addresses are separated by " | "
+      onStreamFinished: localIp = this.text.trim().split(" | ")[0] || "unavailable"
+    }
+  }
+
+  // Get the public IP, only when the tooltip is shown
+  Process {
+    id: publicIpProc
+
+    command: ["curl", "-4", "-sf", "--max-time", "5", "https://api.ipify.org"]
+
+    stdout: StdioCollector {
+      onStreamFinished: publicIp = this.text.trim() || "unavailable"
     }
   }
 
@@ -122,5 +182,27 @@ Item {
       return "󰤭"
     }
     color: "#cdd6f4"
+  }
+
+  HoverHandler {
+    id: hover
+
+    onHoveredChanged: {
+      if (hovered) root.refreshIps()
+    }
+  }
+
+  Tooltip {
+    target: root
+    visible: hover.hovered
+    text: {
+      if (root.connectionType === "disconnected") return "Disconnected"
+
+      const lines = []
+      if (root.connectionType === "wifi") lines.push("SSID: " + (root.ssid || "…"))
+      lines.push("Local IP: " + (root.localIp || "…"))
+      lines.push("Public IP: " + (root.publicIp || "…"))
+      return lines.join("\n")
+    }
   }
 }

@@ -24,20 +24,17 @@ PopupWindow {
   // Let the mouse pass through
   mask: Region {}
 
-  Rectangle {
+  PopupBox {
     anchors.fill: parent
     anchors.topMargin: tooltip.gap
-
-    radius: 8
-    color: "#E6161617"
-    border.width: 1
-    border.color: "#33cdd6f4"
 
     Text {
       id: label
 
       anchors.centerIn: parent
       text: tooltip.text
+      // Names from outside, such as SSIDs, must not be read as HTML
+      textFormat: Text.PlainText
       color: "#cdd6f4"
     }
   }
