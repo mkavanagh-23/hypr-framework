@@ -28,7 +28,7 @@ RowLayout {
         if (event.button === Qt.MiddleButton) {
           modelData.secondaryActivate()
         } else if (event.button === Qt.RightButton || modelData.onlyMenu) {
-          if (modelData.hasMenu) menu.open()
+          if (modelData.hasMenu) menu.opened = true
         } else {
           modelData.activate()
         }
@@ -39,7 +39,7 @@ RowLayout {
         source: trayItem.modelData.icon
       }
 
-      QsMenuAnchor {
+      TrayMenu {
         id: menu
 
         menu: trayItem.modelData.menu
@@ -48,6 +48,9 @@ RowLayout {
           item: trayItem
           edges: Edges.Bottom
           gravity: Edges.Bottom
+
+          // Same distance from the bar as the tooltips
+          margins.bottom: -16
         }
       }
 
