@@ -1,0 +1,9 @@
+/* Outer chrome (left menu + top bar): match quickshell bar #8A161617 */
+html, body, body.body--dark {
+  background: rgba(22, 22, 23, 0.54) !important;
+}
+/* Center page panel: darker, still translucent (Hyprland blur shows through) */
+.new-shell-page-container:not([data-corner-cut=true]),
+.new-shell-page-container[data-corner-cut=true]::before {
+  background: rgba(10, 10, 11, 0.72) !important;
+}
