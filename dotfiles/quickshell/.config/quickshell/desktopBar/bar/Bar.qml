@@ -75,13 +75,19 @@ Scope {
           Clock {}
         }
 
-        // Tray, next to the right modules
-        Tray {
+        // Now playing and the tray, next to the right modules.
+        // A layout, so the gaps close up when either one is hidden
+        RowLayout {
           anchors {
             right: rightModules.left
             verticalCenter: parent.verticalCenter
             rightMargin: bar.moduleGap
           }
+
+          spacing: bar.moduleGap
+
+          Media {}
+          Tray {}
         }
 
         //Right Modules
@@ -98,7 +104,9 @@ Scope {
           
           // right widgets go here
           Network {}
+          Microphone {}
           Volume {}
+          Brightness {}
           Battery {}
         }
       }
