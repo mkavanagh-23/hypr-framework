@@ -12,7 +12,7 @@
   // Choose the order of the modules
   "modules-left": ["hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
-  "modules-right": ["custom/updates", "custom/weather", "mpris", "tray", "custom/vpn", "network", "pulseaudio#microphone", "pulseaudio", "custom/bedroomlights", "idle_inhibitor"],
+  "modules-right": ["custom/weather", "mpris", "tray", "custom/vpn", "network", "pulseaudio#microphone", "pulseaudio", "custom/bedroomlights", "idle_inhibitor"],
   
   // Modules configuration
   "hyprland/workspaces": {
@@ -67,16 +67,6 @@
       "format": "{title}",
 //    "format": "{class}",
       "separate-outputs": true
-  },
-  "custom/updates": {
-    "format": "{}",
-    "exec": "~/.scripts/updates-status.sh",
-    "return-type": "json",
-    "signal": 8,
-    "interval": "once",
-    "on-click": "ghostty -e ~/.scripts/update.sh",
-    "tooltip": true,
-    "tooltip-markup": "pango"
   },
   "custom/weather": {
     "format": "{}",

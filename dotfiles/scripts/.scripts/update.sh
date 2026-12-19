@@ -1,35 +1,25 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Updates the system interactively. Opened in a terminal by the updates widget.
 
-# A script to trigger a full system update via paru
-# To be used alongside updates-status.sh as an 'on-click' exec
-# This script will reset the notification state and force a module refresh when complete
+# Have the bar check again, also when cancelled or when the terminal is closed
+trap 'qs -c desktopBar ipc call updates refresh >/dev/null 2>&1' EXIT
 
-export DISPLAY=:0
-export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u)/bus"
+heading() {
+  printf '\n\e[1;34m:: %s\e[0m\n\n' "$1"
+}
 
-post_update_script="$HOME/.scripts/update-timer.sh"
+failed=()
 
-# Set the title
-echo -ne "\033]0;System Update\007"
+heading "Updating pacman and AUR packages"
+paru -Syu --review --sudoloop || failed+=("paru")
 
-# Run paru interactively
-if paru -Syu --review --sudoloop; then
-  # Post update script
-  if [[ -x "$post_update_script" ]]; then
-    "$post_update_script"
-    echo -e "\n✅ Update Complete!"
-  else
-    echo -e "\n❌ Update Complete, but helper script not found or not executable."
-    notify-send -u critical "Updates" "Error: Helper script not found or not executable"
-  fi
+heading "Updating flatpaks"
+flatpak update || failed+=("flatpak")
+
+if ((${#failed[@]})); then
+  printf '\n\e[1;31mNot completed: %s\e[0m\n' "${failed[*]}"
 else
-  echo -e "\n❌ Update Failed or Cancelled."
-  notify-send -u critical "Updates" "Update cancelled or failed"
+  printf '\n\e[1;32mDone\e[0m\n'
 fi
 
-# Update flatpak apps
-flatpak update
-
-# Wait for keypress before exiting
-echo -e "\nPress any key to continue..."
-read -n 1 -s -r
+read -rsn1 -p "Press any key to close"

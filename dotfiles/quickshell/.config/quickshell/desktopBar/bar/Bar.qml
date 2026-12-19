@@ -103,6 +103,7 @@ Scope {
           spacing: 20
           
           // right widgets go here
+          Updates {}
           Weather {}
           Network {}
           Microphone {}
