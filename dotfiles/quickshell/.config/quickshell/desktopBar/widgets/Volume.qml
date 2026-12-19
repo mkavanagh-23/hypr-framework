@@ -47,10 +47,8 @@ Item {
       if (!root.audio) return
 
       // Undo the touchpad's natural scrolling, so swiping up always turns it up.
-      // Touchpads scroll in phases with pixel deltas; mouse wheels have neither
-      const touchpad = event.phase !== Qt.NoScrollPhase || event.pixelDelta.y !== 0
-      console.info("scroll debug:", "device", event.device.name, event.device.type, "phase", event.phase,
-        "pixel", event.pixelDelta.y, "angle", event.angleDelta.y, "inverted", event.inverted, "touchpad", touchpad)
+      // Only touchpads scroll in phases. The device type can't be used, as the mouse also reports as a touchpad
+      const touchpad = event.phase !== Qt.NoScrollPhase
       root.pendingScroll += touchpad ? -event.angleDelta.y : event.angleDelta.y
       const steps = Math.trunc(root.pendingScroll / 120)
       if (steps === 0) return
