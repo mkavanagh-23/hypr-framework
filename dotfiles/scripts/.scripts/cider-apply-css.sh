@@ -3,7 +3,8 @@
 # Usage: cider-apply-css.sh [css-file]
 # Safe to re-run: replaces whatever customCSS is currently set.
 
-CIDER_DIR="$HOME/.config/sh.cider.genten"
+# Cider 4.1+ uses ~/.config/cider (older builds used ~/.config/sh.cider.genten)
+CIDER_DIR="$HOME/.config/cider"
 CONFIG="$CIDER_DIR/spa-config.yml"
 CSS="${1:-$CIDER_DIR/themes/topbar-glass.css}"
 

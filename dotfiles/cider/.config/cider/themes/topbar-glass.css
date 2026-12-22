@@ -1,0 +1,15 @@
+/* Outer chrome (left menu + top bar): match quickshell bar #8A161617 */
+html, body, body.body--dark, html[no-glass] body {
+  background: rgba(22, 22, 23, 0.54) !important;
+}
+/* Cider 4.1 "aura" tints the outer shell/sidebar from artwork; keep it clear */
+body[data-aura=true] #app-viewport[data-aura-active=true],
+body[data-aura=true] #app-viewport[data-aura-active=true] .sidebar-rail-panel {
+  background-color: transparent !important;
+}
+/* Center page panel: darker, still translucent (Hyprland blur shows through).
+   Cider 4.1 paints it via ::before using --pageContainerBg. */
+.new-shell-page-container {
+  --pageContainerBg: rgba(10, 10, 11, 0.72) !important;
+  background: transparent !important;
+}
