@@ -8,6 +8,7 @@ Singleton {
   readonly property color background: "#161617"
   readonly property color text: "#c9c7cd"
   readonly property color red: "#ea83a5"
+  readonly property color green: "#90b99f"
 
   // Same opacity as background-opacity in the ghostty config
   readonly property color bar: Qt.alpha(background, 0.5412)

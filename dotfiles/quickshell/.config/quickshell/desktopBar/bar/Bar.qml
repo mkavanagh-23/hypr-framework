@@ -106,6 +106,7 @@ Scope {
           // right widgets go here
           Updates {}
           Weather {}
+          Vpn {}
           Network {}
           Microphone {}
           Volume {}
