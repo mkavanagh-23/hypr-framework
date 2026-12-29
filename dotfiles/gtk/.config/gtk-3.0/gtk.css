@@ -1,0 +1,205 @@
+/* OldWorld colors on top of Sunrise-Compact-Dark, to match ghostty and quickshell.
+ * Window styling only applies to Thunar. Menus and tooltips are separate windows,
+ * so their styling applies to every GTK3 app. */
+
+@define-color ow_bg #161617;
+@define-color ow_fg #c9c7cd;
+@define-color ow_dim #9f9ca6;
+@define-color ow_popup rgba(22, 22, 23, 0.9);
+@define-color ow_hover rgba(205, 214, 244, 0.15);
+@define-color ow_line rgba(205, 214, 244, 0.2);
+@define-color ow_focused #212830;
+@define-color ow_selection #3c3b3e;
+@define-color ow_accent #9ca2cf;
+
+/* Same background as the quickshell bar (#8A161617). Only the window paints it,
+ * since stacking translucent layers would make it darker */
+window.thunar {
+  background-color: rgba(22, 22, 23, 0.5412);
+  background-image: none;
+  color: @ow_fg;
+}
+
+.thunar box,
+.thunar grid,
+.thunar paned,
+.thunar notebook,
+.thunar notebook > stack,
+.thunar notebook > header,
+.thunar scrolledwindow,
+.thunar viewport,
+.thunar toolbar,
+.thunar menubar,
+.thunar statusbar,
+.thunar .sidebar,
+.thunar .view,
+.thunar iconview,
+.thunar treeview.view {
+  background-color: transparent;
+  background-image: none;
+  border-color: @ow_line;
+  box-shadow: none;
+  color: @ow_fg;
+}
+
+.thunar paned > separator {
+  min-width: 1px;
+  min-height: 1px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background-color: @ow_line;
+  background-image: none;
+}
+
+/* Files and sidebar entries */
+.thunar .view:hover,
+.thunar treeview.view:hover {
+  background-color: @ow_hover;
+}
+
+.thunar .view:selected,
+.thunar iconview:selected,
+.thunar treeview.view:selected {
+  background-color: @ow_selection;
+  background-image: none;
+  color: @ow_fg;
+}
+
+.thunar .sidebar .view:selected {
+  background-color: @ow_focused;
+}
+
+.thunar .rubberband,
+.thunar rubberband {
+  background-color: alpha(@ow_accent, 0.2);
+  border: 1px solid @ow_accent;
+}
+
+.thunar treeview.view header button {
+  background-color: transparent;
+  background-image: none;
+  border-color: @ow_line;
+  color: @ow_dim;
+}
+
+/* Buttons, styled like the quickshell workspaces */
+.thunar button,
+.thunar menubar > menuitem {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  color: @ow_fg;
+}
+
+.thunar button {
+  border-radius: 8px;
+}
+
+.thunar button:hover,
+.thunar menubar > menuitem:hover {
+  background-color: @ow_hover;
+}
+
+.thunar button:active,
+.thunar button:checked {
+  background-color: @ow_focused;
+  color: @ow_fg;
+}
+
+.thunar button:disabled {
+  color: alpha(@ow_fg, 0.4);
+}
+
+.thunar entry {
+  background-color: alpha(@ow_bg, 0.5);
+  background-image: none;
+  border: 1px solid @ow_line;
+  border-radius: 8px;
+  box-shadow: none;
+  color: @ow_fg;
+  caret-color: @ow_fg;
+}
+
+.thunar entry:focus {
+  border-color: @ow_accent;
+}
+
+.thunar entry selection {
+  background-color: @ow_selection;
+  color: @ow_fg;
+}
+
+.thunar notebook > header tab {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: none;
+  color: @ow_dim;
+}
+
+.thunar notebook > header tab:checked {
+  background-color: @ow_focused;
+  color: @ow_fg;
+}
+
+.thunar scrollbar,
+.thunar scrollbar trough {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+}
+
+.thunar scrollbar slider {
+  background-color: alpha(@ow_fg, 0.3);
+}
+
+.thunar scrollbar slider:hover {
+  background-color: alpha(@ow_fg, 0.5);
+}
+
+/* Menus and tooltips, styled like the quickshell popups */
+menu,
+.menu,
+.context-menu {
+  background-color: @ow_popup;
+  background-image: none;
+  border: 1px solid @ow_line;
+  border-radius: 8px;
+  padding: 6px;
+  color: @ow_fg;
+}
+
+menu menuitem {
+  border-radius: 5px;
+  color: @ow_fg;
+}
+
+menu menuitem:hover {
+  background-color: @ow_hover;
+  background-image: none;
+  color: @ow_fg;
+}
+
+menu menuitem:disabled {
+  color: alpha(@ow_fg, 0.4);
+}
+
+menu separator {
+  background-color: @ow_line;
+}
+
+tooltip,
+tooltip.background {
+  background-color: @ow_popup;
+  background-image: none;
+  border: 1px solid @ow_line;
+  border-radius: 8px;
+}
+
+tooltip label {
+  color: @ow_fg;
+}

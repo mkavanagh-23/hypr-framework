@@ -1,0 +1,55 @@
+// OldWorld colors for the Kanagawa GTK4 theme. Run build.sh after changing them.
+// Only the dark variant is built, but it uses the "-light" colors for buttons
+// and status messages, so both names are set to the same color.
+
+// Accent color for switches, checkboxes, selections and focus rings
+$orange-light: #f5a191;
+$orange-dark: #f5a191;
+
+$red-light: #ea83a5;
+$red-dark: #ea83a5;
+$pink-light: #e29eca;
+$pink-dark: #e29eca;
+$purple-light: #aca1cf;
+$purple-dark: #aca1cf;
+$blue-light: #9ca2cf;
+$blue-dark: #9ca2cf;
+$teal-light: #85b5ba;
+$teal-dark: #85b5ba;
+$green-light: #90b99f;
+$green-dark: #90b99f;
+$yellow-light: #e6b99d;
+$yellow-dark: #e6b99d;
+
+// Light greys, from brightest to dimmest
+$grey-050: #d3d1d7;
+$grey-100: #c9c7cd;
+$grey-150: #c9c7cd;
+$grey-200: #c9c7cd;
+$grey-250: #b4b1ba;
+$grey-300: #b4b1ba;
+$grey-350: #b4b1ba;
+$grey-400: #9f9ca6;
+$grey-450: #8b8693;
+$grey-500: #6c6874;
+$grey-550: #444448;
+
+// Dark greys
+$grey-600: #313134;
+$grey-650: #3b3b3e;
+$grey-700: #1b1b1c; // Lists, cards and dialogs
+$grey-750: #18181a; // Popovers
+$grey-800: #161617;
+$grey-850: #161617; // Menus
+$grey-900: #131314;
+$grey-950: #131314;
+
+$white: #c9c7cd; // Text
+$black: #161617; // Window background, and text on bright colors
+
+$default-light: $blue-light;
+$default-dark: $blue-dark;
+
+$button-close: $red-dark;
+$button-max: $green-dark;
+$button-min: $yellow-dark;

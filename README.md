@@ -35,8 +35,20 @@ pacman -S stow
 First, check out the dotfiles repo in your $HOME directory using git:
 
 ```
-git clone git@github.com:mkavanagh-23/hypr-framework.git ~/.dotfiles
+git clone --recurse-submodules git@github.com:mkavanagh-23/hypr-framework.git ~/.dotfiles
 cd ~/.dotfiles
+```
+
+The zsh plugins, GTK theme and icons are git submodules. If you cloned without `--recurse-submodules`, fetch them with:
+
+```
+git submodule update --init
+```
+
+Create the user themes and icons directories so that stow links only the themes in this repo, not the whole directories:
+
+```
+mkdir -p ~/.local/share/themes ~/.local/share/icons
 ```
 
 Now you can link all config files using the script
@@ -50,6 +62,36 @@ Or use GNU stow to create symlinks to your home directory on a per package basis
 
 ```
 stow -R --target=$HOME <pkgname>
+```
+
+### GTK theme
+
+GTK3 apps use [Sunrise-Compact-Dark](https://github.com/i-mint/sunrise), included as a submodule in 'third_party/sunrise' and linked by the 'gtk' package. On Wayland, the theme also has to be selected with gsettings:
+
+```
+gsettings set org.gnome.desktop.interface gtk-theme Sunrise-Compact-Dark
+```
+
+To update the theme, run the following and commit the result:
+
+```
+git submodule update --remote third_party/sunrise
+```
+
+Sunrise has no GTK4 version, so GTK4 apps use Kanagawa-Orange-Dark from the 'third_party/kanagawa' submodule, recolored with the OldWorld palette. The compiled files are stored in 'dotfiles/gtk/.config/gtk-4.0', so there is nothing to build on a new machine. To change the colors, edit 'gtk4-oldworld/palette.scss' and rebuild (requires 'sassc'):
+
+```
+./gtk4-oldworld/build.sh
+```
+
+The see-through window background is set in 'gtk4-oldworld/transparency.css'. When installing a new GTK4 app, add its window class to the opacity exceptions in 'dotfiles/hypr/.config/hypr/lua/windowrules.lua', or its text and buttons will be see-through too.
+
+### Icons
+
+Icons are from [Kanagawa](https://github.com/Fausto-Korpsvart/Kanagawa-GKT-Theme), included as a submodule in 'third_party/kanagawa' and linked by the 'gtk' package. Select them with:
+
+```
+gsettings set org.gnome.desktop.interface icon-theme Kanagawa
 ```
 
 ## Notes

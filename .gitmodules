@@ -4,3 +4,10 @@
 [submodule "dotfiles/zsh/.oh-my-zsh/custom/plugins/fzf-zsh-plugin"]
 	path = dotfiles/zsh/.oh-my-zsh/custom/plugins/fzf-zsh-plugin
 	url = https://github.com/unixorn/fzf-zsh-plugin.git
+[submodule "third_party/sunrise"]
+	path = third_party/sunrise
+	url = https://github.com/i-mint/sunrise.git
+[submodule "third_party/kanagawa"]
+	path = third_party/kanagawa
+	url = https://github.com/Fausto-Korpsvart/Kanagawa-GKT-Theme.git
+	shallow = true
