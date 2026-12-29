@@ -1,7 +1,8 @@
 -- Disable transpaency for apps
 for _, class in ipairs({
     "kitty", "org.kde.dolphin", "com.mitchellh.ghostty", "mpv", "discord",
-    "virt-manager", "com.hypixel.HytaleLauncher", "HytaleClient", "zen", "cider"
+    "virt-manager", "com.hypixel.HytaleLauncher", "HytaleClient", "zen", "sh.cider.cider",
+    "ai.storyteller.photocraft"
 }) do
     local rule = { match = { class = "^(" .. class:gsub("%.", "\\.") .. ")$" },
                    opacity = "1.0 override 1.0 override" }
