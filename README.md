@@ -4,11 +4,6 @@ Themed with colors based on [OldWorld](https://github.com/dgox16/oldworld.nvim).
 
 Powered by: [Hyprland](https://github.com/hyprwm/Hyprland), [Quickshell](https://quickshell.org/), [Hyprlock](https://github.com/hyprwm/hyprlock), [rofi](https://github.com/davatorium/rofi), [mako](https://github.com/emersion/mako), and [Ghostty](https://ghostty.org/).
 
-<div align="center">
-    <img src="https://github.com/mkavanagh-23/dotfiles/blob/e3ce95ec50e0e9bf6d60c2fecade10522f35c2ae/screenshots/fetch_menu.png" width="640" height="360"/>
-    <img src="https://github.com/mkavanagh-23/dotfiles/blob/e3ce95ec50e0e9bf6d60c2fecade10522f35c2ae/screenshots/nvim_split.png" width="640" height="360"/>
-</div>
-
 This directory contains the dotfiles for my system. 
 Designed for use on Arch Linux on a Framework Laptop 13 Pro (Intel). See [Machine-specific settings](#machine-specific-settings) before using them on other hardware.
 
