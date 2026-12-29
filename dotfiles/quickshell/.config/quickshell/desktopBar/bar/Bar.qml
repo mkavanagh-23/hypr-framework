@@ -79,6 +79,10 @@ Scope {
         // Now playing and the tray, next to the right modules.
         // A layout, so the gaps close up when either one is hidden
         RowLayout {
+          // Grow with the track title, up to the clock
+          width: Math.min(implicitWidth, rightModules.x - bar.moduleGap
+            - (centerModules.x + centerModules.width + bar.moduleGap))
+
           anchors {
             right: rightModules.left
             verticalCenter: parent.verticalCenter
@@ -87,8 +91,14 @@ Scope {
 
           spacing: bar.moduleGap
 
-          Media {}
-          Tray {}
+          // Only the title gives way when space runs out
+          Media {
+            Layout.fillWidth: true
+          }
+
+          Tray {
+            Layout.fillWidth: false
+          }
         }
 
         //Right Modules

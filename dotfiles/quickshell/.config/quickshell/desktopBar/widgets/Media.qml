@@ -23,12 +23,10 @@ Item {
   readonly property string title: player?.trackTitle ?? ""
   readonly property string artist: player?.trackArtist ?? ""
 
-  // Longest the title can get before it's cut off
-  readonly property int maxTextWidth: 280
-
   // Hide when nothing is playing anything
   visible: player !== null && title !== ""
 
+  // Wide enough for the whole title. The bar makes it narrower when that doesn't fit
   implicitWidth: row.implicitWidth
   implicitHeight: row.implicitHeight
 
@@ -50,6 +48,7 @@ Item {
   RowLayout {
     id: row
 
+    width: root.width
     spacing: 8
 
     Text {
@@ -64,13 +63,16 @@ Item {
       id: marquee
 
       readonly property string text: root.artist ? root.title + " — " + root.artist : root.title
-      readonly property bool overflows: label.implicitWidth > root.maxTextWidth
+      // Rounded up, as layouts only give out whole pixels
+      readonly property int textWidth: Math.ceil(label.implicitWidth)
+      readonly property bool overflows: textWidth > width
       // Space between the end of the text and its repeat
       readonly property int gap: 48
       // Scroll speed in pixels per second
       readonly property int speed: 40
 
-      Layout.preferredWidth: Math.min(label.implicitWidth, root.maxTextWidth)
+      Layout.fillWidth: true
+      Layout.preferredWidth: textWidth
       implicitHeight: label.implicitHeight
       clip: true
 
