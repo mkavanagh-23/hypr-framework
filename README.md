@@ -184,8 +184,6 @@ Change these for a different machine or user:
 | 'hypr/.config/hypr/lua/input.lua' | Keyboard layout and mouse sensitivity |
 | 'quickshell/.config/quickshell/desktopBar/widgets/Brightness.qml' | Backlight device ('intel_backlight') |
 | 'quickshell/.config/quickshell/desktopBar/widgets/Battery.qml' | Battery charge limit set in the BIOS ('chargeLimit') |
-| 'rofi/.config/rofi/config.rasi' | Theme path, which contains the username |
-| 'gtk/.config/gtk-3.0/bookmarks' | File manager bookmarks |
 
 ### GTK theme
 

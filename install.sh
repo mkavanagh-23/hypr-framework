@@ -238,7 +238,7 @@ finish() {
     cat <<EOF
 Still to do by hand:
   - Check the machine-specific settings listed in $DOTFILES_DIR/README.md
-    (monitors, wallpapers, backlight, and the username in the rofi theme path)
+    (monitors, wallpapers, backlight)
   - Reboot, then log in on tty1 to start Hyprland
   - fprintd-enroll                       Fingerprint unlock
   - nordvpn login                        VPN widget and menus
