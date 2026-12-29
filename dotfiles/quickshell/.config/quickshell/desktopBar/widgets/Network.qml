@@ -182,7 +182,7 @@ Item {
 
       return "󰤭"
     }
-    color: Theme.text
+    color: root.connectionType === "disconnected" ? Theme.dim : Theme.text
   }
 
   HoverHandler {

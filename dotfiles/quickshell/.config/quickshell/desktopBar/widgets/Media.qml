@@ -23,6 +23,9 @@ Item {
   readonly property string title: player?.trackTitle ?? ""
   readonly property string artist: player?.trackArtist ?? ""
 
+  // Dim while paused
+  readonly property color textColor: player?.isPlaying ? Theme.text : Theme.dim
+
   // Hide when nothing is playing anything
   visible: player !== null && title !== ""
 
@@ -88,14 +91,14 @@ Item {
           text: marquee.text
           // Titles come from outside and must not be read as HTML
           textFormat: Text.PlainText
-          color: Theme.text
+          color: root.textColor
         }
 
         Text {
           visible: marquee.overflows
           text: marquee.text
           textFormat: Text.PlainText
-          color: Theme.text
+          color: root.textColor
         }
       }
 

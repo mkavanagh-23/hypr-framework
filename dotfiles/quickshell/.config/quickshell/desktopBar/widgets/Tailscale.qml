@@ -92,7 +92,7 @@ Item {
         width: 4
         height: 4
         radius: 2
-        color: root.connected ? Theme.green : Theme.text
+        color: root.connected ? Theme.green : Theme.dim
         opacity: [3, 4, 5, 7].includes(index) ? 1 : 0.4
       }
     }

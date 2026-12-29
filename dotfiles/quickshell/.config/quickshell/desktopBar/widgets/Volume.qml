@@ -27,7 +27,7 @@ Item {
       return "\u{F0581}"
     }
 
-    color: Theme.text
+    color: root.muted ? Theme.dim : Theme.text
     font.pixelSize: 18
   }
 

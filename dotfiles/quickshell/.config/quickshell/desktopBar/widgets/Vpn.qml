@@ -62,7 +62,7 @@ Item {
 
     // nf-md-shield_lock and nf-md-shield_lock_open_outline
     text: root.connected ? "\u{F099D}" : "\u{F199B}"
-    color: root.connected ? Theme.green : Theme.text
+    color: root.connected ? Theme.green : Theme.dim
     font.pixelSize: 18
   }
 

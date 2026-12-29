@@ -16,6 +16,14 @@ Item {
 
   readonly property var condition: describe(weatherCode, isDay)
 
+  // Icon and text color for the temperature in °F
+  readonly property color temperatureColor: {
+    if (temperature < 40) return Theme.blue
+    if (temperature <= 65) return Theme.text
+    if (temperature <= 85) return Theme.orange
+    return Theme.red
+  }
+
   // Icon and description for a WMO weather code, as listed on https://open-meteo.com/en/docs
   function describe(code, day) {
     switch (code) {
@@ -107,14 +115,14 @@ Item {
     Text {
       anchors.verticalCenter: parent.verticalCenter
       text: root.condition.icon
-      color: Theme.text
+      color: root.temperatureColor
       font.pixelSize: 18
     }
 
     Text {
       anchors.verticalCenter: parent.verticalCenter
       text: root.temperature + "°F"
-      color: Theme.text
+      color: root.temperatureColor
     }
   }
 

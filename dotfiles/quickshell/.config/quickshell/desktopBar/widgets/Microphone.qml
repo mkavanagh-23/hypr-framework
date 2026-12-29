@@ -17,7 +17,7 @@ Item {
     id: micIcon
 
     text: root.muted ? "\u{F036D}" : "\u{F036C}"
-    color: Theme.text
+    color: root.muted ? Theme.dim : Theme.text
     font.pixelSize: 18
   }
 
