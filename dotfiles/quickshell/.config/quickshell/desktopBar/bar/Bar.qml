@@ -107,6 +107,7 @@ Scope {
           Updates {}
           Weather {}
           Vpn {}
+          Tailscale {}
           Network {}
           Microphone {}
           Volume {}

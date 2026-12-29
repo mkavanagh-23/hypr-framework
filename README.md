@@ -32,7 +32,7 @@ The Hyprland config is written in Lua, so it needs a Hyprland version with Lua c
 sudo pacman -S --needed hyprland hyprlock hypridle hyprpaper hyprshutdown hyprpolkitagent \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk quickshell rofi mako ghostty \
   pipewire pipewire-pulse pipewire-alsa wireplumber pavucontrol playerctl brightnessctl \
-  networkmanager bluez blueman upower fprintd sway-contrib wl-clipboard libnotify \
+  networkmanager tailscale bluez blueman upower fprintd sway-contrib wl-clipboard libnotify \
   xdg-utils psmisc jq pacman-contrib flatpak kvantum qt6ct \
   otf-geist-mono-nerd ttf-noto-nerd noto-fonts noto-fonts-emoji
 ```
@@ -138,7 +138,7 @@ Stow stops with a conflict if a config file already exists. Move the existing fi
 Enable the system services, allow your user to control NordVPN, and make zsh the login shell:
 
 ```
-sudo systemctl enable --now NetworkManager bluetooth nordvpnd
+sudo systemctl enable --now NetworkManager bluetooth nordvpnd tailscaled
 sudo usermod -aG nordvpn $USER
 chsh -s /usr/bin/zsh
 ```
@@ -150,6 +150,7 @@ Log out and back in for the group and shell to apply. There is no display manage
 ```
 fprintd-enroll      # Fingerprint unlock in hyprlock
 nordvpn login       # VPN widget and menus
+sudo tailscale up --operator=$USER  # Log in, and let the Tailscale widget connect without root
 gh auth login       # New Git Project menu
 ```
 
