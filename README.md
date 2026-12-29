@@ -48,7 +48,7 @@ git submodule update --init
 Create the user themes and icons directories so that stow links only the themes in this repo, not the whole directories:
 
 ```
-mkdir -p ~/.local/share/themes ~/.local/share/icons
+mkdir -p ~/.local/share/themes ~/.local/share/icons ~/.local/share/color-schemes
 ```
 
 Now you can link all config files using the script
@@ -93,6 +93,16 @@ Icons are from [Kanagawa](https://github.com/Fausto-Korpsvart/Kanagawa-GKT-Theme
 ```
 gsettings set org.gnome.desktop.interface icon-theme Kanagawa
 ```
+
+### Qt theme
+
+Qt6 apps use [Kvantum](https://github.com/tsujan/Kvantum) with an OldWorld recolor of Utterly-Kanagawa, stored in 'dotfiles/qt/.config/Kvantum/OldWorld' and linked by the 'qt' package:
+
+```
+pacman -S kvantum qt6ct
+```
+
+KDE apps such as Dolphin also read their colors and icons from 'dotfiles/qt/.config/kdeglobals' and 'dotfiles/qt/.local/share/color-schemes/OldWorld.colors'. As with GTK4 apps, add the window class of new Qt apps to the opacity exceptions in 'windowrules.lua'.
 
 ## Notes
 

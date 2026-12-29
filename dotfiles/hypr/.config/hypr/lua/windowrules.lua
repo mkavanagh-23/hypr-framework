@@ -2,7 +2,9 @@
 for _, class in ipairs({
     "kitty", "org.kde.dolphin", "com.mitchellh.ghostty", "mpv", "discord",
     "virt-manager", "com.hypixel.HytaleLauncher", "HytaleClient", "zen", "sh.cider.cider",
-    "ai.storyteller.photocraft", "thunar", "org.pulseaudio.pavucontrol"
+    "ai.storyteller.photocraft", "thunar", "org.pulseaudio.pavucontrol",
+    "kvantumpreview", "kvantummanager", "qt6ct", "cmake-gui", "qv4l2",
+    "com.collaboraoffice.Office"
 }) do
     local rule = { match = { class = "^(" .. class:gsub("%.", "\\.") .. ")$" },
                    opacity = "1.0 override 1.0 override" }
