@@ -72,6 +72,8 @@ GTK3 apps use [Sunrise-Compact-Dark](https://github.com/i-mint/sunrise), include
 gsettings set org.gnome.desktop.interface gtk-theme Sunrise-Compact-Dark
 ```
 
+OldWorld colors and the see-through background are added on top in 'dotfiles/gtk/.config/gtk-3.0/gtk.css'.
+
 To update the theme, run the following and commit the result:
 
 ```
@@ -84,7 +86,7 @@ Sunrise has no GTK4 version, so GTK4 apps use Kanagawa-Orange-Dark from the 'thi
 ./gtk4-oldworld/build.sh
 ```
 
-The see-through window background is set in 'gtk4-oldworld/transparency.css'. When installing a new GTK4 app, add its window class to the opacity exceptions in 'dotfiles/hypr/.config/hypr/lua/windowrules.lua', or its text and buttons will be see-through too.
+The see-through window background is set in 'gtk4-oldworld/transparency.css'. Hyprland's own opacity is turned off for GTK and Kvantum apps automatically: 'dotfiles/hypr/.config/hypr/lua/windowrules.lua' detects them from the libraries they load. Other apps that should be fully opaque have to be added to the list in that file.
 
 ### Icons
 
@@ -102,7 +104,7 @@ Qt6 apps use [Kvantum](https://github.com/tsujan/Kvantum) with an OldWorld recol
 pacman -S kvantum qt6ct
 ```
 
-KDE apps such as Dolphin also read their colors and icons from 'dotfiles/qt/.config/kdeglobals' and 'dotfiles/qt/.local/share/color-schemes/OldWorld.colors'. As with GTK4 apps, add the window class of new Qt apps to the opacity exceptions in 'windowrules.lua'.
+KDE apps such as Dolphin also read their colors and icons from 'dotfiles/qt/.config/kdeglobals' and 'dotfiles/qt/.local/share/color-schemes/OldWorld.colors'.
 
 ## Notes
 

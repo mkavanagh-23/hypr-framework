@@ -1,16 +1,38 @@
 -- Disable transpaency for apps
 for _, class in ipairs({
-    "kitty", "org.kde.dolphin", "com.mitchellh.ghostty", "mpv", "discord",
-    "virt-manager", "com.hypixel.HytaleLauncher", "HytaleClient", "zen", "sh.cider.cider",
-    "ai.storyteller.photocraft", "thunar", "org.pulseaudio.pavucontrol",
-    "kvantumpreview", "kvantummanager", "qt6ct", "cmake-gui", "qv4l2",
-    "com.collaboraoffice.Office"
+    "kitty", "mpv", "discord", "virt-manager", "com.hypixel.HytaleLauncher", "HytaleClient",
+     "sh.cider.cider", "ai.storyteller.photocraft"
 }) do
     local rule = { match = { class = "^(" .. class:gsub("%.", "\\.") .. ")$" },
                    opacity = "1.0 override 1.0 override" }
     if class == "zen" then rule.focus_on_activate = false end
     hl.window_rule(rule)
 end
+
+-- Turn off Hyprland's opacity for GTK and Kvantum (Qt) apps, found by the libraries they have
+-- loaded. Their themes draw a see-through background instead. Browsers and Electron apps that
+-- load GTK3 draw their own background, so they are solid unless they have a transparency setting
+local function is_themed(window)
+    local maps = window.pid and window.pid > 0 and io.open("/proc/" .. window.pid .. "/maps")
+    if not maps then return false end
+    local libraries = maps:read("a") or ""
+    maps:close()
+    for _, library in ipairs({ "libgtk-3", "libgtk-4", "libkvantum" }) do
+        if libraries:find(library, 1, true) then return true end
+    end
+    return false
+end
+
+local function tag_themed(window)
+    if window and is_themed(window) then
+        hl.dispatch(hl.dsp.window.tag({ tag = "+themed", window = window }))
+    end
+end
+
+hl.window_rule({ match = { tag = "themed" }, opacity = "1.0 override 1.0 override" })
+hl.on("window.open", tag_themed)
+-- Windows that were already open when the config is reloaded
+for _, window in ipairs(hl.get_windows()) do tag_themed(window) end
 
 -- Application window rules
 hl.window_rule({ match = { class = "^(galculator)$" }, float = true, size = {400, 600} })

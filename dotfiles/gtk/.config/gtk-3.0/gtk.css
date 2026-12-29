@@ -1,6 +1,6 @@
-/* OldWorld colors on top of Sunrise-Compact-Dark, to match ghostty and quickshell.
- * Window styling only applies to Thunar. Menus and tooltips are separate windows,
- * so their styling applies to every GTK3 app. */
+/* OldWorld colors on top of Sunrise-Compact-Dark for every GTK3 app, to match ghostty,
+ * quickshell and the GTK4 and Qt themes. windowrules.lua turns off Hyprland's own opacity
+ * for these apps, so only their background is see-through */
 
 @define-color ow_bg #161617;
 @define-color ow_fg #c9c7cd;
@@ -11,30 +11,32 @@
 @define-color ow_focused #212830;
 @define-color ow_selection #3c3b3e;
 @define-color ow_accent #9ca2cf;
+@define-color ow_orange #f5a191;
+@define-color ow_red #ea83a5;
 
 /* Same background as the quickshell bar (#8A161617). Only the window paints it,
  * since stacking translucent layers would make it darker */
-window.thunar {
+window.background {
   background-color: rgba(22, 22, 23, 0.5412);
   background-image: none;
   color: @ow_fg;
 }
 
-.thunar box,
-.thunar grid,
-.thunar paned,
-.thunar notebook,
-.thunar notebook > stack,
-.thunar notebook > header,
-.thunar scrolledwindow,
-.thunar viewport,
-.thunar toolbar,
-.thunar menubar,
-.thunar statusbar,
-.thunar .sidebar,
-.thunar .view,
-.thunar iconview,
-.thunar treeview.view {
+window.background box,
+window.background grid,
+window.background paned,
+window.background notebook,
+window.background notebook > stack,
+window.background notebook > header,
+window.background scrolledwindow,
+window.background viewport,
+window.background toolbar,
+window.background menubar,
+window.background statusbar,
+window.background .sidebar,
+window.background .view,
+window.background iconview,
+window.background treeview.view {
   background-color: transparent;
   background-image: none;
   border-color: @ow_line;
@@ -42,7 +44,7 @@ window.thunar {
   color: @ow_fg;
 }
 
-.thunar paned > separator {
+window.background paned > separator {
   min-width: 1px;
   min-height: 1px;
   margin: 0;
@@ -53,40 +55,39 @@ window.thunar {
 }
 
 /* Files and sidebar entries */
-.thunar .view:hover,
-.thunar treeview.view:hover {
+window.background .view:hover,
+window.background treeview.view:hover {
   background-color: @ow_hover;
 }
 
-.thunar .view:selected,
-.thunar iconview:selected,
-.thunar treeview.view:selected {
+window.background .view:selected,
+window.background iconview:selected,
+window.background treeview.view:selected {
   background-color: @ow_selection;
   background-image: none;
   color: @ow_fg;
 }
 
-.thunar .sidebar .view:selected {
+window.background .sidebar .view:selected {
   background-color: @ow_focused;
 }
 
-.thunar .rubberband,
-.thunar rubberband {
+window.background .rubberband,
+window.background rubberband {
   background-color: alpha(@ow_accent, 0.2);
   border: 1px solid @ow_accent;
 }
 
-.thunar treeview.view header button {
+window.background treeview.view header button {
   background-color: transparent;
   background-image: none;
   border-color: @ow_line;
   color: @ow_dim;
 }
 
-/* Buttons, styled like the quickshell workspaces */
-.thunar button,
-.thunar menubar > menuitem {
-  background-color: transparent;
+/* Buttons, styled like the GTK4 and Qt apps */
+window.background button,
+window.background menubar > menuitem {
   background-image: none;
   border-color: transparent;
   box-shadow: none;
@@ -95,26 +96,113 @@ window.thunar {
   color: @ow_fg;
 }
 
-.thunar button {
+window.background button {
+  background-color: alpha(@ow_fg, 0.08);
   border-radius: 8px;
 }
 
-.thunar button:hover,
-.thunar menubar > menuitem:hover {
+window.background button.flat,
+window.background toolbar button,
+window.background scrollbar button,
+window.background menubar > menuitem {
+  background-color: transparent;
+}
+
+window.background button:hover,
+window.background menubar > menuitem:hover {
   background-color: @ow_hover;
 }
 
-.thunar button:active,
-.thunar button:checked {
+window.background button:active,
+window.background button:checked {
   background-color: @ow_focused;
   color: @ow_fg;
 }
 
-.thunar button:disabled {
+window.background button.suggested-action {
+  background-color: @ow_accent;
+  color: @ow_bg;
+}
+
+window.background button.destructive-action {
+  background-color: @ow_red;
+  color: @ow_bg;
+}
+
+window.background button:disabled {
   color: alpha(@ow_fg, 0.4);
 }
 
-.thunar entry {
+/* Orange accent, as in the GTK4 and Qt apps */
+window.background check:checked,
+window.background check:indeterminate,
+window.background radio:checked,
+window.background switch:checked,
+window.background scale highlight,
+window.background progressbar progress {
+  background-color: @ow_orange;
+  background-image: none;
+  border-color: @ow_orange;
+}
+
+window.background check:checked,
+window.background check:indeterminate,
+window.background radio:checked {
+  color: @ow_bg;
+}
+
+window.background check:not(:checked):not(:indeterminate),
+window.background radio:not(:checked),
+window.background switch:not(:checked),
+window.background scale trough,
+window.background progressbar trough {
+  background-color: @ow_selection;
+  background-image: none;
+  border-color: @ow_selection;
+}
+
+window.background switch slider,
+window.background scale slider,
+window.background scale slider:hover,
+window.background scale slider:active {
+  background-color: @ow_fg;
+  background-image: none;
+  border-color: @ow_fg;
+  box-shadow: none;
+}
+
+window.background button.link,
+window.background button.link:hover,
+window.background *:link {
+  color: @ow_accent;
+}
+
+window.background list,
+window.background row,
+window.background textview,
+window.background textview text,
+window.background headerbar,
+window.background frame > border {
+  background-color: transparent;
+  background-image: none;
+  border-color: @ow_line;
+  color: @ow_fg;
+}
+
+window.background row:selected {
+  background-color: @ow_selection;
+  color: @ow_fg;
+}
+
+/* Popovers sit inside the window, so they need a background of their own */
+window.background popover.background {
+  background-color: @ow_popup;
+  background-image: none;
+  border: 1px solid @ow_line;
+  border-radius: 8px;
+}
+
+window.background entry {
   background-color: alpha(@ow_bg, 0.5);
   background-image: none;
   border: 1px solid @ow_line;
@@ -124,16 +212,16 @@ window.thunar {
   caret-color: @ow_fg;
 }
 
-.thunar entry:focus {
+window.background entry:focus {
   border-color: @ow_accent;
 }
 
-.thunar entry selection {
+window.background entry selection {
   background-color: @ow_selection;
   color: @ow_fg;
 }
 
-.thunar notebook > header tab {
+window.background notebook > header tab {
   background-color: transparent;
   background-image: none;
   border-color: transparent;
@@ -141,23 +229,23 @@ window.thunar {
   color: @ow_dim;
 }
 
-.thunar notebook > header tab:checked {
+window.background notebook > header tab:checked {
   background-color: @ow_focused;
   color: @ow_fg;
 }
 
-.thunar scrollbar,
-.thunar scrollbar trough {
+window.background scrollbar,
+window.background scrollbar trough {
   background-color: transparent;
   background-image: none;
   border-color: transparent;
 }
 
-.thunar scrollbar slider {
+window.background scrollbar slider {
   background-color: alpha(@ow_fg, 0.3);
 }
 
-.thunar scrollbar slider:hover {
+window.background scrollbar slider:hover {
   background-color: alpha(@ow_fg, 0.5);
 }
 
