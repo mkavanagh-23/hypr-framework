@@ -12,6 +12,18 @@ Powered by: [Hyprland](https://github.com/hyprwm/Hyprland), [Quickshell](https:/
 This directory contains the dotfiles for my system. 
 Designed for use on Arch Linux on a Framework Laptop 13 Pro (Intel). See [Machine-specific settings](#machine-specific-settings) before using them on other hardware.
 
+## Quick install
+
+On a working Arch install, as a user with sudo access:
+
+```
+bash <(curl -fsSL https://raw.githubusercontent.com/mkavanagh-23/hypr-framework/main/install.sh)
+```
+
+This runs 'install.sh', which does the steps under [Dependencies](#dependencies) and [Installation](#installation). It asks before installing optional packages, moving existing config files to '~/.dotfiles-backup' and changing system settings. Afterwards, continue with [First-time setup](#first-time-setup) and [Machine-specific settings](#machine-specific-settings).
+
+> **Note:** This script was created with [Claude Code](https://claude.com/claude-code) and is not production-tested. Use it at your own risk.
+
 ## Dependencies
 
 These commands assume a working Arch install with an internet connection and a user with sudo access.
