@@ -2,33 +2,84 @@
 
 Themed with colors based on [OldWorld](https://github.com/dgox16/oldworld.nvim).
 
-Powered by: [Hyprland](https://github.com/hyprwm/Hyprland), [waybar](https://github.com/Alexays/Waybar), [Hyprlock](https://github.com/hyprwm/hyprlock), [wlogout](https://github.com/ArtsyMacaw/wlogout), and [wofi](https://hg.sr.ht/~scoopta/wofi).
+Powered by: [Hyprland](https://github.com/hyprwm/Hyprland), [Quickshell](https://quickshell.org/), [Hyprlock](https://github.com/hyprwm/hyprlock), [rofi](https://github.com/davatorium/rofi), [mako](https://github.com/emersion/mako), and [Ghostty](https://ghostty.org/).
+
 <div align="center">
     <img src="https://github.com/mkavanagh-23/dotfiles/blob/e3ce95ec50e0e9bf6d60c2fecade10522f35c2ae/screenshots/fetch_menu.png" width="640" height="360"/>
     <img src="https://github.com/mkavanagh-23/dotfiles/blob/e3ce95ec50e0e9bf6d60c2fecade10522f35c2ae/screenshots/nvim_split.png" width="640" height="360"/>
 </div>
 
 This directory contains the dotfiles for my system. 
-Designed for use on Arch Linux with scripts and packages for a T2 macBook. See the full [T2 Linux project](https://wiki.t2linux.org/).
-
+Designed for use on Arch Linux on a Framework Laptop 13 Pro (Intel). See [Machine-specific settings](#machine-specific-settings) before using them on other hardware.
 
 ## Dependencies
 
-Ensure you have the following installed on your system:
+These commands assume a working Arch install with an internet connection and a user with sudo access.
 
-### Git
-
-```
-pacman -S git
-```
-
-### Stow
+### Git and Stow
 
 These files use [GNU Stow](https://www.gnu.org/software/stow/) to manage dotfiles in the user's home directory. Dotfiles are stored in '~/.dotfiles/dotfiles' with each package's files stored in a respective directory. Dotfiles are then symlinked into the user's home directory with the 'stow --target=$HOME' command.
 
 ```
-pacman -S stow
+sudo pacman -S --needed git stow base-devel
 ```
+
+### Desktop
+
+The Hyprland config is written in Lua, so it needs a Hyprland version with Lua config support (currently used with 0.57).
+
+```
+sudo pacman -S --needed hyprland hyprlock hypridle hyprpaper hyprshutdown hyprpolkitagent \
+  xdg-desktop-portal-hyprland xdg-desktop-portal-gtk quickshell rofi mako ghostty \
+  pipewire pipewire-pulse pipewire-alsa wireplumber pavucontrol playerctl brightnessctl \
+  networkmanager bluez blueman upower fprintd sway-contrib wl-clipboard libnotify \
+  xdg-utils psmisc jq pacman-contrib flatpak kvantum qt6ct \
+  otf-geist-mono-nerd ttf-noto-nerd noto-fonts noto-fonts-emoji
+```
+
+'sway-contrib' provides grimshot for screenshots, and 'pacman-contrib' provides checkupdates for the updates widget.
+
+### Shell and command line tools
+
+```
+sudo pacman -S --needed zsh starship zoxide eza duf fzf bat btop fastfetch yazi github-cli
+```
+
+### Neovim
+
+Plugins, language servers and Treesitter parsers are installed on first launch, which needs a compiler and these tools:
+
+```
+sudo pacman -S --needed neovim ripgrep tree-sitter-cli nodejs npm go python unzip
+```
+
+### AUR packages
+
+The updates widget and script use [paru](https://github.com/Morganamilo/paru), which has to be built first:
+
+```
+git clone https://aur.archlinux.org/paru.git /tmp/paru
+cd /tmp/paru && makepkg -si
+```
+
+```
+paru -S carapace-bin zen-browser-bin nordvpn-bin
+```
+
+'.zshrc' loads carapace in every shell. NordVPN is used by the VPN widget and menus.
+
+### Optional
+
+| Package | Used for |
+| --- | --- |
+| thunar, thunderbird, discord | Apps opened by keybinds |
+| tmux, tmux-sessionizer (AUR) | Opening the new project at the end of 'gh-new-repo.sh' |
+| screen | 'serialmonitor.sh' |
+| yt-dlp | 'video-download.sh' |
+| [Cider](https://cider.sh/) | Music player, themed with 'cider-apply-css.sh' |
+| [Claude Code](https://claude.com/claude-code) | Neovim's claudecode plugin |
+| sassc | Rebuilding the GTK4 theme |
+| kitty | Alternative terminal, config included |
 
 ## Installation
 
@@ -39,15 +90,24 @@ git clone --recurse-submodules git@github.com:mkavanagh-23/hypr-framework.git ~/
 cd ~/.dotfiles
 ```
 
+This needs an SSH key added to GitHub. Without one, clone 'https://github.com/mkavanagh-23/hypr-framework.git' instead.
+
 The zsh plugins, GTK theme and icons are git submodules. If you cloned without `--recurse-submodules`, fetch them with:
 
 ```
 git submodule update --init
 ```
 
-Create the user themes and icons directories so that stow links only the themes in this repo, not the whole directories:
+Install [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh) before linking, as the plugins are linked into its directory. Cloning it avoids the installer's own '.zshrc', which would conflict with the one in this repo:
 
 ```
+git clone https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
+```
+
+Create these directories so that stow links only the files in this repo, not the whole directories. Otherwise apps would write their own files into the repo:
+
+```
+mkdir -p ~/.config/cider ~/.scripts ~/Pictures/Screenshots
 mkdir -p ~/.local/share/themes ~/.local/share/icons ~/.local/share/color-schemes
 ```
 
@@ -61,8 +121,57 @@ chmod +x stow_all.sh
 Or use GNU stow to create symlinks to your home directory on a per package basis:
 
 ```
+cd ~/.dotfiles/dotfiles
 stow -R --target=$HOME <pkgname>
 ```
+
+Once the 'zsh' package is linked, the 'stow-config' alias does the same from any directory:
+
+```
+stow-config -R <pkgname>
+```
+
+Stow stops with a conflict if a config file already exists. Move the existing file away and run it again.
+
+### Services and shell
+
+Enable the system services, allow your user to control NordVPN, and make zsh the login shell:
+
+```
+sudo systemctl enable --now NetworkManager bluetooth nordvpnd
+sudo usermod -aG nordvpn $USER
+chsh -s /usr/bin/zsh
+```
+
+Log out and back in for the group and shell to apply. There is no display manager: logging in on tty1 starts Hyprland from '.zprofile'.
+
+### First-time setup
+
+```
+fprintd-enroll      # Fingerprint unlock in hyprlock
+nordvpn login       # VPN widget and menus
+gh auth login       # New Git Project menu
+```
+
+Open 'nvim' once and let it finish installing plugins.
+
+For Cider, start it once, quit it fully, then run '~/.scripts/cider-apply-css.sh'.
+
+Hypridle suspends with 'suspend-then-hibernate' after 30 minutes. Hibernation needs swap space and resume configured, see the [Arch Wiki](https://wiki.archlinux.org/title/Power_management/Suspend_and_hibernate#Hibernation).
+
+### Machine-specific settings
+
+Change these for a different machine or user:
+
+| File (in 'dotfiles/') | Setting |
+| --- | --- |
+| 'hypr/.config/hypr/lua/monitors.lua' | Monitor names, modes and positions, and the lid switch |
+| 'hypr/.config/hypr/lua/startup.lua' | Internal display turned off when starting with the lid closed |
+| 'hypr/.config/hypr/hyprpaper.conf' | Wallpaper for each monitor |
+| 'hypr/.config/hypr/lua/input.lua' | Keyboard layout and mouse sensitivity |
+| 'quickshell/.config/quickshell/desktopBar/widgets/Brightness.qml' | Backlight device ('intel_backlight') |
+| 'rofi/.config/rofi/config.rasi' | Theme path, which contains the username |
+| 'gtk/.config/gtk-3.0/bookmarks' | File manager bookmarks |
 
 ### GTK theme
 
@@ -101,12 +210,47 @@ gsettings set org.gnome.desktop.interface icon-theme Kanagawa
 Qt6 apps use [Kvantum](https://github.com/tsujan/Kvantum) with an OldWorld recolor of Utterly-Kanagawa, stored in 'dotfiles/qt/.config/Kvantum/OldWorld' and linked by the 'qt' package:
 
 ```
-pacman -S kvantum qt6ct
+sudo pacman -S --needed kvantum qt6ct
 ```
 
 KDE apps such as Dolphin also read their colors and icons from 'dotfiles/qt/.config/kdeglobals' and 'dotfiles/qt/.local/share/color-schemes/OldWorld.colors'.
 
+## Main keybinds
+
+All keybinds are in 'dotfiles/hypr/.config/hypr/lua/keybinds.lua'.
+
+| Keys | Action |
+| --- | --- |
+| Super + Return | Terminal |
+| Super + Space | App launcher |
+| Super + Shift + Space | Web search |
+| Super + E / F | File manager (yazi) / browser |
+| Super + M | System menu |
+| Super + Shift + M | Power menu |
+| Super + Z | Lock |
+| Super + Q | Close window |
+| Super + V | Toggle floating |
+| Super + H/J/K/L or arrows | Move focus |
+| Super + 1-0 | Switch workspace (add Shift to move the window) |
+| Super + P | Screenshot |
+| Super + Shift + H | Toggle the bar |
+
+## Updating
+
+The updates widget runs '~/.scripts/update.sh', which updates pacman, AUR and flatpak packages. To update the dotfiles:
+
+```
+cd ~/.dotfiles
+git pull --recurse-submodules
+git submodule update --init
+./stow_all.sh
+```
+
 ## Notes
+
+The 'waybar' package is the previous bar, kept for reference. 'lights-status.sh', 'lights-toggle.sh', 'vpn-status.sh' and 'weather.sh' were written for it and are not used by Quickshell.
+The C++ templates in 'cpp' are not linked by 'stow_all.sh'.
+
 
 Config styles are stored in a directory named after their respective app.
 The structure of this directory mirrors that of the user's home directory.

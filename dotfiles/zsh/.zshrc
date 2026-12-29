@@ -99,7 +99,7 @@ else
   alias duf='duf --hide-fs tmpfs,devtmpfs -style ascii'
 fi
 alias la="ls -a"
-alias stow-config="stow --target=$HOME"
+alias stow-config="stow --dir=$HOME/.dotfiles/dotfiles --target=$HOME"
 
 export FZF_DEFAULT_OPTS=" \
 --color=bg+:#3b3b3e,bg:#161617,spinner:#e6b99d,hl:#ea83a5 \
