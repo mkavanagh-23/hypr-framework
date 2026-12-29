@@ -3,6 +3,7 @@ import Quickshell.Hyprland
 import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
+import qs.theme
 
 // Tray menu styled like the tooltips. Submenus are nested copies of this component
 PopupWindow {
@@ -124,7 +125,7 @@ PopupWindow {
             anchors.centerIn: parent
             width: parent.width - 12
             height: 1
-            color: "#33cdd6f4"
+            color: Theme.border
           }
 
           // Highlight
@@ -132,7 +133,7 @@ PopupWindow {
             visible: !entry.modelData.isSeparator
             anchors.fill: parent
             radius: 5
-            color: entry.active || entry.submenuOpen ? "#26cdd6f4" : "transparent"
+            color: entry.active || entry.submenuOpen ? Theme.hover : "transparent"
           }
 
           RowLayout {
@@ -166,7 +167,7 @@ PopupWindow {
                   return checked ? "\u{F0132}" : "\u{F0131}"
                 }
 
-                color: "#cdd6f4"
+                color: Theme.text
                 font.pixelSize: 16
               }
 
@@ -182,14 +183,14 @@ PopupWindow {
               Layout.maximumWidth: 400
               text: entry.modelData.text
               elide: Text.ElideRight
-              color: "#cdd6f4"
+              color: Theme.text
             }
 
             // Submenu arrow
             Text {
               visible: entry.modelData.hasChildren
               text: "\u{F0142}"
-              color: "#cdd6f4"
+              color: Theme.text
             }
           }
 

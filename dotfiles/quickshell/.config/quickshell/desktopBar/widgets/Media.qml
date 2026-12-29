@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Mpris
+import qs.theme
 
 // Now playing, from any MPRIS player: Cider, browser tabs (YouTube, Jellyfin), mpv, ...
 Item {
@@ -54,7 +55,7 @@ Item {
     Text {
       // Shows the current state: play while playing, pause while paused
       text: root.player?.isPlaying ? "\u{F040A}" : "\u{F03E4}"
-      color: "#cdd6f4"
+      color: Theme.text
       font.pixelSize: 16
     }
 
@@ -85,14 +86,14 @@ Item {
           text: marquee.text
           // Titles come from outside and must not be read as HTML
           textFormat: Text.PlainText
-          color: "#cdd6f4"
+          color: Theme.text
         }
 
         Text {
           visible: marquee.overflows
           text: marquee.text
           textFormat: Text.PlainText
-          color: "#cdd6f4"
+          color: Theme.text
         }
       }
 

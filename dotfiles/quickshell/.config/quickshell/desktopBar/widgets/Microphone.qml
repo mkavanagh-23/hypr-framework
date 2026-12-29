@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell.Services.Pipewire
+import qs.theme
 
 Item {
   id: root
@@ -15,7 +16,7 @@ Item {
     id: micIcon
 
     text: root.muted ? "\u{F036D}" : "\u{F036C}"
-    color: "#cdd6f4"
+    color: Theme.text
     font.pixelSize: 18
   }
 

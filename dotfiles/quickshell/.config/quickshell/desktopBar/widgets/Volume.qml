@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell.Services.Pipewire
+import qs.theme
 
 Item {
   id: root
@@ -25,7 +26,7 @@ Item {
       return "\u{F0581}"
     }
 
-    color: "#cdd6f4"
+    color: Theme.text
     font.pixelSize: 18
   }
 

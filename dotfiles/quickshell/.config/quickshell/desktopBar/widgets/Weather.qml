@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell.Io
+import qs.theme
 
 Item {
   id: root
@@ -99,14 +100,14 @@ Item {
     Text {
       anchors.verticalCenter: parent.verticalCenter
       text: root.condition.icon
-      color: "#cdd6f4"
+      color: Theme.text
       font.pixelSize: 18
     }
 
     Text {
       anchors.verticalCenter: parent.verticalCenter
       text: root.temperature + "°F"
-      color: "#cdd6f4"
+      color: Theme.text
     }
   }
 

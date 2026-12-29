@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Hyprland
 import Quickshell.Wayland
+import qs.theme
 
 Text {
   // The screen this bar is on
@@ -13,5 +14,5 @@ Text {
   textFormat: Text.PlainText
   elide: Text.ElideRight
   maximumLineCount: 1
-  color: "#cdd6f4"
+  color: Theme.text
 }

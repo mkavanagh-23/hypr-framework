@@ -1,5 +1,6 @@
 import Quickshell
 import QtQuick
+import qs.theme
 
 Item {
   id: root
@@ -21,7 +22,7 @@ Item {
     text: root.showDate
       ? Qt.formatDateTime(clock.date, "dddd | HH:mm | d MMMM")
       : "󰣇 " + Qt.formatDateTime(clock.date, "HH:mm")
-    color: "#cdd6f4"
+    color: Theme.text
   }
 
   TapHandler {

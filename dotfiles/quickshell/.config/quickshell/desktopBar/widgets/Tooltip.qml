@@ -1,5 +1,6 @@
 import Quickshell
 import QtQuick
+import qs.theme
 
 // Tooltip shown below `target`. It needs its own window because the bar is too short to hold it
 PopupWindow {
@@ -35,7 +36,7 @@ PopupWindow {
       text: tooltip.text
       // Names from outside, such as SSIDs, must not be read as HTML
       textFormat: Text.PlainText
-      color: "#cdd6f4"
+      color: Theme.text
     }
   }
 }

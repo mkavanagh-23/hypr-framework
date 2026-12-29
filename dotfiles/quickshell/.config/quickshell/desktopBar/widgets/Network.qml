@@ -1,6 +1,7 @@
 //import Quickshell
 import Quickshell.Io
 import QtQuick
+import qs.theme
 
 Item {
   id: root
@@ -181,7 +182,7 @@ Item {
 
       return "󰤭"
     }
-    color: "#cdd6f4"
+    color: Theme.text
   }
 
   HoverHandler {

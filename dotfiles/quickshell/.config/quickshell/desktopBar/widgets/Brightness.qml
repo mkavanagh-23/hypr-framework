@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell.Io
+import qs.theme
 
 Item {
   id: root
@@ -59,7 +60,7 @@ Item {
       return root.levelIcons[step - 1]
     }
 
-    color: "#cdd6f4"
+    color: Theme.text
     font.pixelSize: 18
   }
 

@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell.Services.UPower
+import qs.theme
 
 Item {
   id: root
@@ -36,7 +37,7 @@ Item {
       return icons[step - 1]
     }
 
-    color: root.low ? "#f38ba8" : "#cdd6f4"
+    color: root.low ? Theme.red : Theme.text
     font.pixelSize: 18
   }
 

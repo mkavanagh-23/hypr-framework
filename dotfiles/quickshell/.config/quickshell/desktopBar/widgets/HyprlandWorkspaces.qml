@@ -3,6 +3,7 @@ import Quickshell.Hyprland
 import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
+import qs.theme
 
 RowLayout {
   spacing: 6
@@ -44,7 +45,7 @@ RowLayout {
       implicitHeight: 28
       radius: 8
 
-      color: modelData.focused ? "#212830" : hover.hovered ? "#26cdd6f4" : "transparent"
+      color: modelData.focused ? Theme.focused : hover.hovered ? Theme.hover : "transparent"
 
       Behavior on color {
         ColorAnimation { duration: 120 }
@@ -67,7 +68,7 @@ RowLayout {
         Text {
           text: workspace.special ? "S" : workspace.modelData.name
           textFormat: Text.PlainText
-          color: "#cdd6f4"
+          color: Theme.text
           font.bold: workspace.modelData.focused
         }
 
@@ -102,7 +103,7 @@ RowLayout {
               anchors.centerIn: parent
               visible: app.icon === ""
               text: "\u{F08C6}"
-              color: "#cdd6f4"
+              color: Theme.text
               font.pixelSize: 16
             }
           }

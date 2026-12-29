@@ -4,6 +4,7 @@ import Quickshell.Services.SystemTray
 import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
+import qs.theme
 
 RowLayout {
   id: root
@@ -59,7 +60,7 @@ RowLayout {
         anchors.centerIn: parent
         visible: trayItem.isBlueman
         text: "\u{F0970}"
-        color: "#cdd6f4"
+        color: Theme.text
         font.pixelSize: 23
       }
 

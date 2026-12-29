@@ -1,5 +1,6 @@
 import QtQuick
 import qs.services as Services
+import qs.theme
 
 Item {
   id: root
@@ -19,14 +20,14 @@ Item {
     Text {
       anchors.verticalCenter: parent.verticalCenter
       text: "\u{F06B0}"
-      color: "#cdd6f4"
+      color: Theme.text
       font.pixelSize: 18
     }
 
     Text {
       anchors.verticalCenter: parent.verticalCenter
       text: Services.Updates.count
-      color: "#cdd6f4"
+      color: Theme.text
     }
   }
 

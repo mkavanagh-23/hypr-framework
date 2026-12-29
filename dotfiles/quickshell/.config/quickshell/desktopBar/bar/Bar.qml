@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import QtQuick.Layouts
 import qs.widgets
+import qs.theme
 
 Scope {
   Variants {
@@ -31,7 +32,7 @@ Scope {
 
       Rectangle {
         anchors.fill: parent
-        color: "#8A161617"
+        color: Theme.bar
 
         // Left modules
         RowLayout {
