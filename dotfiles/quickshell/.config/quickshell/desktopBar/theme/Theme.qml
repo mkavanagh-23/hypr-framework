@@ -8,6 +8,8 @@ Singleton {
   readonly property color background: "#161617"
   readonly property color text: "#c9c7cd"
   readonly property color red: "#ea83a5"
+  readonly property color orange: "#f5a191"
+  readonly property color yellow: "#e6b99d"
   readonly property color green: "#90b99f"
 
   // Same opacity as background-opacity in the ghostty config
