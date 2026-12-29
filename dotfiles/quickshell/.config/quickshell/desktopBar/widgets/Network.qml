@@ -1,4 +1,4 @@
-//import Quickshell
+import Quickshell
 import Quickshell.Io
 import QtQuick
 import qs.theme
@@ -191,6 +191,14 @@ Item {
     onHoveredChanged: {
       if (hovered) root.refreshIps()
     }
+  }
+
+  // Floats because of the title, see windowrules.lua.
+  // The delay lets the window reach its final size before nmtui draws
+  TapHandler {
+    onTapped: Quickshell.execDetached([
+      Quickshell.env("TERMINAL") || "ghostty", "--title=Network Manager", "-e", "sh", "-c", "sleep 0.2; exec nmtui"
+    ])
   }
 
   Tooltip {

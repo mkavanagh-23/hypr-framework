@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import Quickshell.Services.Pipewire
 import qs.theme
 
@@ -28,6 +29,11 @@ Item {
     onTapped: {
       if (root.audio) root.audio.muted = !root.audio.muted
     }
+  }
+
+  TapHandler {
+    acceptedButtons: Qt.RightButton
+    onTapped: Quickshell.execDetached(["pavucontrol"])
   }
 
   Tooltip {

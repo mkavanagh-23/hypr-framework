@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import Quickshell.Io
 import qs.theme
 
@@ -10,6 +11,8 @@ Item {
   property int temperature: 0
   property int weatherCode: 0
   property bool isDay: true
+  property real latitude: 0
+  property real longitude: 0
 
   readonly property var condition: describe(weatherCode, isDay)
 
@@ -67,8 +70,10 @@ Item {
     stdout: StdioCollector {
       onStreamFinished: {
         let current = null
+        let forecast = null
         try {
-          current = JSON.parse(this.text).current
+          forecast = JSON.parse(this.text)
+          current = forecast.current
         } catch (e) {
           // Empty or cut off when the request failed
         }
@@ -77,6 +82,8 @@ Item {
           root.temperature = Math.round(current.temperature_2m)
           root.weatherCode = current.weather_code
           root.isDay = current.is_day === 1
+          root.latitude = forecast.latitude
+          root.longitude = forecast.longitude
           root.loaded = true
         }
 
@@ -113,6 +120,13 @@ Item {
 
   HoverHandler {
     id: hover
+  }
+
+  // Open the weather for the same location in the browser
+  TapHandler {
+    onTapped: Quickshell.execDetached([
+      "xdg-open", "https://weather.com/weather/today/l/" + root.latitude.toFixed(2) + "," + root.longitude.toFixed(2)
+    ])
   }
 
   Tooltip {

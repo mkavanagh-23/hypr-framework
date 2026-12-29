@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import Quickshell.Services.Pipewire
 import qs.theme
 
@@ -57,6 +58,11 @@ Item {
       root.pendingScroll -= steps * 120
       root.audio.volume = Math.max(0, Math.min(1, root.audio.volume + steps * 0.03))
     }
+  }
+
+  TapHandler {
+    acceptedButtons: Qt.RightButton
+    onTapped: Quickshell.execDetached(["pavucontrol"])
   }
 
   Tooltip {
