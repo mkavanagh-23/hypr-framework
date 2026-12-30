@@ -34,7 +34,7 @@ PACKAGES=(
 AUR_PACKAGES=(carapace-bin zen-browser-bin nordvpn-bin papirus-folders)
 
 OPTIONAL_PACKAGES=(thunar discord tmux screen yt-dlp kitty sassc)
-OPTIONAL_AUR_PACKAGES=(tmux-sessionizer betterbird-bin betterdiscord-installer-bin)
+OPTIONAL_AUR_PACKAGES=(tmux-sessionizer betterbird-bin betterdiscord-installer-bin bdcli-bin)
 
 SERVICES=(NetworkManager bluetooth nordvpnd tailscaled)
 
@@ -173,7 +173,7 @@ link_dotfiles() {
     # Where these exist, stow links only the files inside them. Otherwise it links
     # the whole directory, and apps would write their own files into the repo
     mkdir -p "$HOME"/.config/{cider,BetterDiscord/themes} "$HOME"/.scripts "$HOME"/Pictures/Screenshots \
-        "$HOME"/.local/share/{themes,icons,color-schemes}
+        "$HOME"/.local/share/{themes,icons,color-schemes,applications}
 
     local -a conflicts packages
     local path

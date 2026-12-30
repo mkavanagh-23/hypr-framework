@@ -83,7 +83,7 @@ paru -S carapace-bin zen-browser-bin nordvpn-bin papirus-folders
 | --- | --- |
 | thunar, discord | Apps opened by keybinds |
 | tmux, tmux-sessionizer (AUR) | Opening the new project at the end of 'gh-new-repo.sh' |
-| betterdiscord-installer-bin (AUR) | Theming Discord, see [Discord](#discord) |
+| betterdiscord-installer-bin, bdcli-bin (AUR) | Theming Discord, see [Discord](#discord) |
 | betterbird-bin (AUR) | Mail client opened by Super + N, themed with 'betterbird/setup.sh' |
 | screen | 'serialmonitor.sh' |
 | yt-dlp | 'video-download.sh' |
@@ -119,7 +119,7 @@ Create these directories so that stow links only the files in this repo, not the
 
 ```
 mkdir -p ~/.config/cider ~/.config/BetterDiscord/themes ~/.scripts ~/Pictures/Screenshots
-mkdir -p ~/.local/share/themes ~/.local/share/icons ~/.local/share/color-schemes
+mkdir -p ~/.local/share/themes ~/.local/share/icons ~/.local/share/color-schemes ~/.local/share/applications
 ```
 
 Now you can link all config files using the script
@@ -206,7 +206,7 @@ The theme needs [BetterDiscord](https://betterdiscord.app). Client mods are agai
 2. Under BetterDiscord > Themes, turn on OldWorld
 3. Under BetterDiscord > Settings, turn on Transparency for the see-through background, and restart Discord
 
-A Discord update can remove BetterDiscord. Run the installer again if the theme is gone.
+A Discord update can remove BetterDiscord. Super + D and the Discord entry in Rofi run '~/.scripts/discord.sh', which puts it back before starting Discord. This needs bdcli-bin. If the theme is gone after Discord updated itself, quit Discord fully and open it again.
 
 ### Machine-specific settings
 
