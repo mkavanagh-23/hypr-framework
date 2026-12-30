@@ -1,0 +1,113 @@
+# Dotfiles
+
+Arch Linux, Hyprland (configured in Lua), Quickshell bar, Ghostty, zsh. Everything is themed with OldWorld colors in a dark and a light mode that can be switched at any time. `README.md` covers installing and per-app setup; this file is about changing things.
+
+These are the live configs of a desktop that is in use. Most edits take effect as soon as the file is saved.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `dotfiles/<package>/` | Stow packages. Each one mirrors `$HOME` |
+| `zen/`, `betterbird/` | Themes linked into a profile by their own `setup.sh`, as profile folder names are random |
+| `gtk4-oldworld/` | Sources and build script for the GTK4 theme |
+| `third_party/` | Submodules: `sunrise` (GTK3 base), `kanagawa` (GTK4 base, needed by the build) |
+| `install.sh`, `stow_all.sh` | New machine setup, and linking all packages again |
+
+`waybar` is the old bar, kept for reference. `kitty` has no light mode. Neither is in use.
+
+## Stow
+
+Stow links a whole directory if it doesn't exist in `$HOME` yet, and otherwise only the items inside it. So there are two cases:
+
+- **Linked as a directory:** most of `~/.config/<app>`, `~/.local/share/rofi`, `~/Pictures/Wallpapers`. New files in the repo are live immediately. Files that apps write there also land in the repo, so gitignore them if they're generated.
+- **Real directory with a link per item:** `~/.scripts`, `~/.config/cider`, `~/.local/share/{themes,icons,color-schemes}`, `~/.oh-my-zsh/custom/plugins`. After adding, renaming or removing something, link again:
+
+```
+stow --dir="$HOME/.dotfiles/dotfiles" --target="$HOME" --restow <package>
+```
+
+Check with `readlink -f <path>` when unsure. Edit the file in the repo, and don't replace a link in `$HOME` with a real file.
+
+## Theme switching
+
+`~/.scripts/theme-switch.sh light|dark|toggle|status|refresh` (in the `scripts` package) does all the switching. It is run by right-clicking the time in the bar, and by `systemmenu.sh`. `refresh` applies the saved mode to hyprpaper and mako again after a login or when a monitor is connected.
+
+The mode is saved in `~/.local/state/oldworld/mode` as `light` or `dark`. Dark is the default if the file is missing. The path is fixed, as not every config that reads it can expand variables.
+
+Rules to keep:
+
+- **Switching must never change a file tracked by git.** Put generated files in `~/.local/state/oldworld/`, or gitignore them.
+- **Anything generated has to be created by `theme-switch.sh`**, which `install.sh` runs once. Otherwise it's missing on a new machine.
+- **Don't change dark mode by accident** when working on light mode, and test both.
+- The script must also work without a running Hyprland, bar or mako.
+
+### How each app follows the mode
+
+| App | Mechanism | Colors in (under `dotfiles/` unless noted) |
+| --- | --- | --- |
+| Quickshell | Watches the mode file | `quickshell/.../desktopBar/theme/Theme.qml` |
+| Neovim | Watches the mode file | `nvim/.../lua/config/theme.lua` (light), the oldworld.nvim plugin (dark) |
+| Hyprland | Script reloads `lua/theme.lua`, which reads the mode through `lua/mode.lua` | `hypr/.../lua/theme.lua` |
+| hyprlock | `lock.sh` picks the config | `hyprlock.conf`, `hyprlock-light.conf`, shared `hyprlock-layout.conf` |
+| hyprpaper | Script sends the wallpapers over IPC | `hyprpaper.conf`, `hyprpaper-light.conf` |
+| mako | `light` mode turned on or off | `mako/.config/mako/config` |
+| Rofi | Optional `?import` of links in the state folder, which only exist in light mode | `rofi/.local/share/rofi/themes/colors/`, icons in `rofi/.config/rofi/light.rasi` |
+| btop | `themes/current.theme` link, then a signal | `btop/.../themes/` |
+| Starship, bat, fzf, syntax highlighting | `_oldworld_theme` in `.zshrc`, before each prompt | `.zshrc`, `starship.toml`, `bat/.../themes/` |
+| Ghostty | Desktop setting (`theme = light:…,dark:…`) | `ghostty/.../themes/` |
+| yazi | Terminal background | `yazi/.../flavors/` |
+| GTK4 | Desktop setting, through a media query in `gtk.css` | `gtk4-oldworld/palette-{dark,light}.scss` in the repo root |
+| GTK3 | gsettings `gtk-theme` | `gtk/.local/share/themes/Sunrise-Compact-{Dark,Light}` for colors, `gtk/.config/gtk-3.0/gtk.css` for rules |
+| Icons | gsettings `icon-theme`, and an `OldWorld-Icons` link for Qt | Papirus-Dark, Papirus-Light |
+| Qt and KDE | `Kvantum/Current` link and a generated `~/.config/kdeglobals`. Only read when an app starts | `qt/.config/Kvantum/OldWorld{,Light}`, `qt/.local/share/color-schemes/` |
+| Cider | Desktop setting, one CSS file for both modes | `cider/.../themes/topbar-glass.css` |
+| Zen, Betterbird | Desktop setting | `zen/`, `betterbird/` in the repo root |
+
+"Desktop setting" is `org.gnome.desktop.interface color-scheme` in gsettings, which apps receive through the XDG portal.
+
+## Colors
+
+Dark is based on [oldworld.nvim](https://github.com/dgox16/oldworld.nvim), which has no light variant. Light was derived from it by keeping each hue and darkening it until it's readable on a light background.
+
+| | Dark | Light |
+| --- | --- | --- |
+| Background | `#161617` | `#edebf0` |
+| Raised | `#1b1b1c` | `#f7f6f9` |
+| Selected | `#27272a` | `#dbd8e0` |
+| Border | `#3b3b3e` | `#c4c0cb` |
+| Text | `#c9c7cd` | `#27272a` |
+| Secondary text | `#9f9ca6` | `#56525e` |
+| Dim | `#6c6874` | `#6c6874` |
+| Red | `#ea83a5` | `#973254` |
+| Orange (accent) | `#f5a191` | `#8f3f30` |
+| Yellow | `#e6b99d` | `#7e4a2a` |
+| Green | `#90b99f` | `#3c5f48` |
+| Cyan | `#85b5ba` | `#375d61` |
+| Blue | `#92a2d5` or `#9ca2cf` | `#3c539d` |
+| Purple | `#aca1cf` | `#5c4b94` |
+| Magenta | `#e29eca` | `#933171` |
+
+**Transparency:** see-through backgrounds are 54% in dark mode and 65% in light mode, everywhere. Hyprland keeps windows opaque and only adds the blur, so an app has to draw its own see-through background. Paint it in one layer, as stacked layers add up. Text and popups stay solid or nearly so.
+
+## Theming another app
+
+1. Find out how the app can follow the mode, preferring the first that works:
+   1. It follows the desktop setting by itself, with a dark and a light theme or a `prefers-color-scheme` query.
+   2. It watches or reads the mode file.
+   3. `theme-switch.sh` changes a gitignored link or a generated file, then tells the app to reload. Add an `apply_<app>` function and call it at the end of the script.
+2. Add the light colors next to the dark ones, named `oldworld-light` or similar.
+3. Toggle several times with the app open, and once more after restarting it. Look at selected rows, disabled items, menus and dialogs, where fixed colors tend to hide.
+4. Run `git status` after toggling. It should show only your own changes.
+5. Add packages to `install.sh` and `README.md`, and the app to the table above.
+
+## Pitfalls
+
+- **Ghostty** blends opacity differently, so the background in `themes/oldworld-light` is `#bbbabd` on purpose. It shows as `#edebf0`.
+- **GTK4:** `oldworld-dark.css` and `oldworld-light.css` are built. Change the files in `gtk4-oldworld/` and run `build.sh` (needs `sassc`). `gtk-dark.css` is a link to `gtk.css`, so writing to one changes both.
+- **Hyprland** reloads when a file is saved. `theme-switch.sh` avoids `hyprctl reload`, as that turns the internal display back on when the lid is closed. Check `hyprctl configerrors` after editing.
+- **kdeglobals** is generated. Change the color schemes instead, then run `~/.scripts/theme-switch.sh "$(~/.scripts/theme-switch.sh status)"`.
+- **bat** needs `bat cache --build` after a theme changes. The yazi flavors link to bat's theme files.
+- **Cider** overwrites its config while it runs. Quit it fully before running `cider-apply-css.sh`.
+- **Zen and Betterbird** only read their CSS at startup. Their profiles hold logins and mail: close the app and make a backup before changing anything in a profile, and test on a separate profile.
+- **Papirus** folder colors are set with `papirus-folders`, outside this repo, and are the same in both modes.
