@@ -1,0 +1,7 @@
+/* Styles for web pages. Needs the same setting in user.js as userChrome.css.
+
+   Makes the page of the Unraid theme (../unraid/oldworld.css) see-through. Only that theme
+   uses this variable, so it does nothing on other sites. */
+:root {
+  --oldworld-page: transparent;
+}

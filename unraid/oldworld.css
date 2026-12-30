@@ -4,8 +4,8 @@
    Loaded through the Custom CSS box of the ThemeUI plugin, on top of its "Black and White"
    theme. See the Unraid section of README.md.
 
-   For a see-through page in Zen, add this below the @import:
-   :root { --oldworld-page: transparent; } */
+   The page is solid, unless the browser sets --oldworld-page. Zen does so in
+   ../zen/userContent.css, as a page can't tell Zen and Firefox apart. */
 
 :root {
   --ow-bg: #161617;
@@ -99,7 +99,6 @@
   --table-header-background-color: var(--ow-surface);
   --title-header-background-color: var(--ow-surface);
   --shade-bg-color: var(--ow-surface);
-  --footer-background-color: var(--ow-surface);
   --hover-table-row-background-color: color-mix(in srgb, var(--ow-text) 7%, transparent);
   --dashboard-title-action-color: color-mix(in srgb, var(--ow-text) 10%, transparent);
   --dashboard-icon-color: var(--ow-secondary);
@@ -124,11 +123,12 @@
   --hr-color: var(--ow-border);
   --small-shadow: 0 0 3px var(--ow-shadow);
 
-  /* Header, footer and scrollbars. The menu stays on screen while scrolling, so it's solid. */
+  /* Header, footer and scrollbars */
   --header-text-color: var(--ow-text);
   --header-text-primary: var(--ow-text);
-  --header-background-color: var(--ow-raised);
+  --header-background-color: color-mix(in srgb, var(--ow-raised) 65%, transparent);
   --footer-text: var(--ow-secondary);
+  --footer-background-color: var(--header-background-color);
   --scrollbar-color: var(--ow-border);
   --scrollbar-hover-color: var(--ow-dim);
 
@@ -358,6 +358,18 @@ body {
   background-color: var(--ow-orange);
 }
 
+/* The menu and footer stay on screen while scrolling, so they blur what's behind them. The
+   background is on the whole menu instead of its two halves, as they would blur separately. */
+.Theme--nav-top #menu,
+#footer {
+  background-color: var(--header-background-color);
+  backdrop-filter: blur(16px);
+}
+
+.Theme--nav-top .nav-tile {
+  background-color: transparent;
+}
+
 /* The menu of the gray and azure themes, which is at the side */
 .Theme--sidebar .nav-item a {
   color: var(--ow-secondary);
@@ -377,6 +389,7 @@ body {
 }
 
 .Theme--sidebar #menu {
+  background-color: var(--header-background-color);
   box-shadow: inset -1px 0 0 var(--ow-border);
 }
 
@@ -398,7 +411,8 @@ body {
   -webkit-text-fill-color: var(--ow-text) !important;
 }
 
-/* Tables */
+/* Tables. Unraid gives all of them the solid color of the page. */
+table:where(:not(.unapi *)),
 table.tablesorter,
 table.tablesorter tbody,
 table.tablesorter tbody tr {

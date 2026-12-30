@@ -323,10 +323,9 @@ The theme for Unraid's web interface is 'unraid/oldworld.css'. It needs Unraid 7
 
 ```
 @import url("https://cdn.jsdelivr.net/gh/mkavanagh-23/hypr-framework@main/unraid/oldworld.css");
-:root { --oldworld-page: transparent; }
 ```
 
-The second line makes the page see-through in Zen. Leave it out if you mostly use other browsers, as they show their own background color instead.
+The page is see-through in Zen once 'zen/setup.sh' has linked 'zen/userContent.css', and solid in other browsers.
 
 GitHub's own raw links don't work here, as browsers refuse to load them as CSS. The login page keeps the Black and White theme, because ThemeUI doesn't load custom CSS there.
 
