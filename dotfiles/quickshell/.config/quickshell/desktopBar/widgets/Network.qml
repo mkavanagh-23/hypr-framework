@@ -19,6 +19,27 @@ Item {
   property string localIp: ""
   property string publicIp: ""
 
+  // Bytes per second, or -1 until it has been measured
+  property real downloadRate: -1
+  property real uploadRate: -1
+
+  // The byte counters at the previous measurement, null before the first one
+  property var lastTraffic: null
+
+  function resetTraffic() {
+    lastTraffic = null
+    downloadRate = -1
+    uploadRate = -1
+  }
+
+  function formatRate(rate) {
+    if (rate < 0) return "…"
+    if (rate < 1e3) return Math.round(rate) + " B/s"
+    if (rate < 1e6) return (rate / 1e3).toFixed(1) + " kB/s"
+    if (rate < 1e9) return (rate / 1e6).toFixed(1) + " MB/s"
+    return (rate / 1e9).toFixed(1) + " GB/s"
+  }
+
   // Look up the IPs, keeping the previous ones on screen until the new ones arrive
   function refreshIps() {
     if (connectionType === "disconnected") return
@@ -82,8 +103,9 @@ Item {
         connectionName = newName
         deviceName = newDevice
 
-        // The old IPs don't apply to the new connection
+        // The old IPs and traffic don't apply to the new connection
         if (changed) {
+          resetTraffic()
           localIp = ""
           publicIp = ""
           if (hover.hovered) refreshIps()
@@ -153,6 +175,45 @@ Item {
     }
   }
 
+  // Bytes received and sent by each device since it came up
+  FileView {
+    id: trafficFile
+
+    path: "/proc/net/dev"
+
+    onLoaded: {
+      // Only measure while the tooltip is shown. The file is also read once at startup
+      if (!trafficTimer.running) return
+
+      const line = text().split("\n").find(l => l.trim().startsWith(root.deviceName + ":"))
+      if (!line) return
+
+      // After the name: 8 columns about receiving, then 8 about sending, each starting with the bytes
+      const columns = line.split(":")[1].trim().split(/\s+/).map(Number)
+      const traffic = { time: Date.now(), received: columns[0], sent: columns[8] }
+      const last = root.lastTraffic
+      root.lastTraffic = traffic
+      if (!last || traffic.time <= last.time) return
+
+      // The counters start over when the device is reset
+      const seconds = (traffic.time - last.time) / 1000
+      root.downloadRate = Math.max(0, traffic.received - last.received) / seconds
+      root.uploadRate = Math.max(0, traffic.sent - last.sent) / seconds
+    }
+  }
+
+  // Measure the traffic every second, only while the tooltip is shown
+  Timer {
+    id: trafficTimer
+
+    interval: 1000
+    running: hover.hovered && root.connectionType !== "disconnected"
+    repeat: true
+    triggeredOnStart: true
+    onTriggered: trafficFile.reload()
+    onRunningChanged: if (!running) root.resetTraffic()
+  }
+
   // Run processes on a timer
   Timer {
     interval: 5000
@@ -211,6 +272,8 @@ Item {
       if (root.connectionType === "wifi") lines.push("SSID: " + (root.ssid || "…"))
       lines.push("Local IP: " + (root.localIp || "…"))
       lines.push("Public IP: " + (root.publicIp || "…"))
+      lines.push("Download: " + root.formatRate(root.downloadRate))
+      lines.push("Upload: " + root.formatRate(root.uploadRate))
       return lines.join("\n")
     }
   }
