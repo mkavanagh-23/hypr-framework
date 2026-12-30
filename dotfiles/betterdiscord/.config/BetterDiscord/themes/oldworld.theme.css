@@ -1,0 +1,258 @@
+/**
+ * @name OldWorld
+ * @author mattkavs
+ * @version 1.0.0
+ * @description OldWorld colors in dark and light mode. Follows Discord's own theme setting.
+ */
+
+/* Set Discord's theme to follow the computer, and it switches along with
+   ~/.scripts/theme-switch.sh. The see-through background needs the Transparency setting
+   of BetterDiscord. Without it the background is solid. */
+
+.theme-dark {
+  --ow-tint: rgba(22, 22, 23, 0.5412);
+  --ow-bg: #161617;
+  --ow-raised: #1b1b1c;
+  --ow-selected: #27272a;
+  --ow-border: #3b3b3e;
+  --ow-text: #c9c7cd;
+  --ow-strong: #e3e1e6;
+  --ow-secondary: #9f9ca6;
+  --ow-muted: #8b8693;
+  --ow-red: #ea83a5;
+  --ow-orange: #f5a191;
+  --ow-yellow: #e6b99d;
+  --ow-green: #90b99f;
+  --ow-cyan: #85b5ba;
+  --ow-blue: #92a2d5;
+  --ow-purple: #aca1cf;
+  --ow-magenta: #e29eca;
+  --ow-on-accent: #161617;
+  /* Behind white text that Discord doesn't let themes change */
+  --ow-badge: #b04a6d;
+  --ow-brand: #a5523f;
+}
+
+.theme-light {
+  --ow-tint: rgba(237, 235, 240, 0.65);
+  --ow-bg: #edebf0;
+  --ow-raised: #f7f6f9;
+  --ow-selected: #dbd8e0;
+  --ow-border: #c4c0cb;
+  --ow-text: #27272a;
+  --ow-strong: #161617;
+  --ow-secondary: #56525e;
+  --ow-muted: #56525e;
+  --ow-red: #973254;
+  --ow-orange: #8f3f30;
+  --ow-yellow: #7e4a2a;
+  --ow-green: #3c5f48;
+  --ow-cyan: #375d61;
+  --ow-blue: #3c539d;
+  --ow-purple: #5c4b94;
+  --ow-magenta: #933171;
+  --ow-on-accent: #f7f6f9;
+  --ow-badge: #973254;
+  --ow-brand: #8f3f30;
+}
+
+.theme-dark,
+.theme-light {
+  /* Backgrounds */
+  --app-frame-background: var(--ow-bg);
+  --background-base-low: var(--ow-raised);
+  --background-base-lower: var(--ow-bg);
+  --background-base-lowest: var(--ow-bg);
+  --background-secondary-alt: var(--ow-selected);
+  --background-accent: var(--ow-border);
+  --background-surface-high: var(--ow-raised);
+  --background-surface-higher: var(--ow-raised);
+  --background-surface-highest: var(--ow-raised);
+  --bg-surface-raised: var(--ow-raised);
+  --card-background-default: var(--ow-raised);
+  --channel-background-default: var(--ow-bg);
+  --channeltextarea-background: var(--ow-raised);
+  --chat-background: var(--ow-bg);
+  --chat-background-default: var(--ow-raised);
+  --home-background: var(--ow-bg);
+  --modal-background: var(--ow-raised);
+  --modal-footer-background: var(--ow-raised);
+  --panel-bg: var(--ow-bg);
+  --user-profile-overlay-background: var(--ow-raised);
+  --user-profile-toolbar-background: var(--ow-raised);
+  --user-profile-activity-toolbar-background: var(--ow-raised);
+
+  /* Hovered and selected rows */
+  --background-mod-muted: color-mix(in srgb, var(--ow-text) 5%, transparent);
+  --background-mod-subtle: color-mix(in srgb, var(--ow-text) 9%, transparent);
+  --background-mod-normal: color-mix(in srgb, var(--ow-text) 13%, transparent);
+  --background-mod-strong: color-mix(in srgb, var(--ow-text) 18%, transparent);
+  --interactive-background-default: var(--background-mod-muted);
+  --interactive-background-hover: var(--background-mod-subtle);
+  --interactive-background-active: var(--background-mod-normal);
+  --interactive-background-selected: var(--background-mod-strong);
+  --message-background-hover: var(--background-mod-muted);
+  --control-secondary-background-default: var(--background-mod-subtle);
+  --control-secondary-background-hover: var(--background-mod-normal);
+  --control-secondary-background-active: var(--background-mod-strong);
+
+  /* Borders */
+  --app-frame-border: color-mix(in srgb, var(--ow-text) 12%, transparent);
+  --border-muted: color-mix(in srgb, var(--ow-text) 7%, transparent);
+  --border-subtle: color-mix(in srgb, var(--ow-text) 14%, transparent);
+  --border-normal: color-mix(in srgb, var(--ow-text) 22%, transparent);
+  --border-strong: color-mix(in srgb, var(--ow-text) 40%, transparent);
+  --border-focus: var(--ow-orange);
+  --card-border-default: var(--border-subtle);
+  --chat-border: var(--border-subtle);
+  --input-border-default: var(--border-normal);
+  --input-border-hover: var(--border-strong);
+  --input-border-active: var(--ow-orange);
+  --scrollbar-auto-thumb: color-mix(in srgb, var(--ow-text) 30%, transparent);
+  --scrollbar-auto-track: transparent;
+  --scrollbar-auto-scrollbar-color-thumb: var(--scrollbar-auto-thumb);
+  --scrollbar-auto-scrollbar-color-track: transparent;
+  --scrollbar-thin-thumb: var(--scrollbar-auto-thumb);
+
+  /* Text and icons */
+  --text-default: var(--ow-text);
+  --text-strong: var(--ow-strong);
+  --text-subtle: var(--ow-secondary);
+  --text-muted: var(--ow-muted);
+  --text-invert: var(--ow-bg);
+  --text-brand: var(--ow-orange);
+  --text-link: var(--ow-blue);
+  --chat-text-muted: var(--ow-muted);
+  --channels-default: var(--ow-secondary);
+  --channel-icon: var(--ow-secondary);
+  --channel-text-area-placeholder: var(--ow-muted);
+  --icon-default: var(--ow-text);
+  --icon-strong: var(--ow-strong);
+  --icon-subtle: var(--ow-secondary);
+  --icon-muted: var(--ow-muted);
+  --input-text-default: var(--ow-text);
+  --input-placeholder-text-default: var(--ow-muted);
+  --input-icon-default: var(--ow-secondary);
+  --interactive-text-default: var(--ow-secondary);
+  --interactive-text-hover: var(--ow-text);
+  --interactive-text-active: var(--ow-strong);
+  --interactive-icon-default: var(--ow-secondary);
+  --interactive-icon-hover: var(--ow-text);
+  --interactive-icon-active: var(--ow-strong);
+  --interactive-muted: color-mix(in srgb, var(--ow-text) 40%, transparent);
+  --control-secondary-text-default: var(--ow-text);
+  --control-secondary-text-hover: var(--ow-strong);
+  --control-secondary-text-active: var(--ow-strong);
+  --control-secondary-icon-default: var(--ow-text);
+  --control-secondary-icon-hover: var(--ow-strong);
+  --control-secondary-icon-active: var(--ow-strong);
+
+  /* Accent, instead of Discord's blue */
+  --background-brand: var(--ow-brand);
+  --brand-500: var(--ow-brand);
+  --blurple-50: var(--ow-brand);
+  --control-brand-foreground: var(--ow-orange);
+  --control-brand-foreground-new: var(--ow-orange);
+  --control-primary-background-default: var(--ow-orange);
+  --control-primary-background-hover: color-mix(in srgb, var(--ow-orange) 88%, var(--ow-strong));
+  --control-primary-background-active: color-mix(in srgb, var(--ow-orange) 78%, var(--ow-strong));
+  --control-primary-text-default: var(--ow-on-accent);
+  --control-primary-text-hover: var(--ow-on-accent);
+  --control-primary-text-active: var(--ow-on-accent);
+  --control-primary-icon-default: var(--ow-on-accent);
+  --control-primary-icon-hover: var(--ow-on-accent);
+  --control-primary-icon-active: var(--ow-on-accent);
+  --mention-background: color-mix(in srgb, var(--ow-orange) 18%, transparent);
+  --mention-foreground: var(--ow-orange);
+  --message-highlight-background-default: color-mix(in srgb, var(--ow-orange) 10%, transparent);
+  --message-highlight-background-hover: color-mix(in srgb, var(--ow-orange) 14%, transparent);
+  --message-mentioned-background-default: color-mix(in srgb, var(--ow-yellow) 12%, transparent);
+  --message-mentioned-background-hover: color-mix(in srgb, var(--ow-yellow) 17%, transparent);
+
+  /* Status */
+  --background-feedback-notification: var(--ow-badge);
+  --status-danger: var(--ow-red);
+  --status-online: var(--ow-green);
+  --status-positive: var(--ow-green);
+  --status-speaking: var(--ow-green);
+  --status-warning: var(--ow-yellow);
+  --text-feedback-critical: var(--ow-red);
+  --text-feedback-info: var(--ow-blue);
+  --text-feedback-positive: var(--ow-green);
+  --text-feedback-warning: var(--ow-yellow);
+  --text-status-dnd: var(--ow-red);
+  --text-status-idle: var(--ow-yellow);
+  --text-status-offline: var(--ow-muted);
+  --text-status-online: var(--ow-green);
+  --text-voice-connected: var(--ow-green);
+  --text-voice-disconnected: var(--ow-red);
+  --text-voice-speaking: var(--ow-green);
+  --border-feedback-critical: var(--ow-red);
+  --border-feedback-info: var(--ow-blue);
+  --border-feedback-positive: var(--ow-green);
+  --border-feedback-warning: var(--ow-yellow);
+
+  /* Code blocks */
+  --background-code: color-mix(in srgb, var(--ow-text) 7%, transparent);
+  --text-code: var(--ow-text);
+  --text-code-variable: var(--ow-text);
+  --text-code-comment: var(--ow-muted);
+  --text-code-keyword: var(--ow-purple);
+  --text-code-operator: var(--ow-secondary);
+  --text-code-string: var(--ow-green);
+  --text-code-regexp: var(--ow-green);
+  --text-code-addition: var(--ow-green);
+  --text-code-deletion: var(--ow-red);
+  --text-code-error: var(--ow-red);
+  --text-code-number: var(--ow-magenta);
+  --text-code-escape: var(--ow-magenta);
+  --text-code-type: var(--ow-yellow);
+  --text-code-builtin: var(--ow-yellow);
+  --text-code-decorator: var(--ow-yellow);
+  --text-code-title: var(--ow-blue);
+  --text-code-section: var(--ow-blue);
+  --text-code-link: var(--ow-blue);
+  --text-code-attribute: var(--ow-orange);
+  --text-code-property: var(--ow-cyan);
+  --text-code-namespace: var(--ow-cyan);
+  --text-code-bullet: var(--ow-cyan);
+  --text-code-tag: var(--ow-red);
+}
+
+/* See-through background, painted once by the app container. Discord's panes use these
+   variables if they're set, while menus and dialogs keep the solid colors above.
+   Class names end in a random part that changes with updates, so only match the start */
+html:has(body.bd-transparency) {
+  --background-gradient-app-frame: transparent;
+  --background-gradient-chat: transparent;
+  --background-gradient-high: transparent;
+  --background-gradient-lower: transparent;
+  --background-gradient-lowest: transparent;
+}
+html:has(body.bd-transparency),
+.bd-transparency,
+.bd-transparency #app-mount,
+.bd-transparency [class^="container_"]:has(> [class*="tabBody_"]),
+.bd-transparency [class^="page_"]:has([class*="chatContent_"]) {
+  background: transparent !important;
+}
+.bd-transparency [class^="app_"]:has([class*="layers_"]) {
+  background: var(--ow-tint) !important;
+}
+/* The tint would be too strong if it was painted twice */
+.bd-transparency [class^="app_"] [class^="app_"] {
+  background: transparent !important;
+}
+/* Server list, and fades that blend into a solid background */
+.bd-transparency [class*="wrapper_"]:has(> [class*="tree_"]),
+.bd-transparency [class*="sidebar_"]::after,
+.bd-transparency [class*="bottomRailNotifCenterButton_"]::before,
+.bd-transparency [class*="formWithLoadedChatInput_"]::before,
+.bd-transparency [class*="chatGradient_"],
+.bd-transparency [class*="chatTypingGradient"],
+.bd-transparency [class*="children_"]::after {
+  background: transparent !important;
+}
+.bd-transparency [class*="replyBadge_"] {
+  background: var(--background-mod-normal) !important;
+}

@@ -34,7 +34,7 @@ PACKAGES=(
 AUR_PACKAGES=(carapace-bin zen-browser-bin nordvpn-bin papirus-folders)
 
 OPTIONAL_PACKAGES=(thunar discord tmux screen yt-dlp kitty sassc)
-OPTIONAL_AUR_PACKAGES=(tmux-sessionizer betterbird-bin)
+OPTIONAL_AUR_PACKAGES=(tmux-sessionizer betterbird-bin betterdiscord-installer-bin)
 
 SERVICES=(NetworkManager bluetooth nordvpnd tailscaled)
 
@@ -172,7 +172,7 @@ link_dotfiles() {
 
     # Where these exist, stow links only the files inside them. Otherwise it links
     # the whole directory, and apps would write their own files into the repo
-    mkdir -p "$HOME"/.config/cider "$HOME"/.scripts "$HOME"/Pictures/Screenshots \
+    mkdir -p "$HOME"/.config/{cider,BetterDiscord/themes} "$HOME"/.scripts "$HOME"/Pictures/Screenshots \
         "$HOME"/.local/share/{themes,icons,color-schemes}
 
     local -a conflicts packages
@@ -265,6 +265,8 @@ Open each of these once, close it, then run its script to theme it:
   - Zen          $DOTFILES_DIR/zen/setup.sh
   - Betterbird   $DOTFILES_DIR/betterbird/setup.sh
   - Cider        ~/.scripts/cider-apply-css.sh
+
+Discord is themed through BetterDiscord, see "Discord" in the README.
 
 Right-click the time in the bar to switch between dark and light mode.
 EOF

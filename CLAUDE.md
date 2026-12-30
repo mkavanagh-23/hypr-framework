@@ -21,7 +21,7 @@ These are the live configs of a desktop that is in use. Most edits take effect a
 Stow links a whole directory if it doesn't exist in `$HOME` yet, and otherwise only the items inside it. So there are two cases:
 
 - **Linked as a directory:** most of `~/.config/<app>`, `~/.local/share/rofi`, `~/Pictures/Wallpapers`. New files in the repo are live immediately. Files that apps write there also land in the repo, so gitignore them if they're generated.
-- **Real directory with a link per item:** `~/.scripts`, `~/.config/cider`, `~/.local/share/{themes,icons,color-schemes}`, `~/.oh-my-zsh/custom/plugins`. After adding, renaming or removing something, link again:
+- **Real directory with a link per item:** `~/.scripts`, `~/.config/cider`, `~/.config/BetterDiscord/themes`, `~/.local/share/{themes,icons,color-schemes}`, `~/.oh-my-zsh/custom/plugins`. After adding, renaming or removing something, link again:
 
 ```
 stow --dir="$HOME/.dotfiles/dotfiles" --target="$HOME" --restow <package>
@@ -62,6 +62,7 @@ Rules to keep:
 | Icons | gsettings `icon-theme`, and an `OldWorld-Icons` link for Qt | Papirus-Dark, Papirus-Light |
 | Qt and KDE | `Kvantum/Current` link and a generated `~/.config/kdeglobals`. Only read when an app starts | `qt/.config/Kvantum/OldWorld{,Light}`, `qt/.local/share/color-schemes/` |
 | Cider | Desktop setting, one CSS file for both modes | `cider/.../themes/topbar-glass.css` |
+| Discord | Desktop setting, one BetterDiscord theme for both modes | `betterdiscord/.../themes/oldworld.theme.css` |
 | Zen, Betterbird | Desktop setting | `zen/`, `betterbird/` in the repo root |
 
 "Desktop setting" is `org.gnome.desktop.interface color-scheme` in gsettings, which apps receive through the XDG portal.
@@ -109,5 +110,6 @@ Dark is based on [oldworld.nvim](https://github.com/dgox16/oldworld.nvim), which
 - **kdeglobals** is generated. Change the color schemes instead, then run `~/.scripts/theme-switch.sh "$(~/.scripts/theme-switch.sh status)"`.
 - **bat** needs `bat cache --build` after a theme changes. The yazi flavors link to bat's theme files.
 - **Cider** overwrites its config while it runs. Quit it fully before running `cider-apply-css.sh`.
+- **Discord** class names end in a random part that changes with updates, so set its CSS variables where possible and only match the start of a class. The see-through part only applies with BetterDiscord's Transparency setting, which needs a restart. After editing the theme, run `touch -h ~/.config/BetterDiscord/themes/oldworld.theme.css` to reload it, as BetterDiscord doesn't notice changes behind a link.
 - **Zen and Betterbird** only read their CSS at startup. Their profiles hold logins and mail: close the app and make a backup before changing anything in a profile, and test on a separate profile.
 - **Papirus** folder colors are set with `papirus-folders`, outside this repo, and are the same in both modes.

@@ -83,6 +83,7 @@ paru -S carapace-bin zen-browser-bin nordvpn-bin papirus-folders
 | --- | --- |
 | thunar, discord | Apps opened by keybinds |
 | tmux, tmux-sessionizer (AUR) | Opening the new project at the end of 'gh-new-repo.sh' |
+| betterdiscord-installer-bin (AUR) | Theming Discord, see [Discord](#discord) |
 | betterbird-bin (AUR) | Mail client opened by Super + N, themed with 'betterbird/setup.sh' |
 | screen | 'serialmonitor.sh' |
 | yt-dlp | 'video-download.sh' |
@@ -117,7 +118,7 @@ git clone https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
 Create these directories so that stow links only the files in this repo, not the whole directories. Otherwise apps would write their own files into the repo:
 
 ```
-mkdir -p ~/.config/cider ~/.scripts ~/Pictures/Screenshots
+mkdir -p ~/.config/cider ~/.config/BetterDiscord/themes ~/.scripts ~/Pictures/Screenshots
 mkdir -p ~/.local/share/themes ~/.local/share/icons ~/.local/share/color-schemes
 ```
 
@@ -193,9 +194,19 @@ Most apps switch while they are open. These need something more:
 
 - Dolphin and other Qt apps have to be opened again
 - An open terminal's prompt, fzf and syntax highlighting change at the next prompt
-- Zen, Betterbird and Cider have to be set up once, see below
+- Zen, Betterbird, Cider and Discord have to be set up once, see below
 
 The light colors are derived from OldWorld, which only has dark variants. Hyprland's and hyprlock's light colors are in 'dotfiles/hypr/.config/hypr', and those of other apps are in files called 'oldworld-light' or 'OldWorldLight' in their own package.
+
+### Discord
+
+The theme needs [BetterDiscord](https://betterdiscord.app). Client mods are against Discord's terms of service, so using it is at your own risk. Install it with its installer, then in Discord's settings:
+
+1. Under Appearance, set the theme to follow the computer
+2. Under BetterDiscord > Themes, turn on OldWorld
+3. Under BetterDiscord > Settings, turn on Transparency for the see-through background, and restart Discord
+
+A Discord update can remove BetterDiscord. Run the installer again if the theme is gone.
 
 ### Machine-specific settings
 
