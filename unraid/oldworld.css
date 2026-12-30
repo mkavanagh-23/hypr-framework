@@ -21,6 +21,7 @@
   --ow-yellow: #e6b99d;
   --ow-green: #90b99f;
   --ow-blue: #92a2d5;
+  --ow-purple: #aca1cf;
   --ow-on-accent: #161617;
   /* Laid over the page, so that a see-through page shows through tables and tiles too.
      Looks the same as the raised color on a solid page. */
@@ -54,6 +55,7 @@
     --ow-yellow: #7e4a2a;
     --ow-green: #3c5f48;
     --ow-blue: #3c539d;
+    --ow-purple: #5c4b94;
     --ow-on-accent: #f7f6f9;
     --ow-surface: rgba(255, 255, 255, 0.55);
     --ow-shadow: rgba(39, 39, 42, 0.18);
@@ -554,9 +556,111 @@ a.info span,
   background: var(--ow-selected) !important;
 }
 
+/* Apps tab (Community Applications). Its colors load after this file, so these need the
+   higher priority of :root[class]. */
+:root[class] {
+  --border-color: var(--ow-border);
+  --a-color: var(--ow-blue);
+  --template-background: var(--ow-surface);
+  --template-hover-background: var(--ow-selected);
+  --template-favourite: color-mix(in srgb, var(--ow-orange) 14%, var(--ow-raised));
+  --sidebar-background: var(--ow-raised);
+  --sidebar-text: var(--ow-text);
+  --support-popup-background: var(--ow-selected);
+  --support-popup-text: var(--ow-text);
+  --mod-comment-border: var(--ow-red);
+  --unraid-66-color: var(--ow-orange);
+  --ca-legacy-background-color: var(--ow-bg);
+  --tooltipster-content: var(--ow-text);
+  --chart-grid: var(--ow-border);
+
+  --ca-red-color: var(--ow-red);
+  --ca-green-color: var(--ow-green);
+  --ca-warning-color: var(--ow-yellow);
+  --ca-white-color: var(--ow-on-accent);
+  --ca-grey-color: var(--ow-secondary);
+  --ca-light-grey-color: var(--ow-red);
+  --ca-teal-color: var(--ow-green);
+  --ca-red-error-color: var(--ow-red);
+  --ca-dark-blue-color: var(--ow-text);
+  --ca-light-bg-color: var(--ow-selected);
+  --ca-yellow-color: var(--ow-yellow);
+  --ca-shadow-color: var(--ow-shadow);
+
+  /* Ribbons in the corner of an app */
+  --ca-orange-color: var(--ow-orange);
+  --ca-purple-color: var(--ow-purple);
+  --ca-dark-purple-color: var(--ow-blue);
+  --ca-dark-green-color: var(--ow-green);
+  --ca-dark-red-color: var(--ow-red);
+
+  /* Search suggestions. The first is also the text on the ribbons. */
+  --ca-named-white: var(--ow-raised);
+  --ca-hsl-white: var(--ow-raised);
+  --ca-named-black: var(--ow-text);
+  --ca-named-red: var(--ow-text);
+  --ca-hsl-light-blue: var(--ow-selected);
+  --ca-hsl-dark-blue: var(--ow-orange);
+  --ca-hsl-yellow: var(--yellow-500);
+  --ca-hsl-light-yellow: var(--yellow-500);
+  --ca-hsl-green: transparent;
+}
+
+/* These stay on screen while scrolling, like the menu */
+.searchAreaHolder .searchArea,
+.mainArea .navigationSection,
+.mainArea .multi_installDiv {
+  background-color: var(--header-background-color);
+  backdrop-filter: blur(16px);
+}
+
+/* The categories cover the apps on a small screen, and are next to them otherwise */
+@media (min-width: 769px) {
+  .mobileMenu .menuItems {
+    background-color: transparent;
+  }
+}
+
+.caButton.caButton {
+  background: var(--ow-selected);
+}
+
+.caButton.caButton:hover {
+  background: var(--ow-orange);
+}
+
+.ca_holder:hover .caButton:not(:hover),
+.dockerHubHolder:hover .caButton:not(:hover) {
+  background: var(--ow-border);
+}
+
+.fav.fav {
+  background: color-mix(in srgb, var(--ow-green) 30%, var(--ow-raised)) !important;
+}
+
+.awesomplete mark {
+  color: inherit;
+}
+
+/* Long descriptions fade into the solid color of the card, which a see-through one doesn't
+   have, so they end in dots instead */
+.cardDescription .cardDesc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.cardDescription .cardDesc::after {
+  content: none;
+}
+
 /* Fields */
 input {
   accent-color: var(--ow-orange);
+}
+
+input::placeholder {
+  color: var(--ow-secondary) !important;
 }
 
 input:focus,
