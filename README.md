@@ -82,7 +82,7 @@ paru -S carapace-bin zen-browser-bin nordvpn-bin papirus-folders
 | Package | Used for |
 | --- | --- |
 | thunar, discord | Apps opened by keybinds |
-| tmux, tmux-sessionizer (AUR) | Opening the new project at the end of 'gh-new-repo.sh' |
+| tmux, tmux-sessionizer (AUR) | Project picker opened by Super + T, and opening the new project at the end of 'gh-new-repo.sh' |
 | betterdiscord-installer-bin, bdcli-bin (AUR) | Theming Discord, see [Discord](#discord) |
 | betterbird-bin (AUR) | Mail client opened by Super + N, themed with 'betterbird/setup.sh' |
 | screen | 'serialmonitor.sh' |
@@ -310,6 +310,7 @@ All keybinds are in 'dotfiles/hypr/.config/hypr/lua/keybinds.lua'.
 | Super + Shift + Space | Web search |
 | Super + E / F | File manager (yazi) / browser |
 | Super + C | Clipboard history |
+| Super + T | Open a project in tmux (tms) |
 | Super + M | System menu |
 | Super + Shift + M | Power menu |
 | Super + Z | Lock |

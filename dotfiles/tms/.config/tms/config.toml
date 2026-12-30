@@ -5,3 +5,12 @@ depth = 10
 [[search_dirs]]
 path = "$HOME/.dotfiles"
 depth = 10
+
+# OldWorld colors. Names are the terminal's own colors, which follow dark and light mode.
+# Yellow is the closest to the orange accent, and #6c6874 is readable in both modes
+[picker_colors]
+highlight_color = "Yellow"
+highlight_text_color = "Black"
+border_color = "#6c6874"
+info_color = "#6c6874"
+prompt_color = "Yellow"

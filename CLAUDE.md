@@ -63,6 +63,8 @@ Rules to keep:
 | Starship, bat, fzf, syntax highlighting | `_oldworld_theme` in `.zshrc`, before each prompt | `.zshrc`, `starship.toml`, `bat/.../themes/` |
 | File names in `ls`, completions, `fd` | Terminal colors, set once through `LS_COLORS` and `EZA_COLORS` | `.zshrc` |
 | Ghostty | Desktop setting (`theme = light:…,dark:…`) | `ghostty/.../themes/` |
+| tmux | Asks the terminal, and picks its `dark-theme-*` or `light-theme-*` colors. Use names like `themeyellow` in styles, not hex codes | `tmux/.tmux.conf` |
+| tms (tmux project picker) | Terminal colors | `tms/.config/tms/config.toml` |
 | yazi | Terminal background | `yazi/.../flavors/` |
 | GTK4 | Desktop setting, through a media query in `gtk.css` | `gtk4-oldworld/palette-{dark,light}.scss` in the repo root |
 | GTK3 | gsettings `gtk-theme` | `gtk/.local/share/themes/Sunrise-Compact-{Dark,Light}` for colors, `gtk/.config/gtk-3.0/gtk.css` for rules |
