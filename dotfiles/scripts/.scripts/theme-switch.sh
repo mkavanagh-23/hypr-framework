@@ -134,6 +134,8 @@ apply_system() {
     # GTK3 apps only follow the theme name
     gsettings set org.gnome.desktop.interface gtk-theme "Sunrise-Compact-${1^}"
     gsettings set org.gnome.desktop.interface icon-theme "Papirus-${1^}"
+    # The same in both modes. Other apps get it from fontconfig
+    gsettings set org.gnome.desktop.interface monospace-font-name "GeistMono Nerd Font Mono 11"
 }
 
 apply_mako() {

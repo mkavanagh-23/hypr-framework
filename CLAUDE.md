@@ -61,6 +61,7 @@ Rules to keep:
 | qimgv | Script copies the theme to `~/.config/qimgv/theme.conf`, and sets the opacity in `qimgv.conf`. Only read when it starts | `qimgv/.local/share/qimgv-themes/` |
 | PhotoCraft and other Craft apps | Desktop setting, one theme file for both modes. Script selects it if no theme was chosen yet | `artcraft/.config/ArtCraft/themes/library/oldworld.json` |
 | Starship, bat, fzf, syntax highlighting | `_oldworld_theme` in `.zshrc`, before each prompt | `.zshrc`, `starship.toml`, `bat/.../themes/` |
+| File names in `ls`, completions, `fd` | Terminal colors, set once through `LS_COLORS` and `EZA_COLORS` | `.zshrc` |
 | Ghostty | Desktop setting (`theme = light:…,dark:…`) | `ghostty/.../themes/` |
 | yazi | Terminal background | `yazi/.../flavors/` |
 | GTK4 | Desktop setting, through a media query in `gtk.css` | `gtk4-oldworld/palette-{dark,light}.scss` in the repo root |
@@ -113,6 +114,8 @@ Dark is based on [oldworld.nvim](https://github.com/dgox16/oldworld.nvim), which
 
 - **Ghostty** blends opacity differently, so the background in `themes/oldworld-light` is `#bbbabd` on purpose. It shows as `#edebf0`.
 - **GTK4:** `oldworld-dark.css` and `oldworld-light.css` are built. Change the files in `gtk4-oldworld/` and run `build.sh` (needs `sassc`). `gtk-dark.css` is a link to `gtk.css`, so writing to one changes both.
+- **Terminal dark gray** (color 8, code 90) is nearly invisible in dark mode. Use `#6c6874` for dim text, which works in both modes.
+- **Monospace font:** `fontconfig/.config/fontconfig/fonts.conf` makes GeistMono the default. Qt and GTK have their own setting, in `qt5ct.conf`, `qt6ct.conf` and `theme-switch.sh`.
 - **Hyprland** reloads when a file is saved. `theme-switch.sh` avoids `hyprctl reload`, as that turns the internal display back on when the lid is closed. Check `hyprctl configerrors` after editing.
 - **Hyprland dialogs:** a program that started while `hyprtoolkit.conf` didn't exist doesn't notice it being created. Run `systemctl --user restart hyprpolkitagent` once if the password prompt has the wrong colors.
 - **mpv:** the bars around a video stay solid black in both modes, on purpose. Hyprland can't blur the video behind the controls, so `shaders/bar-blur.glsl` does, and `oldworld.lua` only loads it while the control bar covers part of the video. In fullscreen, Hyprland switches the display to HDR (`render:cm_auto_hdr`), which changes the colors in screenshots.

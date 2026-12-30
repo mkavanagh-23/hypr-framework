@@ -101,6 +101,20 @@ fi
 alias la="ls -a"
 alias stow-config="stow --dir=$HOME/.dotfiles/dotfiles --target=$HOME"
 
+# Colors of file names in ls, completions, fd and tree. The numbers are the terminal's own colors,
+# so they follow the mode by themselves. #6c6874 is readable in both modes, unlike the terminal's
+# dark gray (90), and no file type gets a solid background
+_oldworld_dim='38;2;108;104;116'
+eval "$(dircolors -b)"
+LS_COLORS="${LS_COLORS//=00;90/=$_oldworld_dim}"
+LS_COLORS="${(j.:.)${(@)${(@s.:.)LS_COLORS}:#(pi|so|do|bd|cd|or|su|sg|tw|ow|st)=*}}"
+LS_COLORS+=":pi=33:so=35:do=35:bd=01;33:cd=01;33:or=01;31:su=01;31:sg=01;31:tw=01;34:ow=01;34:st=01;34"
+export LS_COLORS
+export EZA_COLORS="xx=${_oldworld_dim}:tm=${_oldworld_dim}"
+unset _oldworld_dim
+# Completions that don't come from Carapace, which reads LS_COLORS itself
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+
 # Ctrl+T (files), Ctrl+R (history) and Alt+C (folders). fzf-zsh-plugin only looks for these in ~/.fzf
 [[ -r /usr/share/fzf/key-bindings.zsh ]] && source /usr/share/fzf/key-bindings.zsh
 
