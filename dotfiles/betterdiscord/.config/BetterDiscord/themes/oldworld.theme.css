@@ -219,6 +219,15 @@
   --text-code-tag: var(--ow-red);
 }
 
+/* No minimize, maximize and close buttons, as Hyprland has keybinds for that */
+[class*="winButtons_"],
+[class^="winButton_"] {
+  display: none !important;
+}
+[class*="trailing_"]:has([class*="winButtons_"]) {
+  padding-inline-end: 12px;
+}
+
 /* See-through background, painted once by the app container. Discord's panes use these
    variables if they're set, while menus and dialogs keep the solid colors above.
    Class names end in a random part that changes with updates, so only match the start */
