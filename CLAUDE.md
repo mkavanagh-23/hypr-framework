@@ -65,6 +65,7 @@ Rules to keep:
 | File names in `ls`, completions, `fd` | Terminal colors, set once through `LS_COLORS` and `EZA_COLORS` | `.zshrc` |
 | Ghostty | Desktop setting (`theme = light:…,dark:…`) | `ghostty/.../themes/` |
 | tmux | Asks the terminal, and picks its `dark-theme-*` or `light-theme-*` colors. Use names like `themeyellow` in styles, not hex codes | `tmux/.tmux.conf` |
+| PowerShell | Terminal colors, and `#6c6874` for dim text | `powershell/.config/powershell/profile.ps1` |
 | tms (tmux project picker) | Terminal colors | `tms/.config/tms/config.toml` |
 | yazi | Terminal background | `yazi/.../flavors/` |
 | GTK4 | Desktop setting, through a media query in `gtk.css` | `gtk4-oldworld/palette-{dark,light}.scss` in the repo root |

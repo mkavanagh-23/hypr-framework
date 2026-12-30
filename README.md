@@ -95,6 +95,7 @@ paru -S carapace-bin zen-browser-bin nordvpn-bin papirus-folders
 | localsend (AUR) | Sending files to other devices |
 | collabora-office-bin (AUR), bubblewrap | Office apps. bubblewrap is needed for the theme |
 | vim | Default editor in SSH sessions, see '.zshrc' |
+| powershell-bin (AUR) | PowerShell, started with 'pwsh' |
 | hyprpwcenter | Audio settings window |
 | sassc | Rebuilding the GTK4 theme |
 | kitty | Alternative terminal, config included |
