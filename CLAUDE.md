@@ -15,7 +15,7 @@ These are the live configs of a desktop that is in use. Most edits take effect a
 | `third_party/` | Submodules: `sunrise` (GTK3 base), `kanagawa` (GTK4 base, needed by the build), `framework-penguin` (Plymouth theme) |
 | `install.sh`, `stow_all.sh` | New machine setup, and linking all packages again |
 
-`waybar` is the old bar, kept for reference. `kitty` has no light mode. Neither is in use.
+`kitty` has no light mode and isn't in use.
 
 ## Stow
 

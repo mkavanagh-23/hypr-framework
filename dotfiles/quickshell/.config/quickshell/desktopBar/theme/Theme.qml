@@ -13,7 +13,7 @@ Singleton {
 
   readonly property color background: light ? "#edebf0" : "#161617"
   readonly property color text: light ? "#27272a" : "#c9c7cd"
-  // Icons that are off, muted or disconnected, and secondary text. Was @subtext4 in waybar
+  // Icons that are off, muted or disconnected, and secondary text
   readonly property color dim: "#6c6874"
   readonly property color red: light ? "#973254" : "#ea83a5"
   readonly property color orange: light ? "#8f3f30" : "#f5a191"

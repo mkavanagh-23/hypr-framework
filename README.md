@@ -340,7 +340,7 @@ The last command selects the current theme again, in case an update added files 
 
 ## Notes
 
-The 'waybar' package is the previous bar, kept for reference. 'lights-status.sh', 'lights-toggle.sh', 'vpn-status.sh' and 'weather.sh' were written for it and are not used by Quickshell.
+'lights-status.sh' and 'lights-toggle.sh' control the bedroom lights through Home Assistant. They are not used by Quickshell yet.
 The C++ templates in 'cpp' are not linked by 'stow_all.sh'.
 
 
