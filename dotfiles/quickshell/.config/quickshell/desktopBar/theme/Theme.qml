@@ -24,7 +24,6 @@ Singleton {
   // Same opacity as background-opacity in the ghostty config.
   // Light needs more, or the wallpaper behind it makes the text hard to read
   readonly property color bar: Qt.alpha(background, light ? 0.65 : 0.5412)
-  readonly property color popup: Qt.alpha(background, 0.9)
 
   // Popup borders and menu separators
   readonly property color border: Qt.alpha(text, 0.2)

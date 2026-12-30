@@ -100,7 +100,7 @@ Dark is based on [oldworld.nvim](https://github.com/dgox16/oldworld.nvim), which
 | Purple | `#aca1cf` | `#5c4b94` |
 | Magenta | `#e29eca` | `#933171` |
 
-**Transparency:** see-through backgrounds are 54% in dark mode and 65% in light mode, everywhere. Hyprland keeps windows opaque and only adds the blur, so an app has to draw its own see-through background. Paint it in one layer, as stacked layers add up. This includes dialog windows, such as the password prompt. Text, buttons, menus and tooltips stay solid or nearly so.
+**Transparency:** see-through backgrounds are 54% in dark mode and 65% in light mode, everywhere. Hyprland keeps windows opaque and only adds the blur, so an app has to draw its own see-through background. Paint it in one layer, as stacked layers add up. This includes dialog windows, such as the password prompt. Text, buttons, menus and tooltips stay solid or nearly so, except the tooltips and tray menus of the bar, which are as see-through as the bar itself.
 
 ## Theming another app
 
