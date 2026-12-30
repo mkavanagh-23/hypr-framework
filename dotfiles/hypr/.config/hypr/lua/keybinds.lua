@@ -39,7 +39,7 @@ exec("XF86AudioNext", "playerctl next", { locked = true })
 exec("XF86MonBrightnessDown", "brightnessctl set 5%- --min-value=1", { locked = true, repeating = true })
 exec("XF86MonBrightnessUp", "brightnessctl set +5%", { locked = true, repeating = true })
 --exec("XF86RFKill", "/usr/bin/rfkill toggle all", { locked = true, non_consuming = true })
---exec("XF86AudioMedia", "f12 option", { locked = true })
+exec("XF86AudioMedia", "$HOME/.scripts/theme-switch.sh toggle", { locked = true })
 
 -- Window Management
 hl.bind(m .. "Y", hl.dsp.layout("togglesplit"))
