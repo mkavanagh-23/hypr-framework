@@ -27,10 +27,6 @@ exec("SHIFT + Print", "grimshot --notify savecopy anything", { locked = true })
 exec(m .. "SHIFT + P", "grimshot --notify savecopy area")
 exec(m .. "P", "grimshot --notify savecopy anything")
 exec(m .. "SHIFT + H", "killall qs || qs -c desktopBar")
---local shaders = { "none", "dark", "crt", "chromatic", "drugs", "retro", "vhs1", "vhs2", "vhs3" }
---for i, shader in ipairs(shaders) do
---    exec(m .. "CTRL + " .. (i - 1), "$HOME/.scripts/shader-" .. shader .. ".sh", { locked = true })
---end
 
 -- Top bar controls
 exec("XF86AudioMute", "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", { locked = true })
