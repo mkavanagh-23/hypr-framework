@@ -22,6 +22,7 @@ options=(
   "$vpn_option"
   "$theme_option"
   "New Git Project"
+  "Serial Monitor"
   "Print Screen"
 )
 
@@ -32,6 +33,7 @@ actions["Network Settings"]="ghostty -e zsh -c 'sleep 0.2 && nmtui'"
 actions["$vpn_option"]="$HOME/.scripts/vpn-connect.sh"
 actions["$theme_option"]="$HOME/.scripts/theme-switch.sh toggle"
 actions["New Git Project"]="$HOME/.scripts/gh-new-repo.sh"
+actions["Serial Monitor"]="$HOME/.scripts/serialmonitor.sh"
 actions["Print Screen"]="grimshot --notify savecopy screen"
 
 # Prompt user using rofi in dmenu mode

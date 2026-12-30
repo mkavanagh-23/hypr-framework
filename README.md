@@ -85,7 +85,7 @@ paru -S carapace-bin zen-browser-bin nordvpn-bin papirus-folders
 | tmux, tmux-sessionizer (AUR) | Project picker opened by Super + T, and opening the new project at the end of 'gh-new-repo.sh' |
 | betterdiscord-installer-bin, bdcli-bin (AUR) | Theming Discord, see [Discord](#discord) |
 | betterbird-bin (AUR) | Mail client opened by Super + N, themed with 'betterbird/setup.sh' |
-| screen | 'serialmonitor.sh' |
+| screen | Serial Monitor in the system menu (Super + M), for devices such as an Arduino. Needs the 'uucp' group, see [Services and shell](#services-and-shell) |
 | yt-dlp | 'video-download.sh' |
 | chafa | Viewing images in the terminal |
 | [Cider](https://cider.sh/) | Music player, themed with 'cider-apply-css.sh' |
@@ -171,7 +171,13 @@ sudo usermod -aG nordvpn $USER
 chsh -s /usr/bin/zsh
 ```
 
-Log out and back in for the group and shell to apply. There is no display manager: logging in on tty1 starts Hyprland from '.zprofile'.
+To use serial devices, also add your user to the group that owns them:
+
+```
+sudo usermod -aG uucp $USER
+```
+
+Log out and back in for the groups and shell to apply. There is no display manager: logging in on tty1 starts Hyprland from '.zprofile'.
 
 ### First-time setup
 
