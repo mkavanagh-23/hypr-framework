@@ -71,6 +71,7 @@ Rules to keep:
 | Cider | Desktop setting, one CSS file for both modes | `cider/.../themes/topbar-glass.css` |
 | Discord | Desktop setting, one BetterDiscord theme for both modes | `betterdiscord/.../themes/oldworld.theme.css` |
 | LocalSend | Desktop setting. Only takes one accent color, `F5A191`, and derives the rest, so backgrounds are solid and slightly red | Its own settings, which also hold a private key: never add them to the repo |
+| Collabora Office | Desktop setting, only read when it starts. `collabora.sh` adds one CSS file for both modes. Can't have a see-through window | `collabora/.local/share/collabora-theme/oldworld.css` |
 | Zen, Betterbird | Desktop setting | `zen/`, `betterbird/` in the repo root |
 
 "Desktop setting" is `org.gnome.desktop.interface color-scheme` in gsettings, which apps receive through the XDG portal.
@@ -127,5 +128,6 @@ Dark is based on [oldworld.nvim](https://github.com/dgox16/oldworld.nvim), which
 - **Zen and Betterbird** only read their CSS at startup. Their profiles hold logins and mail: close the app and make a backup before changing anything in a profile, and test on a separate profile.
 - **Claude Code:** `~/.claude/themes/oldworld.json` is generated, so editing it there or in `/theme` is lost at the next switch. Never put a `.claude` folder in a stow package: on a new machine stow would link all of `~/.claude`, and its credentials would land in the repo.
 - **Craft apps** can't have a see-through window: their theme format refuses surfaces with alpha. One unknown color name makes them refuse the whole file, and names differ between versions, so only use names that the installed apps' built-in themes use. ArtCraft Launcher needs 0.21.3 or later, and doesn't follow the theme shared by the other apps while its "ThemeCraft sync" flag is off. Its own choice is `theme_source:Mine,own_theme:Some("oldworld")` in `~/.local/share/ai.storyteller.artcraft-launcher/app.ron`, which it overwrites while it runs.
+- **Collabora Office** only reads CSS from `/usr/share/coolwsd`, so `collabora.sh` uses `bwrap` to show it copies of two files with the theme added. Nothing in `/usr` changes. An update can rename colors or files: if a file is gone, it starts without the theme. A second start is handed to the window that's already open, so close it fully before testing (its process is called `main`, find it with `pgrep -f '^coda-qt'`).
 - **Clipboard history:** `clipboard.sh` keeps it in `$XDG_RUNTIME_DIR/clipboard`, never on disk, as it can hold passwords. A copy of empty text also removes the newest entry, because that's how browser extensions clear a password.
 - **Papirus** folder colors are set with `papirus-folders`, outside this repo, and are the same in both modes.

@@ -33,8 +33,8 @@ PACKAGES=(
 )
 AUR_PACKAGES=(carapace-bin zen-browser-bin nordvpn-bin papirus-folders)
 
-OPTIONAL_PACKAGES=(thunar discord tmux screen yt-dlp kitty sassc hyprpwcenter mpv)
-OPTIONAL_AUR_PACKAGES=(tmux-sessionizer betterbird-bin betterdiscord-installer-bin bdcli-bin qimgv localsend)
+OPTIONAL_PACKAGES=(thunar discord tmux screen yt-dlp kitty sassc hyprpwcenter mpv bubblewrap)
+OPTIONAL_AUR_PACKAGES=(tmux-sessionizer betterbird-bin betterdiscord-installer-bin bdcli-bin qimgv localsend collabora-office-bin)
 
 SERVICES=(NetworkManager bluetooth nordvpnd tailscaled)
 

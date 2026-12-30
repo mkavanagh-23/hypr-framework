@@ -1,0 +1,198 @@
+/* OldWorld for Collabora Office. ~/.scripts/collabora.sh adds this to the app's own styles.
+   Only the interface, not the page of a document */
+
+html[data-theme='dark'] {
+	--color-main-text: #c9c7cd;
+	--color-text-dark: #c9c7cd;
+	--color-text-darker: #dedce2;
+	--color-text-light: #9f9ca6;
+	--color-text-placeholder: #9f9ca6;
+	--color-text-lighter: #c9c7cd;
+	--color-text-calc-header: #c9c7cd;
+	--color-status-badge: #9f9ca6;
+	--color-status-neutral: #9f9ca6;
+	--color-status-linked: #92a2d5;
+	--color-status-warning: #e6b99d;
+	--color-status-error: #ea83a5;
+	--color-slideshow: #9f9ca6;
+	--color-date-text: #9f9ca6;
+	--color-annotation-line: #9f9ca6;
+	--color-main-background: #161617;
+	--color-background-dark: #27272a;
+	--color-background-darker: #111112;
+	--color-background-lighter: #1b1b1c;
+	--color-background-tabs-group: #27272a;
+	--color-background-hover: #27272a;
+	--color-canvas: #161617;
+	--color-scrollbar-thumb: #6c6874;
+	--color-scrollbar-railway: #27272a;
+	--color-primary: #f5a191;
+	--color-primary-text: #161617;
+	--color-primary-dark: #f5a191;
+	--color-primary-darker: #c97a6b;
+	--color-primary-lighter: #f5a191;
+	--color-border: #3b3b3e;
+	--color-border-dark: #3b3b3e;
+	--color-border-darker: #6c6874;
+	--color-border-dark-63: #3b3b3e;
+	--color-border-lighter: #27272a;
+	--color-border-input: #3b3b3e;
+	--color-border-input-dark: #6c6874;
+	--color-btn-border: #3b3b3e;
+	--color-btn-border-dis: #3b3b3e;
+	--color-toolbar-border: #3b3b3e;
+	--color-quickfind-border: #3b3b3e;
+	--color-error: #ea83a5;
+	--color-warning: #e6b99d;
+	--color-success: #90b99f;
+	--color-btn-primary-hover-bg: #40302f;
+	--color-btn-danger-bg: #ea83a5;
+	--color-btn-danger-hover-bg: #40302f;
+	--color-btn-danger-outline: #ea83a5;
+	--color-hyperlink: #92a2d5;
+	--color-calc-header: #1b1b1c;
+	--color-calc-header-selected: #27272a !important;
+	--color-calc-header-hover: #3b3b3e !important;
+	--color-text-calc-header-selected: #90b99f !important;
+	--color-border-calc-header: #3b3b3e;
+	--color-backstage-background: #1b1b1c;
+	--color-backstage-background-dark: #161617;
+	--color-backstage-hover: #27272a;
+	--color-doc-name-input-bg-hover: #27272a !important;
+	--color-treeview-highlight: #40302f;
+	--color-treeview-highlight-text: #c9c7cd;
+	--blue1-txt-primary-color: 146, 162, 213;
+	--green0-txt-primary-color: 144, 185, 159;
+	--orange1-txt-primary-color: 245, 161, 145;
+	--yellow0-txt-primary-color: 230, 185, 157;
+	--color-overlay: #f5a19114;
+	--color-box-shadow-light: rgba(0, 0, 0, 0.1);
+	--color-box-shadow: rgba(0, 0, 0, 0.5);
+	--column-row-highlight: #2c3931 !important;
+	--scrollbar-color: #6c6874 transparent;
+}
+html[data-theme='dark'] [data-doctype='text'] { --doc-type: 146, 162, 213; }
+html[data-theme='dark'] [data-doctype='spreadsheet'] { --doc-type: 144, 185, 159; }
+html[data-theme='dark'] [data-doctype='presentation'] { --doc-type: 245, 161, 145; }
+html[data-theme='dark'] [data-doctype='drawing'] { --doc-type: 230, 185, 157; }
+
+html:not([data-theme='dark']) {
+	--color-main-text: #27272a;
+	--color-text-dark: #27272a;
+	--color-text-darker: #161617;
+	--color-text-light: #56525e;
+	--color-text-placeholder: #56525e;
+	--color-text-lighter: #27272a;
+	--color-text-calc-header: #27272a;
+	--color-status-badge: #56525e;
+	--color-status-neutral: #56525e;
+	--color-status-linked: #3c539d;
+	--color-status-warning: #7e4a2a;
+	--color-status-error: #973254;
+	--color-slideshow: #56525e;
+	--color-date-text: #56525e;
+	--color-annotation-line: #56525e;
+	--color-main-background: #edebf0;
+	--color-background-dark: #dbd8e0;
+	--color-background-darker: #c4c0cb;
+	--color-background-lighter: #f7f6f9;
+	--color-background-tabs-group: #dbd8e0;
+	--color-background-hover: #dbd8e0;
+	--color-canvas: #dbd8e0;
+	--color-scrollbar-thumb: #6c6874;
+	--color-scrollbar-railway: #dbd8e0;
+	--color-primary: #8f3f30;
+	--color-primary-text: #f7f6f9;
+	--color-primary-dark: #8f3f30;
+	--color-primary-darker: #6b2d22;
+	--color-primary-lighter: #8f3f30;
+	--color-border: #c4c0cb;
+	--color-border-dark: #c4c0cb;
+	--color-border-darker: #6c6874;
+	--color-border-dark-63: #c4c0cb;
+	--color-border-lighter: #dbd8e0;
+	--color-border-input: #c4c0cb;
+	--color-border-input-dark: #6c6874;
+	--color-btn-border: #c4c0cb;
+	--color-btn-border-dis: #c4c0cb;
+	--color-toolbar-border: #c4c0cb;
+	--color-quickfind-border: #c4c0cb;
+	--color-error: #973254;
+	--color-warning: #7e4a2a;
+	--color-success: #3c5f48;
+	--color-btn-primary-hover-bg: #e3d3d3;
+	--color-btn-danger-bg: #973254;
+	--color-btn-danger-hover-bg: #e3d3d3;
+	--color-btn-danger-outline: #973254;
+	--color-hyperlink: #3c539d;
+	--color-calc-header: #f7f6f9;
+	--color-calc-header-selected: #dbd8e0 !important;
+	--color-calc-header-hover: #c4c0cb !important;
+	--color-text-calc-header-selected: #3c5f48 !important;
+	--color-border-calc-header: #c4c0cb;
+	--color-backstage-background: #f7f6f9;
+	--color-backstage-background-dark: #edebf0;
+	--color-backstage-hover: #dbd8e0;
+	--color-doc-name-input-bg-hover: #dbd8e0 !important;
+	--color-treeview-highlight: #e3d3d3;
+	--color-treeview-highlight-text: #27272a;
+	--blue1-txt-primary-color: 60, 83, 157;
+	--green0-txt-primary-color: 60, 95, 72;
+	--orange1-txt-primary-color: 143, 63, 48;
+	--yellow0-txt-primary-color: 126, 74, 42;
+	--color-overlay: #8f3f3014;
+	--color-box-shadow-light: rgba(39, 39, 42, 0.1);
+	--color-box-shadow: rgba(39, 39, 42, 0.3);
+	--column-row-highlight: #cbd8d0 !important;
+	--scrollbar-color: #6c6874 transparent;
+}
+html:not([data-theme='dark']) [data-doctype='text'] { --doc-type: 60, 83, 157; }
+html:not([data-theme='dark']) [data-doctype='spreadsheet'] { --doc-type: 60, 95, 72; }
+html:not([data-theme='dark']) [data-doctype='presentation'] { --doc-type: 143, 63, 48; }
+html:not([data-theme='dark']) [data-doctype='drawing'] { --doc-type: 126, 74, 42; }
+
+/* Collabora's own branding has a second set of colors. The selector has to win from both of its modes */
+html[data-theme], html:not([data-theme]) {
+	--co-color-main-text: var(--color-main-text);
+	--co-color-text-lighter: var(--color-text-light);
+	--co-color-background-light: var(--color-background-lighter);
+	--co-color-background-dark: var(--color-background-dark);
+	--co-color-background-hover: var(--color-background-hover);
+	--co-color-border-dark: var(--color-border);
+	--co-color-warning: var(--color-warning);
+	--co-body-bg: var(--color-background-lighter);
+	--co-text-accent: var(--color-primary);
+	--co-primary-element: var(--color-primary);
+	--co-primary-elment-rgb: var(--blue1-txt-primary-color); /* Their spelling */
+	--co-primary-element-light: var(--color-background-dark);
+	--co-primary-text: var(--color-primary-text);
+	--co-settings-background: var(--color-main-background);
+	--co-settings-background-hover: var(--color-background-hover);
+	--co-settings-border: var(--color-border);
+	--co-settings-border-contrast: var(--color-border-darker);
+	--co-settings-btn-light: var(--color-background-dark);
+	--co-settings-btn-light-text: var(--color-main-text);
+	--co-settings-btn-primary: var(--color-primary);
+	--co-settings-btn-primary-text: var(--color-primary-text);
+	--co-settings-text: var(--color-main-text);
+	--co-settings-text-maxcontrast: var(--color-text-light);
+}
+
+/* Fixed colors */
+.leaflet-progress { background: var(--color-background-dark) !important; }
+.leaflet-progress > span { background: var(--color-primary) !important; }
+.leaflet-progress > span > span { color: var(--color-main-text) !important; }
+.leaflet-bar { border-bottom-color: var(--color-border) !important; }
+.cool-ruler.vruler { border-top-color: var(--color-border) !important; }
+.hyperlink-pop-up-container a { color: var(--color-hyperlink); }
+#search-input.search-not-found { border-color: var(--color-error) !important; background-color: var(--color-treeview-highlight) !important; }
+#product-name.product-collabora-online { color: var(--color-primary); }
+
+/* The File screen has its own white text, which is unreadable on the light accents of dark mode */
+html[data-theme='dark'] .backstage-view { --color-on-primary: var(--color-main-background); --color-primary-text: var(--color-main-background); }
+html[data-theme='dark'] .backstage-header { background-color: var(--color-background-dark); --color-on-primary: var(--color-main-text); }
+html[data-theme='dark'] #backstage-view :is(.backstage-home-more-button, .backstage-open-add-cloud-button, .backstage-manage-add-template-button) {
+	background-color: var(--color-background-dark) !important;
+	border-color: var(--color-border) !important;
+	color: var(--color-main-text) !important;
+}

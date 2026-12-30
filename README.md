@@ -93,6 +93,7 @@ paru -S carapace-bin zen-browser-bin nordvpn-bin papirus-folders
 | qimgv (AUR) | Image viewer |
 | [ArtCraft Launcher](https://github.com/storytold/craft-launcher), PhotoCraft | Image editing. Download the packages from its releases page |
 | localsend (AUR) | Sending files to other devices |
+| collabora-office-bin (AUR), bubblewrap | Office apps. bubblewrap is needed for the theme |
 | hyprpwcenter | Audio settings window |
 | sassc | Rebuilding the GTK4 theme |
 | kitty | Alternative terminal, config included |
@@ -198,6 +199,7 @@ The choice is saved in '~/.local/state/oldworld/mode' and kept after a restart. 
 Most apps switch while they are open. These need something more:
 
 - Dolphin, qimgv and other Qt apps have to be opened again
+- Collabora Office has to be closed and opened again. It's only themed when started from Rofi, by opening a file, or with '~/.scripts/collabora.sh', not with 'coda-qt'
 - An open terminal's prompt, fzf and syntax highlighting change at the next prompt
 - Zen, Betterbird, Cider and Discord have to be set up once, see below
 - Claude Code needs its theme selected once: run '/theme' in it and choose OldWorld
