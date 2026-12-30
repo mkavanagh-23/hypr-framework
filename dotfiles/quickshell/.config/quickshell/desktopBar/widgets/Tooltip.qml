@@ -8,6 +8,8 @@ PopupWindow {
 
   required property Item target
   property string text: ""
+  // Shown instead of the text when set
+  property Component content: label
 
   // Space between the widget and the tooltip, enough to clear the bottom of the bar
   readonly property int gap: 16
@@ -19,8 +21,8 @@ PopupWindow {
   }
 
   color: "transparent"
-  implicitWidth: label.implicitWidth + 20
-  implicitHeight: label.implicitHeight + 12 + gap
+  implicitWidth: loader.implicitWidth + 20
+  implicitHeight: loader.implicitHeight + 12 + gap
 
   // Let the mouse pass through
   mask: Region {}
@@ -29,10 +31,18 @@ PopupWindow {
     anchors.fill: parent
     anchors.topMargin: tooltip.gap
 
-    Text {
-      id: label
+    Loader {
+      id: loader
 
       anchors.centerIn: parent
+      sourceComponent: tooltip.content
+    }
+  }
+
+  Component {
+    id: label
+
+    Text {
       text: tooltip.text
       // Names from outside, such as SSIDs, must not be read as HTML
       textFormat: Text.PlainText

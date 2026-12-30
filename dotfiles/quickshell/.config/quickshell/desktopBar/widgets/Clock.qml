@@ -33,5 +33,16 @@ Item {
     acceptedButtons: Qt.RightButton
     onTapped: Theme.toggle()
   }
-}
 
+  HoverHandler {
+    id: hover
+  }
+
+  Tooltip {
+    target: root
+    visible: hover.hovered
+    content: Calendar {
+      date: clock.date
+    }
+  }
+}
