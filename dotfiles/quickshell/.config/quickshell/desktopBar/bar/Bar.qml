@@ -123,6 +123,7 @@ Scope {
           Volume {}
           Brightness {}
           Battery {}
+          IdleInhibitor {}
         }
       }
     }
