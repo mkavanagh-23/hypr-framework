@@ -229,7 +229,7 @@ Change these for a different machine or user:
 
 ### Boot theme
 
-The GRUB and Plymouth setup is backed up in 'system', which isn't linked by stow. See [system/README.md](system/README.md) for checking and restoring it.
+The setup of GRUB, Plymouth and the console colors is backed up in 'system', which isn't linked by stow. See [system/README.md](system/README.md) for checking and restoring it.
 
 ### GTK theme
 

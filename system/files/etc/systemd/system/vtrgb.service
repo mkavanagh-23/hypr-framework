@@ -1,0 +1,14 @@
+[Unit]
+Description=Set the console colors
+After=systemd-vconsole-setup.service
+Wants=getty-pre.target
+Before=getty-pre.target
+ConditionPathExists=/dev/tty0
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/setvtrgb --console=/dev/tty0 /etc/vtrgb
+
+[Install]
+WantedBy=multi-user.target

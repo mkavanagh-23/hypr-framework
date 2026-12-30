@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Backup of the GRUB and Plymouth setup. Run with sudo, as /efi is only readable by root
+# Backup of the GRUB, Plymouth and console setup. Run with sudo, as /efi is only readable by root
 #
 #   boot-theme.sh check     Compare this backup with the system. Changes nothing
 #   boot-theme.sh restore   Copy the backup to the system. Replaced files are kept in

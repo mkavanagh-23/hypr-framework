@@ -105,6 +105,8 @@ alias stow-config="stow --dir=$HOME/.dotfiles/dotfiles --target=$HOME"
 # so they follow the mode by themselves. #6c6874 is readable in both modes, unlike the terminal's
 # dark gray (90), and no file type gets a solid background
 _oldworld_dim='38;2;108;104;116'
+# The console has only 16 colors, and dark gray is readable there
+[[ $TERM == linux ]] && _oldworld_dim='90'
 eval "$(dircolors -b)"
 LS_COLORS="${LS_COLORS//=00;90/=$_oldworld_dim}"
 LS_COLORS="${(j.:.)${(@)${(@s.:.)LS_COLORS}:#(pi|so|do|bd|cd|or|su|sg|tw|ow|st)=*}}"
@@ -122,6 +124,14 @@ zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 _oldworld_theme() {
   local state="$HOME/.local/state/oldworld" config="$HOME/.config/starship.toml" mode=""
   [[ -r $state/mode ]] && mode=$(<$state/mode)
+
+  # The console is always dark and has only 16 colors, set by /etc/vtrgb (see system/README.md)
+  if [[ $TERM == linux ]]; then
+    export BAT_THEME="ansi"
+    export FZF_DEFAULT_OPTS="--color=16,fg:7,bg:0,hl:1,fg+:15,bg+:0,hl+:5,info:5,prompt:5 \
+--color=pointer:3,marker:3,spinner:3,header:2,border:8,gutter:0"
+    return 0
+  fi
 
   if [[ $mode != "$_oldworld_shell_mode" ]]; then
     _oldworld_highlight "$mode"
@@ -193,11 +203,6 @@ _oldworld_theme
 
 export PROMPT_EOL_MARK=''
 setopt PROMPT_SP
-
-# Set theming for TTY terminals
-if [ "$TERM" = linux ] && command -v ttyscheme >/dev/null; then
-	ttyscheme "kanagawa"
-fi
 
 # Autostart hyprland at login
 # Check for SSH and TMUX sessions

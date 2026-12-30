@@ -1,6 +1,6 @@
 # Boot theme
 
-Backup of the GRUB and Plymouth setup. These files belong to root, so stow doesn't link them. After changing one on the system, copy it here by hand.
+Backup of the GRUB, Plymouth and console (TTY) setup. These files belong to root, so stow doesn't link them. After changing one on the system, copy it here by hand.
 
 | Path | Contents |
 | --- | --- |
@@ -29,3 +29,12 @@ This expects the EFI partition on `/efi`, unified kernel images in `/efi/EFI/Lin
 6. Run `sudo update-grub-efi` to install, configure and sign GRUB
 
 Have a bootable USB drive ready, as a mistake in the last steps can stop the computer from starting.
+
+## Console colors
+
+`/etc/vtrgb` has the 16 colors, in the order of the terminal's palette. The first is the background and the eighth is the text. The console is dark in both modes, like GRUB and Plymouth. `vtrgb.service` loads the colors at boot, before the login prompt. Enable it once after restoring:
+
+```
+sudo systemctl daemon-reload
+sudo systemctl enable --now vtrgb.service
+```
