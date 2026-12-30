@@ -9,11 +9,11 @@ hl.config({
         clickfinger_behavior = true,
         tap_to_click = true,
     },
-
-    gestures = {
-      workspace_swipe_distance = 500,
-    },
-} })
+  },
+  gestures = {
+    workspace_swipe_distance = 500,
+  },
+})
 
 hl.device({
   name = "logitech-g305-1",
