@@ -11,3 +11,7 @@
 	path = third_party/kanagawa
 	url = https://github.com/Fausto-Korpsvart/Kanagawa-GKT-Theme.git
 	shallow = true
+[submodule "third_party/framework-penguin"]
+	path = third_party/framework-penguin
+	url = https://github.com/ygurin/framework-penguin.git
+	shallow = true

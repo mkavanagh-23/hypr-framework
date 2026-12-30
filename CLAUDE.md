@@ -11,7 +11,8 @@ These are the live configs of a desktop that is in use. Most edits take effect a
 | `dotfiles/<package>/` | Stow packages. Each one mirrors `$HOME` |
 | `zen/`, `betterbird/` | Themes linked into a profile by their own `setup.sh`, as profile folder names are random |
 | `gtk4-oldworld/` | Sources and build script for the GTK4 theme |
-| `third_party/` | Submodules: `sunrise` (GTK3 base), `kanagawa` (GTK4 base, needed by the build) |
+| `system/` | Backup of the GRUB and Plymouth setup, which isn't linked and doesn't follow the mode. See its `README.md`. The repo is public: no disk IDs, keys or kernel command line |
+| `third_party/` | Submodules: `sunrise` (GTK3 base), `kanagawa` (GTK4 base, needed by the build), `framework-penguin` (Plymouth theme) |
 | `install.sh`, `stow_all.sh` | New machine setup, and linking all packages again |
 
 `waybar` is the old bar, kept for reference. `kitty` has no light mode. Neither is in use.

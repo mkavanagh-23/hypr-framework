@@ -1,0 +1,18 @@
+#!/bin/sh
+exec tail -n +3 $0
+# This file provides an easy way to add custom menu entries.  Simply type the
+# menu entries you want to add after this comment.  Be careful not to change
+# the 'exec tail' line above.
+menuentry 'Arch Linux' --class archlinux {
+    insmod fat
+    insmod chain
+    search --no-floppy --fs-uuid --set=root @ESP_UUID@
+    chainloader /EFI/Linux/arch-linux.efi
+}
+
+menuentry 'Arch Linux - LTS Recovery' --class recovery {
+    insmod fat
+    insmod chain
+    search --no-floppy --fs-uuid --set=root @ESP_UUID@
+    chainloader /EFI/Linux/arch-recovery.efi
+}

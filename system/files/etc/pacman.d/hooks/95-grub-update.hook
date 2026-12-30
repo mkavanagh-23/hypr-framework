@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = grub
+
+[Action]
+Description = Reinstalling and signing GRUB EFI after GRUB update...
+When = PostTransaction
+Exec = /usr/local/sbin/update-grub-efi

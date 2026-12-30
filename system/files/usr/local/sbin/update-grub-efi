@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ESP="/efi"
+GRUB_EFI="/efi/EFI/GRUB/grubx64.efi"
+GRUB_CFG="/efi/grub/grub.cfg"
+
+log() {
+    printf '[GRUB update] %s\n' "$*"
+}
+
+if ! mountpoint -q "$ESP"; then
+    log "ERROR: $ESP is not mounted."
+    exit 1
+fi
+
+log "Installing GRUB EFI executable..."
+
+grub-install \
+    --target=x86_64-efi \
+    --efi-directory=/efi \
+    --boot-directory=/efi \
+    --bootloader-id=GRUB \
+    --modules="tpm" \
+    --disable-shim-lock
+
+# These generators are intentionally disabled on this system.
+chmod -x /etc/grub.d/10_linux
+chmod -x /etc/grub.d/31_efi_bootnext
+
+log "Regenerating GRUB configuration..."
+
+grub-mkconfig -o "$GRUB_CFG"
+
+log "Signing GRUB for Secure Boot..."
+
+sbctl sign -s "$GRUB_EFI"
+
+log "GRUB update complete."

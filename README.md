@@ -227,6 +227,10 @@ Change these for a different machine or user:
 | 'quickshell/.config/quickshell/desktopBar/widgets/Brightness.qml' | Backlight device ('intel_backlight') |
 | 'quickshell/.config/quickshell/desktopBar/widgets/Battery.qml' | Battery charge limit set in the BIOS ('chargeLimit') |
 
+### Boot theme
+
+The GRUB and Plymouth setup is backed up in 'system', which isn't linked by stow. See [system/README.md](system/README.md) for checking and restoring it.
+
 ### GTK theme
 
 GTK3 apps use [Sunrise-Compact-Dark](https://github.com/i-mint/sunrise), included as a submodule in 'third_party/sunrise'. The 'gtk' package has two themes based on it, 'Sunrise-Compact-Dark' and 'Sunrise-Compact-Light', which set the OldWorld colors. 'theme-switch.sh' selects one of them with gsettings.
