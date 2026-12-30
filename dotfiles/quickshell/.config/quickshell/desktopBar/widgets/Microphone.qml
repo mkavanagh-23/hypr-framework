@@ -8,6 +8,7 @@ Item {
 
   readonly property var audio: Pipewire.defaultAudioSource?.audio ?? null
   readonly property bool muted: audio?.muted ?? false
+  readonly property int percent: Math.round((audio?.volume ?? 0) * 100)
 
   visible: Pipewire.defaultAudioSource !== null
   implicitWidth: micIcon.implicitWidth
@@ -31,6 +32,10 @@ Item {
     }
   }
 
+  VolumeScroll {
+    audio: root.audio
+  }
+
   TapHandler {
     acceptedButtons: Qt.RightButton
     onTapped: Quickshell.execDetached(["pavucontrol"])
@@ -39,7 +44,7 @@ Item {
   Tooltip {
     target: root
     visible: hover.hovered
-    text: root.muted ? "Microphone muted" : "Microphone on"
+    text: "Microphone " + root.percent + "%" + (root.muted ? " (muted)" : "")
   }
 
   PwObjectTracker {

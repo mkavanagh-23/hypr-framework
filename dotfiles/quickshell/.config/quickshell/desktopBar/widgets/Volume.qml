@@ -10,9 +10,6 @@ Item {
   readonly property bool muted: audio?.muted ?? false
   readonly property int percent: Math.round((audio?.volume ?? 0) * 100)
 
-  // Scroll distance not yet applied, so touchpads change the volume smoothly
-  property real pendingScroll: 0
-
   implicitWidth: volumeIcon.implicitWidth
   implicitHeight: volumeIcon.implicitHeight
 
@@ -41,23 +38,8 @@ Item {
     }
   }
 
-  // 3% per notch, up to 100%, to match the media keys
-  WheelHandler {
-    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-
-    onWheel: event => {
-      if (!root.audio) return
-
-      // Undo the touchpad's natural scrolling, so swiping up always turns it up.
-      // Only touchpads scroll in phases. The device type can't be used, as the mouse also reports as a touchpad
-      const touchpad = event.phase !== Qt.NoScrollPhase
-      root.pendingScroll += touchpad ? -event.angleDelta.y : event.angleDelta.y
-      const steps = Math.trunc(root.pendingScroll / 120)
-      if (steps === 0) return
-
-      root.pendingScroll -= steps * 120
-      root.audio.volume = Math.max(0, Math.min(1, root.audio.volume + steps * 0.03))
-    }
+  VolumeScroll {
+    audio: root.audio
   }
 
   TapHandler {
