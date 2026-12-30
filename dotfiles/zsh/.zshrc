@@ -17,7 +17,7 @@ export ZSH="$HOME/.oh-my-zsh"
 # load a random theme each time oh-my-zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-if [[ "$TERM" == "xterm-kitty" ]] || [[ "$TERM" == "xterm-ghostty" ]] || [[ "$TERM" == "tmux-256color" ]]; then
+if [[ "$TERM" == "xterm-ghostty" ]] || [[ "$TERM" == "tmux-256color" ]]; then
   ZSH_THEME="robbyrussell"
 else
   ZSH_THEME="bureau"
@@ -72,13 +72,8 @@ source <(carapace _carapace)
 # users are encouraged to define aliases within the ZSH_CUSTOM folder.
 # For a full list of active aliases, run `alias`.
 #
-#if [[ "$TERM" == "xterm-kitty" ]]; then
-#  alias ssh-jellyfin='kitten ssh $JELLYFIN_USER@$JELLYFIN_ADDRESS'
-#  alias ssh-server='kitten ssh $SERVER_USER@$SERVER_ADDRESS'
-#else
-#  alias ssh-jellyfin='ssh $JELLYFIN_USER@$JELLYFIN_ADDRESS'
-#  alias ssh-server='ssh $SERVER_USER@$SERVER_ADDRESS'
-#fi
+#alias ssh-jellyfin='ssh $JELLYFIN_USER@$JELLYFIN_ADDRESS'
+#alias ssh-server='ssh $SERVER_USER@$SERVER_ADDRESS'
 
 #alias sftp-server='sftp $SERVER_USER@$SERVER_ADDRESS:/downloads'
 #alias sftp-jellyfin='sftp $JELLYFIN_USER@$JELLYFIN_ADDRESS'
@@ -89,7 +84,7 @@ alias empty-trash='sudo rm -rf --interactive $HOME/.Trash/*'
 eval "$(zoxide init --cmd cd zsh)"
 
 # Set the starship prompt
-if [[ "$TERM" == "xterm-kitty" ]] || [[ "$TERM" == "xterm-ghostty" ]] || [[ "$TERM" == "tmux-256color" ]]; then
+if [[ "$TERM" == "xterm-ghostty" ]] || [[ "$TERM" == "tmux-256color" ]]; then
   eval "$(starship init zsh)"
   alias ls="eza --icons=auto"
   alias duf='duf --hide-fs tmpfs,devtmpfs'

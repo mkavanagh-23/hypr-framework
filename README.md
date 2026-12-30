@@ -98,7 +98,6 @@ paru -S carapace-bin zen-browser-bin nordvpn-bin papirus-folders
 | powershell-bin (AUR) | PowerShell, started with 'pwsh' |
 | hyprpwcenter | Audio settings window |
 | sassc | Rebuilding the GTK4 theme |
-| kitty | Alternative terminal, config included |
 
 ## Installation
 
