@@ -21,7 +21,7 @@ PACKAGES=(
     hyprland hyprlock hypridle hyprpaper hyprshutdown hyprpolkitagent
     xdg-desktop-portal-hyprland xdg-desktop-portal-gtk quickshell rofi mako ghostty
     pipewire pipewire-pulse pipewire-alsa wireplumber pavucontrol playerctl brightnessctl
-    networkmanager tailscale bluez blueman upower fprintd sway-contrib wl-clipboard libnotify
+    networkmanager tailscale bluez blueman upower fprintd sway-contrib wl-clipboard cliphist libnotify
     xdg-utils psmisc jq pacman-contrib flatpak kvantum qt6ct papirus-icon-theme
     otf-geist-mono-nerd ttf-noto-nerd noto-fonts noto-fonts-emoji
 

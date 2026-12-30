@@ -4,6 +4,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hypridle")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("mako")
+    hl.exec_cmd("~/.scripts/clipboard.sh watch")
     if mode == "light" then
         hl.exec_cmd([[sh -c 'sleep 1; exec ~/.scripts/theme-switch.sh refresh']])
     end

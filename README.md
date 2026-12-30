@@ -41,7 +41,7 @@ The Hyprland config is written in Lua, so it needs a Hyprland version with Lua c
 sudo pacman -S --needed hyprland hyprlock hypridle hyprpaper hyprshutdown hyprpolkitagent \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk quickshell rofi mako ghostty \
   pipewire pipewire-pulse pipewire-alsa wireplumber pavucontrol playerctl brightnessctl \
-  networkmanager tailscale bluez blueman upower fprintd sway-contrib wl-clipboard libnotify \
+  networkmanager tailscale bluez blueman upower fprintd sway-contrib wl-clipboard cliphist libnotify \
   xdg-utils psmisc jq pacman-contrib flatpak kvantum qt6ct papirus-icon-theme \
   otf-geist-mono-nerd ttf-noto-nerd noto-fonts noto-fonts-emoji
 ```
@@ -305,6 +305,7 @@ All keybinds are in 'dotfiles/hypr/.config/hypr/lua/keybinds.lua'.
 | Super + Space | App launcher |
 | Super + Shift + Space | Web search |
 | Super + E / F | File manager (yazi) / browser |
+| Super + C | Clipboard history |
 | Super + M | System menu |
 | Super + Shift + M | Power menu |
 | Super + Z | Lock |
@@ -314,6 +315,8 @@ All keybinds are in 'dotfiles/hypr/.config/hypr/lua/keybinds.lua'.
 | Super + 1-0 | Switch workspace (add Shift to move the window) |
 | Super + P | Screenshot |
 | Super + Shift + H | Toggle the bar |
+
+The clipboard history is only kept in memory, so it's empty after a restart. Passwords are left out if the password manager marks them. For one that can't, such as Bitwarden's browser extension, set it to clear the clipboard after a short time. The password then also leaves the history.
 
 ## Updating
 
