@@ -220,6 +220,24 @@ The theme needs [BetterDiscord](https://betterdiscord.app). Client mods are agai
 
 A Discord update can remove BetterDiscord. Super + D and the Discord entry in Rofi run '~/.scripts/discord.sh', which puts it back before starting Discord. This needs bdcli-bin. If the theme is gone after Discord updated itself, quit Discord fully and open it again.
 
+### Bedroom lights
+
+The lights widget in the bar controls two lamps through Home Assistant, using '~/.scripts/lights.sh'. The names of the lamps are at the top of that script. The token and addresses are private, so they go in '~/.secrets/homeassistant-local', outside this repo:
+
+```
+HA_API_KEY='...'                    # Long-lived access token, from your Home Assistant profile
+HA_IP='address:8123'                # On the home network
+HA_TAILSCALE_IP='address:8123'      # The Tailscale IP address, not a name
+```
+
+Make it readable only by you with 'chmod 600 ~/.secrets/homeassistant-local'. Then run this once at home, over Wi-Fi or ethernet and without a VPN:
+
+```
+~/.scripts/lights.sh trust-network
+```
+
+It remembers the router, as the token is sent unencrypted and other networks can have a different device at the same address. The home address is only used behind that router, and the Tailscale address only while Tailscale is connected. When neither works, the widget is hidden.
+
 ### Machine-specific settings
 
 Change these for a different machine or user:
@@ -340,7 +358,6 @@ The last command selects the current theme again, in case an update added files 
 
 ## Notes
 
-'lights-status.sh' and 'lights-toggle.sh' control the bedroom lights through Home Assistant. They are not used by Quickshell yet.
 The C++ templates in 'cpp' are not linked by 'stow_all.sh'.
 
 
