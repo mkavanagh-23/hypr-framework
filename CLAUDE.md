@@ -56,6 +56,7 @@ Rules to keep:
 | btop | `themes/current.theme` link, then a signal | `btop/.../themes/` |
 | Claude Code | Script copies the theme to `~/.claude/themes/oldworld.json`, which is watched | `claude/.local/share/claude-themes/` |
 | Hyprland dialogs (`hyprpolkitagent`, `hyprpwcenter`) | Script writes `~/.config/hypr/hyprtoolkit.conf`, which is watched | `hypr/.../hyprtoolkit-{dark,light}.conf` |
+| mpv | A Lua script watches the mode file | `mpv/.../scripts/oldworld.lua` |
 | qimgv | Script copies the theme to `~/.config/qimgv/theme.conf`, and sets the opacity in `qimgv.conf`. Only read when it starts | `qimgv/.local/share/qimgv-themes/` |
 | Starship, bat, fzf, syntax highlighting | `_oldworld_theme` in `.zshrc`, before each prompt | `.zshrc`, `starship.toml`, `bat/.../themes/` |
 | Ghostty | Desktop setting (`theme = light:…,dark:…`) | `ghostty/.../themes/` |
@@ -112,6 +113,7 @@ Dark is based on [oldworld.nvim](https://github.com/dgox16/oldworld.nvim), which
 - **GTK4:** `oldworld-dark.css` and `oldworld-light.css` are built. Change the files in `gtk4-oldworld/` and run `build.sh` (needs `sassc`). `gtk-dark.css` is a link to `gtk.css`, so writing to one changes both.
 - **Hyprland** reloads when a file is saved. `theme-switch.sh` avoids `hyprctl reload`, as that turns the internal display back on when the lid is closed. Check `hyprctl configerrors` after editing.
 - **Hyprland dialogs:** a program that started while `hyprtoolkit.conf` didn't exist doesn't notice it being created. Run `systemctl --user restart hyprpolkitagent` once if the password prompt has the wrong colors.
+- **mpv:** the bars around a video stay solid black in both modes, on purpose. Hyprland can't blur the video behind the controls, so `shaders/bar-blur.glsl` does, and `oldworld.lua` only loads it while the control bar covers part of the video. In fullscreen, Hyprland switches the display to HDR (`render:cm_auto_hdr`), which changes the colors in screenshots.
 - **kdeglobals** is generated. Change the color schemes instead, then run `~/.scripts/theme-switch.sh "$(~/.scripts/theme-switch.sh status)"`.
 - **bat** needs `bat cache --build` after a theme changes. The yazi flavors link to bat's theme files.
 - **Cider** overwrites its config while it runs. Quit it fully before running `cider-apply-css.sh`.

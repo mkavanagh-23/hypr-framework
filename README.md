@@ -89,6 +89,7 @@ paru -S carapace-bin zen-browser-bin nordvpn-bin papirus-folders
 | yt-dlp | 'video-download.sh' |
 | [Cider](https://cider.sh/) | Music player, themed with 'cider-apply-css.sh' |
 | [Claude Code](https://claude.com/claude-code) | Neovim's claudecode plugin |
+| mpv | Video player |
 | qimgv (AUR) | Image viewer |
 | hyprpwcenter | Audio settings window |
 | sassc | Rebuilding the GTK4 theme |
