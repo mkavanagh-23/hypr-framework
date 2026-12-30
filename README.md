@@ -91,6 +91,7 @@ paru -S carapace-bin zen-browser-bin nordvpn-bin papirus-folders
 | [Claude Code](https://claude.com/claude-code) | Neovim's claudecode plugin |
 | mpv | Video player |
 | qimgv (AUR) | Image viewer |
+| [ArtCraft Launcher](https://github.com/storytold/craft-launcher), PhotoCraft | Image editing. Download the packages from its releases page |
 | hyprpwcenter | Audio settings window |
 | sassc | Rebuilding the GTK4 theme |
 | kitty | Alternative terminal, config included |
@@ -121,7 +122,7 @@ git clone https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
 Create these directories so that stow links only the files in this repo, not the whole directories. Otherwise apps would write their own files into the repo:
 
 ```
-mkdir -p ~/.config/cider ~/.config/BetterDiscord/themes ~/.scripts ~/Pictures/Screenshots
+mkdir -p ~/.config/cider ~/.config/BetterDiscord/themes ~/.config/ArtCraft/themes/library ~/.scripts ~/Pictures/Screenshots
 mkdir -p ~/.local/share/themes ~/.local/share/icons ~/.local/share/color-schemes ~/.local/share/applications
 ```
 
@@ -199,6 +200,7 @@ Most apps switch while they are open. These need something more:
 - An open terminal's prompt, fzf and syntax highlighting change at the next prompt
 - Zen, Betterbird, Cider and Discord have to be set up once, see below
 - Claude Code needs its theme selected once: run '/theme' in it and choose OldWorld
+- ArtCraft Launcher (0.21.3 or later) needs its theme selected once, in its appearance settings. PhotoCraft gets it from 'theme-switch.sh'
 
 The light colors are derived from OldWorld, which only has dark variants. Hyprland's and hyprlock's light colors are in 'dotfiles/hypr/.config/hypr', and those of other apps are in files called 'oldworld-light' or 'OldWorldLight' in their own package.
 

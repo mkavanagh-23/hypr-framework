@@ -1,0 +1,76 @@
+{
+  "schema": "craft-design-theme",
+  "schema_version": 1,
+  "id": "oldworld",
+  "name": "OldWorld",
+  "version": 1,
+  "variants": "both",
+  "contrast_intent": "standard",
+  "seeds": {
+    "accent": "#f5a191",
+    "neutral": "#27272a",
+    "status": {
+      "bad": "#ea83a5",
+      "good": "#90b99f",
+      "info": "#92a2d5",
+      "warn": "#e6b99d"
+    }
+  },
+  "shape": null,
+  "light": {
+    "seeds": {
+      "accent": "#8f3f30",
+      "neutral": "#dbd8e0",
+      "status": {
+        "bad": "#973254",
+        "good": "#3c5f48",
+        "info": "#3c539d",
+        "warn": "#7e4a2a"
+      }
+    },
+    "accent.border": "#8f3f3078",
+    "accent.soft": "#8f3f302e",
+    "accent.text": "#8f3f30",
+    "caption.close_hover": "#973254",
+    "caption.close_text": "#f7f6f9",
+    "line.border": "#dbd8e0",
+    "line.control_edge": "#c4c0cb",
+    "line.divider": "#dbd8e0",
+    "line.focus": "#8f3f30",
+    "state.hover": "#dbd8e0",
+    "state.pressed": "#d3cfd9",
+    "state.selected": "{accent.soft}",
+    "state.selected_hover": "{accent.soft}",
+    "surface.background": "#edebf0",
+    "surface.canvas": "#dbd8e0",
+    "surface.panel": "#f7f6f9",
+    "surface.raised": "#f7f6f9",
+    "surface.sunken": "#edebf0",
+    "text.faint": "#5b5763",
+    "text.muted": "#56525e",
+    "text.normal": "#27272a"
+  },
+  "dark": {
+    "accent.border": "#f5a19178",
+    "accent.soft": "#f5a1912e",
+    "accent.text": "#f5a191",
+    "caption.close_hover": "#ea83a5",
+    "caption.close_text": "#161617",
+    "line.border": "#27272a",
+    "line.control_edge": "#3b3b3e",
+    "line.divider": "#27272a",
+    "line.focus": "#f5a191",
+    "state.hover": "#27272a",
+    "state.pressed": "#2f2f32",
+    "state.selected": "{accent.soft}",
+    "state.selected_hover": "{accent.soft}",
+    "surface.background": "#161617",
+    "surface.canvas": "#161617",
+    "surface.panel": "#1b1b1c",
+    "surface.raised": "#202022",
+    "surface.sunken": "#161617",
+    "text.faint": "#98949f",
+    "text.muted": "#9f9ca6",
+    "text.normal": "#c9c7cd"
+  }
+}

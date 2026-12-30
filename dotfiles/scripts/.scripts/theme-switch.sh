@@ -85,6 +85,23 @@ apply_qimgv() {
     sed -i -e '/^backgroundOpacity=/d' -e "/^\[General\]/a backgroundOpacity=$opacity" "$config"
 }
 
+# The Craft apps follow the desktop setting. This only selects OldWorld where no theme
+# was chosen yet, as the apps write their own settings to the same file
+apply_artcraft() {
+    local dir="$HOME/.config/ArtCraft/themes"
+    [[ -e $dir/library/oldworld.json && ! -e $dir/selection.json ]] || return 0
+    cat >"$dir/selection.json" <<'EOF'
+{
+  "schema_version": 2,
+  "revision": 1,
+  "library_revision": 1,
+  "suite": { "mode": "system", "theme": { "light": "oldworld", "dark": "oldworld" } },
+  "shown": ["oldworld"],
+  "written_by": "theme-switch.sh"
+}
+EOF
+}
+
 # Kvantum and qt6ct always use the same names, which are links to the theme in use
 # Qt apps read all of this when they start, so open ones keep their colors
 apply_qt() {
@@ -160,5 +177,6 @@ apply_btop "$mode"
 apply_claude "$mode"
 apply_hyprtoolkit "$mode"
 apply_qimgv "$mode"
+apply_artcraft
 apply_qt "$mode"
 apply_system "$mode"

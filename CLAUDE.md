@@ -21,7 +21,7 @@ These are the live configs of a desktop that is in use. Most edits take effect a
 Stow links a whole directory if it doesn't exist in `$HOME` yet, and otherwise only the items inside it. So there are two cases:
 
 - **Linked as a directory:** most of `~/.config/<app>`, `~/.local/share/rofi`, `~/Pictures/Wallpapers`. New files in the repo are live immediately. Files that apps write there also land in the repo, so gitignore them if they're generated.
-- **Real directory with a link per item:** `~/.scripts`, `~/.config/cider`, `~/.config/BetterDiscord/themes`, `~/.local/share/{themes,icons,color-schemes,applications}`, `~/.oh-my-zsh/custom/plugins`. After adding, renaming or removing something, link again:
+- **Real directory with a link per item:** `~/.scripts`, `~/.config/cider`, `~/.config/BetterDiscord/themes`, `~/.config/ArtCraft/themes/library`, `~/.local/share/{themes,icons,color-schemes,applications}`, `~/.oh-my-zsh/custom/plugins`. After adding, renaming or removing something, link again:
 
 ```
 stow --dir="$HOME/.dotfiles/dotfiles" --target="$HOME" --restow <package>
@@ -58,6 +58,7 @@ Rules to keep:
 | Hyprland dialogs (`hyprpolkitagent`, `hyprpwcenter`) | Script writes `~/.config/hypr/hyprtoolkit.conf`, which is watched | `hypr/.../hyprtoolkit-{dark,light}.conf` |
 | mpv | A Lua script watches the mode file | `mpv/.../scripts/oldworld.lua` |
 | qimgv | Script copies the theme to `~/.config/qimgv/theme.conf`, and sets the opacity in `qimgv.conf`. Only read when it starts | `qimgv/.local/share/qimgv-themes/` |
+| PhotoCraft and other Craft apps | Desktop setting, one theme file for both modes. Script selects it if no theme was chosen yet | `artcraft/.config/ArtCraft/themes/library/oldworld.json` |
 | Starship, bat, fzf, syntax highlighting | `_oldworld_theme` in `.zshrc`, before each prompt | `.zshrc`, `starship.toml`, `bat/.../themes/` |
 | Ghostty | Desktop setting (`theme = light:…,dark:…`) | `ghostty/.../themes/` |
 | yazi | Terminal background | `yazi/.../flavors/` |
@@ -120,4 +121,5 @@ Dark is based on [oldworld.nvim](https://github.com/dgox16/oldworld.nvim), which
 - **Discord** class names end in a random part that changes with updates, so set its CSS variables where possible and only match the start of a class. The see-through part only applies with BetterDiscord's Transparency setting, which needs a restart. After editing the theme, run `touch -h ~/.config/BetterDiscord/themes/oldworld.theme.css` to reload it, as BetterDiscord doesn't notice changes behind a link. `~/.scripts/discord.sh` starts Discord and restores BetterDiscord if an update removed it.
 - **Zen and Betterbird** only read their CSS at startup. Their profiles hold logins and mail: close the app and make a backup before changing anything in a profile, and test on a separate profile.
 - **Claude Code:** `~/.claude/themes/oldworld.json` is generated, so editing it there or in `/theme` is lost at the next switch. Never put a `.claude` folder in a stow package: on a new machine stow would link all of `~/.claude`, and its credentials would land in the repo.
+- **Craft apps** can't have a see-through window: their theme format refuses surfaces with alpha. One unknown color name makes them refuse the whole file, and names differ between versions, so only use names that the installed apps' built-in themes use. ArtCraft Launcher needs 0.21.3 or later, and doesn't follow the theme shared by the other apps while its "ThemeCraft sync" flag is off. Its own choice is `theme_source:Mine,own_theme:Some("oldworld")` in `~/.local/share/ai.storyteller.artcraft-launcher/app.ron`, which it overwrites while it runs.
 - **Papirus** folder colors are set with `papirus-folders`, outside this repo, and are the same in both modes.

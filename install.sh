@@ -172,7 +172,7 @@ link_dotfiles() {
 
     # Where these exist, stow links only the files inside them. Otherwise it links
     # the whole directory, and apps would write their own files into the repo
-    mkdir -p "$HOME"/.config/{cider,BetterDiscord/themes} "$HOME"/.scripts "$HOME"/Pictures/Screenshots \
+    mkdir -p "$HOME"/.config/{cider,BetterDiscord/themes,ArtCraft/themes/library} "$HOME"/.scripts "$HOME"/Pictures/Screenshots \
         "$HOME"/.local/share/{themes,icons,color-schemes,applications}
 
     local -a conflicts packages
