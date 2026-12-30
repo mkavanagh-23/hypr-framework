@@ -70,6 +70,7 @@ Rules to keep:
 | Qt and KDE | `Kvantum/Current` link and a generated `~/.config/kdeglobals`. Only read when an app starts | `qt/.config/Kvantum/OldWorld{,Light}`, `qt/.local/share/color-schemes/` |
 | Cider | Desktop setting, one CSS file for both modes | `cider/.../themes/topbar-glass.css` |
 | Discord | Desktop setting, one BetterDiscord theme for both modes | `betterdiscord/.../themes/oldworld.theme.css` |
+| LocalSend | Desktop setting. Only takes one accent color, `F5A191`, and derives the rest, so backgrounds are solid and slightly red | Its own settings, which also hold a private key: never add them to the repo |
 | Zen, Betterbird | Desktop setting | `zen/`, `betterbird/` in the repo root |
 
 "Desktop setting" is `org.gnome.desktop.interface color-scheme` in gsettings, which apps receive through the XDG portal.

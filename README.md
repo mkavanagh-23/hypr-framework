@@ -92,6 +92,7 @@ paru -S carapace-bin zen-browser-bin nordvpn-bin papirus-folders
 | mpv | Video player |
 | qimgv (AUR) | Image viewer |
 | [ArtCraft Launcher](https://github.com/storytold/craft-launcher), PhotoCraft | Image editing. Download the packages from its releases page |
+| localsend (AUR) | Sending files to other devices |
 | hyprpwcenter | Audio settings window |
 | sassc | Rebuilding the GTK4 theme |
 | kitty | Alternative terminal, config included |
@@ -200,6 +201,7 @@ Most apps switch while they are open. These need something more:
 - An open terminal's prompt, fzf and syntax highlighting change at the next prompt
 - Zen, Betterbird, Cider and Discord have to be set up once, see below
 - Claude Code needs its theme selected once: run '/theme' in it and choose OldWorld
+- LocalSend needs its color set once: under Settings, set the theme to System and the color to custom, with 'F5A191'
 - ArtCraft Launcher (0.21.3 or later) needs its theme selected once, in its appearance settings. PhotoCraft gets it from 'theme-switch.sh'
 
 The light colors are derived from OldWorld, which only has dark variants. Hyprland's and hyprlock's light colors are in 'dotfiles/hypr/.config/hypr', and those of other apps are in files called 'oldworld-light' or 'OldWorldLight' in their own package.
