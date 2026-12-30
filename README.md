@@ -89,6 +89,8 @@ paru -S carapace-bin zen-browser-bin nordvpn-bin papirus-folders
 | yt-dlp | 'video-download.sh' |
 | [Cider](https://cider.sh/) | Music player, themed with 'cider-apply-css.sh' |
 | [Claude Code](https://claude.com/claude-code) | Neovim's claudecode plugin |
+| qimgv (AUR) | Image viewer |
+| hyprpwcenter | Audio settings window |
 | sassc | Rebuilding the GTK4 theme |
 | kitty | Alternative terminal, config included |
 
@@ -192,7 +194,7 @@ The choice is saved in '~/.local/state/oldworld/mode' and kept after a restart. 
 
 Most apps switch while they are open. These need something more:
 
-- Dolphin and other Qt apps have to be opened again
+- Dolphin, qimgv and other Qt apps have to be opened again
 - An open terminal's prompt, fzf and syntax highlighting change at the next prompt
 - Zen, Betterbird, Cider and Discord have to be set up once, see below
 - Claude Code needs its theme selected once: run '/theme' in it and choose OldWorld

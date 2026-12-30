@@ -55,6 +55,8 @@ Rules to keep:
 | Rofi | Optional `?import` of links in the state folder, which only exist in light mode | `rofi/.local/share/rofi/themes/colors/`, icons in `rofi/.config/rofi/light.rasi` |
 | btop | `themes/current.theme` link, then a signal | `btop/.../themes/` |
 | Claude Code | Script copies the theme to `~/.claude/themes/oldworld.json`, which is watched | `claude/.local/share/claude-themes/` |
+| Hyprland dialogs (`hyprpolkitagent`, `hyprpwcenter`) | Script writes `~/.config/hypr/hyprtoolkit.conf`, which is watched | `hypr/.../hyprtoolkit-{dark,light}.conf` |
+| qimgv | Script copies the theme to `~/.config/qimgv/theme.conf`, and sets the opacity in `qimgv.conf`. Only read when it starts | `qimgv/.local/share/qimgv-themes/` |
 | Starship, bat, fzf, syntax highlighting | `_oldworld_theme` in `.zshrc`, before each prompt | `.zshrc`, `starship.toml`, `bat/.../themes/` |
 | Ghostty | Desktop setting (`theme = light:…,dark:…`) | `ghostty/.../themes/` |
 | yazi | Terminal background | `yazi/.../flavors/` |
@@ -90,7 +92,7 @@ Dark is based on [oldworld.nvim](https://github.com/dgox16/oldworld.nvim), which
 | Purple | `#aca1cf` | `#5c4b94` |
 | Magenta | `#e29eca` | `#933171` |
 
-**Transparency:** see-through backgrounds are 54% in dark mode and 65% in light mode, everywhere. Hyprland keeps windows opaque and only adds the blur, so an app has to draw its own see-through background. Paint it in one layer, as stacked layers add up. Text and popups stay solid or nearly so.
+**Transparency:** see-through backgrounds are 54% in dark mode and 65% in light mode, everywhere. Hyprland keeps windows opaque and only adds the blur, so an app has to draw its own see-through background. Paint it in one layer, as stacked layers add up. This includes dialog windows, such as the password prompt. Text, buttons, menus and tooltips stay solid or nearly so.
 
 ## Theming another app
 
@@ -99,15 +101,17 @@ Dark is based on [oldworld.nvim](https://github.com/dgox16/oldworld.nvim), which
    2. It watches or reads the mode file.
    3. `theme-switch.sh` changes a gitignored link or a generated file, then tells the app to reload. Add an `apply_<app>` function and call it at the end of the script.
 2. Add the light colors next to the dark ones, named `oldworld-light` or similar.
-3. Toggle several times with the app open, and once more after restarting it. Look at selected rows, disabled items, menus and dialogs, where fixed colors tend to hide.
-4. Run `git status` after toggling. It should show only your own changes.
-5. Add packages to `install.sh` and `README.md`, and the app to the table above.
+3. Make the window background see-through in both modes, as described under Transparency. This is part of theming an app, not an extra: look for an opacity setting, or a background color that accepts alpha. If the app can't do it, say so instead of leaving it out silently, and don't fade the whole window with a Hyprland rule unless asked, as that fades the text too.
+4. Toggle several times with the app open, and once more after restarting it. Look at selected rows, disabled items, menus and dialogs, where fixed colors tend to hide. Check the opacity with a screenshot of the screen area (`grim -g`), as capturing only the window (`grim -T`) doesn't show the blur behind it.
+5. Run `git status` after toggling. It should show only your own changes.
+6. Add packages to `install.sh` and `README.md`, and the app to the table above.
 
 ## Pitfalls
 
 - **Ghostty** blends opacity differently, so the background in `themes/oldworld-light` is `#bbbabd` on purpose. It shows as `#edebf0`.
 - **GTK4:** `oldworld-dark.css` and `oldworld-light.css` are built. Change the files in `gtk4-oldworld/` and run `build.sh` (needs `sassc`). `gtk-dark.css` is a link to `gtk.css`, so writing to one changes both.
 - **Hyprland** reloads when a file is saved. `theme-switch.sh` avoids `hyprctl reload`, as that turns the internal display back on when the lid is closed. Check `hyprctl configerrors` after editing.
+- **Hyprland dialogs:** a program that started while `hyprtoolkit.conf` didn't exist doesn't notice it being created. Run `systemctl --user restart hyprpolkitagent` once if the password prompt has the wrong colors.
 - **kdeglobals** is generated. Change the color schemes instead, then run `~/.scripts/theme-switch.sh "$(~/.scripts/theme-switch.sh status)"`.
 - **bat** needs `bat cache --build` after a theme changes. The yazi flavors link to bat's theme files.
 - **Cider** overwrites its config while it runs. Quit it fully before running `cider-apply-css.sh`.

@@ -68,6 +68,23 @@ apply_claude() {
         mv "$STATE_DIR/claude.json.tmp" "$themes/oldworld.json"
 }
 
+# The password prompt and hyprpwcenter. Written in place, as they watch this file for changes
+apply_hyprtoolkit() {
+    cat "$HOME/.config/hypr/hyprtoolkit-$1.conf" >"$HOME/.config/hypr/hyprtoolkit.conf"
+}
+
+# Only read when qimgv starts
+apply_qimgv() {
+    local config="$HOME/.config/qimgv/qimgv.conf" opacity=0.54
+    [[ $1 == light ]] && opacity=0.65
+    mkdir -p "${config%/*}"
+    cp "$HOME/.local/share/qimgv-themes/oldworld-$1.conf" "${config%/*}/theme.conf"
+
+    # The opacity is only in its main config, next to settings it saves itself
+    [[ -s $config ]] || echo "[General]" >"$config"
+    sed -i -e '/^backgroundOpacity=/d' -e "/^\[General\]/a backgroundOpacity=$opacity" "$config"
+}
+
 # Kvantum and qt6ct always use the same names, which are links to the theme in use
 # Qt apps read all of this when they start, so open ones keep their colors
 apply_qt() {
@@ -141,5 +158,7 @@ apply_hyprland
 apply_mako "$mode"
 apply_btop "$mode"
 apply_claude "$mode"
+apply_hyprtoolkit "$mode"
+apply_qimgv "$mode"
 apply_qt "$mode"
 apply_system "$mode"
