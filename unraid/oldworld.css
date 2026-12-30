@@ -443,8 +443,10 @@ table.dashboard tbody {
   background-color: var(--ow-surface);
 }
 
+/* Each container and virtual machine */
+span.outer.solid,
 table.dashboard td.stopgap {
-  background-color: transparent;
+  background-color: transparent !important;
 }
 
 div.pie::before,
@@ -502,23 +504,27 @@ i.fa-wrench.tile {
   background: var(--ow-bar) !important;
 }
 
-/* Switches */
-.switch-button-label.on {
+/* Switches. Their own colors load after this file, hence the :root. */
+:root .switch-button-label.on {
   color: var(--ow-orange);
 }
 
-.switch-button-background {
+:root .switch-button-background {
   background-color: var(--ow-selected);
   border-color: var(--ow-border);
 }
 
-.switch-button-background.checked {
+:root .switch-button-background.checked {
   background-color: var(--ow-orange);
 }
 
-.switch-button-button {
-  background-color: var(--ow-raised);
+:root .switch-button-button {
+  background-color: var(--ow-secondary);
   border-color: var(--ow-border);
+}
+
+:root .switch-button-background.checked .switch-button-button {
+  background-color: var(--ow-raised);
 }
 
 /* Menus, tooltips and dialogs */
