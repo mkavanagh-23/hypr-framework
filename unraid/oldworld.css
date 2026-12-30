@@ -1,0 +1,552 @@
+/* OldWorld for Unraid, in dark and light mode. Follows the light or dark setting of the
+   device that opens the page.
+
+   Loaded through the Custom CSS box of the ThemeUI plugin, on top of its "Black and White"
+   theme. See the Unraid section of README.md.
+
+   For a see-through page in Zen, add this below the @import:
+   :root { --oldworld-page: transparent; } */
+
+:root {
+  --ow-bg: #161617;
+  --ow-raised: #1b1b1c;
+  --ow-selected: #27272a;
+  --ow-border: #3b3b3e;
+  --ow-text: #c9c7cd;
+  --ow-strong: #e3e1e6;
+  --ow-secondary: #9f9ca6;
+  --ow-dim: #6c6874;
+  --ow-red: #ea83a5;
+  --ow-orange: #f5a191;
+  --ow-yellow: #e6b99d;
+  --ow-green: #90b99f;
+  --ow-blue: #92a2d5;
+  --ow-on-accent: #161617;
+  /* Laid over the page, so that a see-through page shows through tables and tiles too.
+     Looks the same as the raised color on a solid page. */
+  --ow-surface: rgba(201, 199, 205, 0.03);
+  --ow-shadow: rgba(0, 0, 0, 0.4);
+
+  /* The same colors as HSL, which the Unraid API pages need */
+  --ow-hsl-bg: 240 2.2% 8.8%;
+  --ow-hsl-raised: 240 1.8% 10.8%;
+  --ow-hsl-selected: 240 3.7% 15.9%;
+  --ow-hsl-border: 240 2.5% 23.7%;
+  --ow-hsl-text: 260 5.7% 79.2%;
+  --ow-hsl-secondary: 258 5.3% 63.1%;
+  --ow-hsl-orange: 10 83.3% 76.5%;
+  --ow-hsl-red: 340 71% 71.6%;
+  --ow-hsl-on-accent: 240 2.2% 8.8%;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --ow-bg: #edebf0;
+    --ow-raised: #f7f6f9;
+    --ow-selected: #dbd8e0;
+    --ow-border: #c4c0cb;
+    --ow-text: #27272a;
+    --ow-strong: #161617;
+    --ow-secondary: #56525e;
+    --ow-dim: #6c6874;
+    --ow-red: #973254;
+    --ow-orange: #8f3f30;
+    --ow-yellow: #7e4a2a;
+    --ow-green: #3c5f48;
+    --ow-blue: #3c539d;
+    --ow-on-accent: #f7f6f9;
+    --ow-surface: rgba(255, 255, 255, 0.55);
+    --ow-shadow: rgba(39, 39, 42, 0.18);
+
+    --ow-hsl-bg: 264 14.3% 93.1%;
+    --ow-hsl-raised: 260 20% 97.1%;
+    --ow-hsl-selected: 262 11.4% 86.3%;
+    --ow-hsl-border: 262 9.6% 77.5%;
+    --ow-hsl-text: 240 3.7% 15.9%;
+    --ow-hsl-secondary: 260 6.8% 34.5%;
+    --ow-hsl-orange: 9 49.7% 37.5%;
+    --ow-hsl-red: 340 50.2% 39.4%;
+    --ow-hsl-on-accent: 260 20% 97.1%;
+  }
+}
+
+/* Also decides which half of light-dark() is used, see the buttons below */
+:root,
+.dark,
+.unapi {
+  color-scheme: light dark !important;
+}
+
+:root {
+  /* Text */
+  --text-color: var(--ow-text);
+  --blockquote-text-color: var(--ow-text);
+  --alt-text-color: var(--ow-secondary);
+  --disabled-text-color: var(--ow-dim);
+  --inverse-text-color: var(--ow-on-accent);
+  --link-text-color: var(--ow-blue);
+
+  /* Backgrounds. Menus and dialogs use the first three, so those stay solid. */
+  --background-color: var(--ow-bg);
+  --opac-background-color: var(--ow-raised);
+  --mild-background-color: var(--ow-raised);
+  --alt-background-color: var(--ow-raised);
+  --inverse-background-color: var(--ow-text);
+  --radio-background-color: var(--ow-selected);
+  --disabled-input-background-color: var(--ow-selected);
+  --dashboard-background-color: var(--ow-surface);
+  --table-background-color: var(--ow-surface);
+  --table-header-background-color: var(--ow-surface);
+  --title-header-background-color: var(--ow-surface);
+  --shade-bg-color: var(--ow-surface);
+  --footer-background-color: var(--ow-surface);
+  --hover-table-row-background-color: color-mix(in srgb, var(--ow-text) 7%, transparent);
+  --dashboard-title-action-color: color-mix(in srgb, var(--ow-text) 10%, transparent);
+  --dashboard-icon-color: var(--ow-secondary);
+  --dashstats-pie-after-bg-color: var(--ow-raised);
+
+  /* Usage bars */
+  --usage-bar-background-color: var(--ow-selected);
+  --usage-bar-used-background-color: var(--ow-orange);
+  --usage-disk-background-color: var(--ow-selected);
+
+  /* Borders */
+  --border-color: var(--ow-border);
+  --alt-border-color: var(--ow-border);
+  --disabled-border-color: var(--ow-selected);
+  --input-border-color: var(--ow-border);
+  --disabled-input-border-color: var(--ow-selected);
+  --textarea-border-color: var(--ow-border);
+  --inverse-border-color: var(--ow-border);
+  --table-border-color: var(--ow-border);
+  --table-alt-border-color: var(--ow-border);
+  --dashboard-border-color: var(--ow-border);
+  --hr-color: var(--ow-border);
+  --small-shadow: 0 0 3px var(--ow-shadow);
+
+  /* Header, footer and scrollbars. The menu stays on screen while scrolling, so it's solid. */
+  --header-text-color: var(--ow-text);
+  --header-text-primary: var(--ow-text);
+  --header-background-color: var(--ow-raised);
+  --footer-text: var(--ow-secondary);
+  --scrollbar-color: var(--ow-border);
+  --scrollbar-hover-color: var(--ow-dim);
+
+  /* Controls */
+  --checkbox-color: var(--ow-selected);
+  --checkbox-hover-color: var(--ow-border);
+  --input-bg-color: transparent;
+  --focus-input-bg-color: var(--ow-raised);
+  --bg-opacity-10: color-mix(in srgb, var(--ow-text) 10%, transparent);
+  --bg-opacity-30: var(--ow-shadow);
+  --brand-orange: var(--ow-orange);
+  --brand-red: var(--ow-red);
+
+  /* ThemeUI copies these two into every button when the page loads. light-dark() keeps
+     working in the copy, where var() would stay at the mode the page was opened in. */
+  --hover-button-background: light-dark(#8f3f30, #f5a191);
+  --hover-button-text-color: light-dark(#f7f6f9, #161617);
+  --hover-button-border: var(--ow-orange);
+  --button-text-color: var(--ow-orange);
+  --button-border: none;
+  --button-background: linear-gradient(var(--ow-orange), var(--ow-orange)) 0 0 no-repeat,
+    linear-gradient(var(--ow-orange), var(--ow-orange)) 0 100% no-repeat,
+    linear-gradient(var(--ow-orange), var(--ow-orange)) 0 100% no-repeat,
+    linear-gradient(var(--ow-orange), var(--ow-orange)) 100% 100% no-repeat;
+  --button-background-size: 100% 2px, 100% 2px, 2px 100%, 2px 100%;
+
+  /* Unraid's own color palette. The pale ones are backgrounds of labels and messages. */
+  --orange-100: var(--ow-on-accent);
+  --orange-200: var(--ow-yellow);
+  --orange-300: var(--ow-yellow);
+  --orange-400: var(--ow-yellow);
+  --orange-500: var(--ow-orange);
+  --orange-800: var(--ow-orange);
+  --orange-900: var(--ow-orange);
+  --red-100: color-mix(in srgb, var(--ow-orange) 16%, var(--ow-raised));
+  --red-300: color-mix(in srgb, var(--ow-red) 16%, var(--ow-raised));
+  --red-500: var(--ow-red);
+  --red-600: var(--ow-red);
+  --red-700: var(--ow-red);
+  --red-800: var(--ow-red);
+  --red-900: var(--ow-red);
+  --green-100: color-mix(in srgb, var(--ow-green) 16%, var(--ow-raised));
+  --green-200: var(--ow-green);
+  --green-500: var(--ow-green);
+  --green-800: var(--ow-green);
+  --green-900: var(--ow-green);
+  --blue-100: color-mix(in srgb, var(--ow-blue) 12%, var(--ow-raised));
+  --blue-200: color-mix(in srgb, var(--ow-blue) 40%, var(--ow-raised));
+  --blue-300: color-mix(in srgb, var(--ow-blue) 16%, var(--ow-raised));
+  --blue-500: var(--ow-blue);
+  --blue-700: var(--ow-blue);
+  --blue-800: var(--ow-blue);
+  --blue-900: var(--ow-blue);
+  --yellow-100: color-mix(in srgb, var(--ow-yellow) 12%, var(--ow-raised));
+  --yellow-200: color-mix(in srgb, var(--ow-yellow) 16%, var(--ow-raised));
+  --yellow-500: color-mix(in srgb, var(--ow-yellow) 40%, var(--ow-raised));
+  --white-opacity-05: color-mix(in srgb, var(--ow-text) 5%, transparent);
+  --white-opacity-10: color-mix(in srgb, var(--ow-text) 10%, transparent);
+  --black-opacity-05: color-mix(in srgb, var(--ow-text) 5%, transparent);
+  --black-opacity-10: color-mix(in srgb, var(--ow-text) 10%, transparent);
+  --gray-120: transparent;
+}
+
+/* Unraid's grays. Its dark themes use the high numbers as backgrounds, and its light themes
+   use them as text, so the order depends on the theme set under Display Settings. */
+:root.Theme--black,
+:root.Theme--gray {
+  --white: var(--ow-strong);
+  --gray-100: var(--ow-text);
+  --gray-150: var(--ow-text);
+  --gray-200: var(--ow-secondary);
+  --gray-300: var(--ow-secondary);
+  --gray-400: var(--ow-secondary);
+  --gray-500: var(--ow-secondary);
+  --gray-600: var(--ow-border);
+  --gray-700: var(--ow-selected);
+  --gray-800: var(--ow-raised);
+  --black: var(--ow-bg);
+}
+
+:root.Theme--white,
+:root.Theme--azure {
+  --white: var(--ow-raised);
+  --gray-100: var(--ow-raised);
+  --gray-150: var(--ow-selected);
+  --gray-200: var(--ow-selected);
+  --gray-300: var(--ow-border);
+  --gray-400: var(--ow-secondary);
+  --gray-500: var(--ow-secondary);
+  --gray-600: var(--ow-secondary);
+  --gray-700: var(--ow-text);
+  --gray-800: var(--ow-text);
+  --black: var(--ow-text);
+}
+
+/* Colors of the libraries Unraid uses. :root[class] wins over the theme's own values. */
+:root[class] {
+  --dynamix-ui-dropdownchecklist-color: var(--ow-text);
+  --dynamix-ui-dropdownchecklist-color-alt1: var(--ow-raised);
+  --dynamix-ui-dropdownchecklist-color-alt2: var(--ow-dim);
+  --dynamix-ui-dropdownchecklist-dropcontainer-border-color: var(--ow-border);
+  --dynamix-ui-state-active-border-color: var(--ow-orange);
+  --dynamix-sb-message-bg-color: var(--ow-raised);
+  --dynamix-sb-message-text-color: var(--ow-text);
+  --dynamix-sb-message-link-color: var(--ow-blue);
+  --dynamix-sb-title-bg-color: var(--ow-selected);
+  --dynamix-sb-title-text-color: var(--ow-text);
+  --dynamix-sb-wrapper-bg-color: var(--ow-raised);
+  --dynamix-sb-wrapper-border-color: var(--ow-border);
+  --dynamix-sb-wrapper-text-color: var(--ow-text);
+  --dynamix-sb-body-text-color: var(--ow-text);
+  --dynamix-sb-body-bg-color: var(--ow-raised);
+  --dynamix-sweet-alert-text-color: var(--ow-text);
+  --dynamix-sweet-alert-icon-bg-color: var(--ow-raised);
+  --dynamix-tablesorter-thead-row-border-color: var(--ow-border);
+  --dynamix-tablesorter-thead-th-text-color: var(--ow-text);
+  --dynamix-tablesorter-thead-th-bg-color: var(--ow-surface);
+  --dynamix-tablesorter-tbody-row-bg-color: transparent;
+  --dynamix-tablesorter-tbody-row-alt-bg-color: var(--ow-surface);
+  --dynamix-tablesorter-tbody-row-border-color: var(--ow-border);
+  --dynamix-select-bg-color: var(--ow-bg);
+  --dynamix-select-box-shadow: none;
+  --dynamix-select-disabled-bg-color: var(--ow-selected);
+  --dynamix-select-disabled-border-color: var(--ow-selected);
+  --dynamix-select-disabled-color: var(--ow-dim);
+  --dynamix-box-text-color: var(--ow-text);
+  --dynamix-box-inner-div-border-color: var(--ow-border);
+  --dynamix-tooltipster-sidetip-bg-from: var(--ow-raised);
+  --dynamix-tooltipster-sidetip-bg-to: var(--ow-raised);
+  --dynamix-tooltipster-sidetip-content-text-color: var(--ow-text);
+  --dynamix-tooltipster-sidetip-arrow-bg-color: var(--ow-raised);
+  --dynamix-tooltipster-sidetip-arrow-border-color: var(--ow-border);
+  --dynamix-tooltipster-sidetip-box-border-color: var(--ow-border);
+  --dynamix-filetree-bg-color: var(--ow-raised);
+  --dynamix-awesomplete-text-color: var(--ow-text);
+  --dynamix-awesomplete-list-bg-color: var(--ow-raised);
+  --dynamix-awesomplete-list-bg-from-color: var(--ow-raised);
+  --dynamix-awesomplete-list-bg-to-color: var(--ow-raised);
+  --dynamix-awesomplete-list-border-color: var(--ow-border);
+  --dynamix-awesomplete-list-shadow-color: var(--ow-shadow);
+  --dynamix-awesomplete-list-before-bg-color: var(--ow-raised);
+  --dynamix-awesomplete-list-item-hover-bg-color: var(--ow-selected);
+  --dynamix-awesomplete-list-item-hover-text-color: var(--ow-text);
+  --dynamix-awesomplete-list-item-selected-bg-color: var(--ow-orange);
+  --dynamix-awesomplete-list-item-selected-text-color: var(--ow-on-accent);
+  --dynamix-awesomplete-mark-bg-color: var(--yellow-500);
+  --dynamix-awesomplete-mark-hover-bg-color: var(--yellow-500);
+  --dynamix-awesomplete-mark-selected-bg-color: transparent;
+  --browse-icon-color: var(--ow-secondary);
+  --browse-select-border-color: var(--ow-border);
+  --browse-select-option-bg-color: var(--ow-raised);
+  --browse-table-controls-bg-color: var(--ow-raised);
+  --browse-text-color: var(--ow-text);
+  --gui-search-search-box-text-color: var(--ow-text);
+  --gui-search-search-box-background-color: var(--ow-selected);
+  --filetree-background: var(--ow-raised);
+}
+
+/* Unraid API and Connect pages. ThemeUI fills these in from the "Black and White" theme,
+   so this repeats its selectors to replace them. */
+:root,
+.unapi,
+.unapi.dark,
+.dark,
+.dark[data-theme] {
+  --background: var(--ow-hsl-bg) !important;
+  --foreground: var(--ow-hsl-text) !important;
+  --card: var(--ow-hsl-raised) !important;
+  --card-foreground: var(--ow-hsl-text) !important;
+  --popover: var(--ow-hsl-raised) !important;
+  --popover-foreground: var(--ow-hsl-text) !important;
+  --muted: var(--ow-hsl-raised) !important;
+  --muted-foreground: var(--ow-hsl-secondary) !important;
+  --secondary: var(--ow-hsl-raised) !important;
+  --secondary-foreground: var(--ow-hsl-text) !important;
+  --accent: var(--ow-hsl-selected) !important;
+  --accent-foreground: var(--ow-hsl-text) !important;
+  --border: var(--ow-hsl-border) !important;
+  --input: var(--ow-hsl-border) !important;
+  --primary: var(--ow-hsl-orange) !important;
+  --primary-foreground: var(--ow-hsl-on-accent) !important;
+  --destructive: var(--ow-hsl-red) !important;
+  --destructive-foreground: var(--ow-hsl-on-accent) !important;
+  --ring: var(--ow-hsl-orange) !important;
+
+  --ui-bg: var(--ow-bg) !important;
+  --ui-bg-muted: var(--ow-raised) !important;
+  --ui-bg-elevated: var(--ow-raised) !important;
+  --ui-bg-accented: var(--ow-selected) !important;
+  --ui-text: var(--ow-text) !important;
+  --ui-text-toned: var(--ow-text) !important;
+  --ui-text-highlighted: var(--ow-strong) !important;
+  --ui-text-muted: var(--ow-secondary) !important;
+  --ui-text-dimmed: var(--ow-secondary) !important;
+  --ui-text-inverted: var(--ow-on-accent) !important;
+  --ui-border: var(--ow-border) !important;
+  --ui-border-muted: var(--ow-border) !important;
+  --ui-border-accented: var(--ow-dim) !important;
+}
+
+/* Page */
+body {
+  background-color: var(--oldworld-page, var(--ow-bg)) !important;
+}
+
+::selection {
+  color: var(--ow-on-accent);
+  background-color: var(--ow-orange);
+}
+
+/* Header and menu */
+.text-header-text-primary {
+  color: var(--ow-text) !important;
+}
+
+.text-header-text-secondary {
+  color: var(--ow-secondary) !important;
+}
+
+#header,
+#header .text-right a,
+.nav-user a {
+  color: var(--header-text-color);
+}
+
+.nav-item.active::after {
+  background-color: var(--ow-orange);
+}
+
+/* The menu of the gray and azure themes, which is at the side */
+.Theme--sidebar .nav-item a {
+  color: var(--ow-secondary);
+}
+
+.Theme--sidebar .nav-item:hover,
+.Theme--sidebar .nav-item:hover a,
+.Theme--sidebar .nav-item.active,
+.Theme--sidebar .nav-item.active a {
+  color: var(--ow-on-accent) !important;
+  background: var(--ow-orange) !important;
+}
+
+.Theme--sidebar #header,
+.Theme--sidebar .nav-item {
+  border-bottom-color: var(--ow-border);
+}
+
+.Theme--sidebar #menu {
+  box-shadow: inset -1px 0 0 var(--ow-border);
+}
+
+/* Tabs. ThemeUI paints them all like a button, straight on the element, so the ones that
+   aren't selected are covered with a shadow and a text fill instead. The clip cuts off the
+   edge, where the button color would shine through. */
+.tabs button[role="tab"]:not([aria-selected="true"]) {
+  opacity: 1;
+  box-shadow: inset 0 0 0 100vmax var(--ow-selected) !important;
+  clip-path: inset(1px round 4px);
+  -webkit-text-fill-color: var(--ow-text) !important;
+}
+
+/* The same for the cancel button of dialogs */
+.sweet-alert button.cancel,
+.swal2-popup .swal2-cancel {
+  box-shadow: inset 0 0 0 100vmax var(--ow-selected) !important;
+  clip-path: inset(1px round 4px);
+  -webkit-text-fill-color: var(--ow-text) !important;
+}
+
+/* Tables */
+table.tablesorter,
+table.tablesorter tbody,
+table.tablesorter tbody tr {
+  background-color: transparent;
+}
+
+table.tablesorter tbody tr:nth-child(even),
+table.tablesorter tbody tr.tr_last,
+table.t1.tablesorter tbody tr.alt-row {
+  background-color: var(--ow-surface) !important;
+}
+
+table.t1.tablesorter tbody tr.normal-row {
+  background-color: transparent !important;
+}
+
+table.tablesorter thead tr th,
+table.tablesorter thead tr .tablesorter-headerAsc,
+table.tablesorter thead tr .tablesorter-headerDesc {
+  background-color: var(--ow-surface) !important;
+  color: var(--ow-text) !important;
+}
+
+/* Dashboard */
+table.dashboard tbody {
+  background-color: var(--ow-surface);
+}
+
+table.dashboard td.stopgap {
+  background-color: transparent;
+}
+
+div.pie::before,
+div.pie::after {
+  background-color: var(--ow-raised) !important;
+}
+
+i.fa-wrench.tile {
+  color: var(--ow-blue) !important;
+  background-color: color-mix(in srgb, var(--ow-blue) 12%, transparent) !important;
+}
+
+/* Usage bars. Colored by how full the disk is, if that's on under Display Settings. */
+:where(.usage-bar, .usage-disk) > :where(span) {
+  --ow-bar: var(--ow-orange);
+}
+
+.greenbar {
+  --ow-bar: var(--ow-green);
+}
+
+.orangebar {
+  --ow-bar: var(--ow-yellow);
+}
+
+.redbar {
+  --ow-bar: var(--ow-red);
+}
+
+.usage-bar {
+  box-shadow: none;
+}
+
+.usage-bar > span {
+  color: var(--ow-on-accent);
+  background: var(--ow-bar);
+  box-shadow: none;
+}
+
+/* The amount is written over the bar, so the bar is mixed with its background */
+.usage-disk > span:first-child {
+  background: color-mix(in srgb, var(--ow-bar) 42%, var(--ow-selected)) !important;
+}
+
+.usage-disk > span:last-child {
+  color: var(--ow-strong);
+}
+
+.usage-disk.sys > span:last-child {
+  background: transparent !important;
+}
+
+.usage-disk.sys > span:first-child,
+.usage-disk.mm > span:first-child {
+  background: var(--ow-bar) !important;
+}
+
+/* Switches */
+.switch-button-label.on {
+  color: var(--ow-orange);
+}
+
+.switch-button-background {
+  background-color: var(--ow-selected);
+  border-color: var(--ow-border);
+}
+
+.switch-button-background.checked {
+  background-color: var(--ow-orange);
+}
+
+.switch-button-button {
+  background-color: var(--ow-raised);
+  border-color: var(--ow-border);
+}
+
+/* Menus, tooltips and dialogs */
+.dropdown-menu,
+.ui-dialog,
+.sweet-alert,
+.swal2-popup {
+  box-shadow: 0 4px 16px var(--ow-shadow) !important;
+}
+
+.dropdown-menu .divider {
+  border-color: var(--ow-border) !important;
+}
+
+.dropdown-menu li a:hover,
+.dropdown-menu li a:focus {
+  background: var(--ow-selected) !important;
+  color: var(--ow-orange) !important;
+}
+
+a.info span,
+.clipboard-tooltip {
+  color: var(--ow-text) !important;
+  background-color: var(--ow-raised) !important;
+  border-color: var(--ow-border) !important;
+}
+
+.ui-state-hover,
+.ui-widget-content .ui-state-hover,
+.ui-widget-header .ui-state-hover,
+.ui-state-focus,
+.ui-widget-content .ui-state-focus,
+.ui-widget-header .ui-state-focus,
+.jqueryFileTree A:hover {
+  background: var(--ow-selected) !important;
+}
+
+/* Fields */
+input {
+  accent-color: var(--ow-orange);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--ow-orange) !important;
+}

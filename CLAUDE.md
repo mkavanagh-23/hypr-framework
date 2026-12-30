@@ -10,6 +10,7 @@ These are the live configs of a desktop that is in use. Most edits take effect a
 | --- | --- |
 | `dotfiles/<package>/` | Stow packages. Each one mirrors `$HOME` |
 | `zen/`, `betterbird/` | Themes linked into a profile by their own `setup.sh`, as profile folder names are random |
+| `unraid/` | Theme for Unraid's web interface, which the server's pages load from GitHub through jsDelivr |
 | `gtk4-oldworld/` | Sources and build script for the GTK4 theme |
 | `system/` | Backup of the GRUB, Plymouth and console (TTY) setup, which isn't linked and doesn't follow the mode. See its `README.md`. The repo is public: no disk IDs, keys or kernel command line |
 | `third_party/` | Submodules: `sunrise` (GTK3 base), `kanagawa` (GTK4 base, needed by the build), `framework-penguin` (Plymouth theme) |
@@ -75,6 +76,7 @@ Rules to keep:
 | LocalSend | Desktop setting. Only takes one accent color, `F5A191`, and derives the rest, so backgrounds are solid and slightly red | Its own settings, which also hold a private key: never add them to the repo |
 | Collabora Office | Desktop setting, only read when it starts. `collabora.sh` adds one CSS file for both modes. Can't have a see-through window | `collabora/.local/share/collabora-theme/oldworld.css` |
 | Zen, Betterbird | Desktop setting | `zen/`, `betterbird/` in the repo root |
+| Unraid | Desktop setting, through the browser. One CSS file for both modes | `unraid/oldworld.css` in the repo root |
 
 "Desktop setting" is `org.gnome.desktop.interface color-scheme` in gsettings, which apps receive through the XDG portal.
 
@@ -128,6 +130,7 @@ Dark is based on [oldworld.nvim](https://github.com/dgox16/oldworld.nvim), which
 - **Cider** overwrites its config while it runs. Quit it fully before running `cider-apply-css.sh`.
 - **Discord** class names end in a random part that changes with updates, so set its CSS variables where possible and only match the start of a class. The see-through part only applies with BetterDiscord's Transparency setting, which needs a restart. After editing the theme, run `touch -h ~/.config/BetterDiscord/themes/oldworld.theme.css` to reload it, as BetterDiscord doesn't notice changes behind a link. `~/.scripts/discord.sh` starts Discord and restores BetterDiscord if an update removed it.
 - **Zen and Betterbird** only read their CSS at startup. Their profiles hold logins and mail: close the app and make a backup before changing anything in a profile, and test on a separate profile.
+- **Unraid:** changes only show after a push, and jsDelivr keeps a branch for up to 12 hours and browsers for up to 7 days. Use a commit hash instead of `main` in the URL to test. The ThemeUI plugin copies button colors into each element, so those have to use `light-dark()` to follow the mode, and charts only change after reloading the page.
 - **Claude Code:** `~/.claude/themes/oldworld.json` is generated, so editing it there or in `/theme` is lost at the next switch. Never put a `.claude` folder in a stow package: on a new machine stow would link all of `~/.claude`, and its credentials would land in the repo.
 - **Craft apps** can't have a see-through window: their theme format refuses surfaces with alpha. One unknown color name makes them refuse the whole file, and names differ between versions, so only use names that the installed apps' built-in themes use. ArtCraft Launcher needs 0.21.3 or later, and doesn't follow the theme shared by the other apps while its "ThemeCraft sync" flag is off. Its own choice is `theme_source:Mine,own_theme:Some("oldworld")` in `~/.local/share/ai.storyteller.artcraft-launcher/app.ron`, which it overwrites while it runs.
 - **Collabora Office** only reads CSS from `/usr/share/coolwsd`, so `collabora.sh` uses `bwrap` to show it copies of two files with the theme added. Nothing in `/usr` changes. An update can rename colors or files: if a file is gone, it starts without the theme. A second start is handed to the window that's already open, so close it fully before testing (its process is called `main`, find it with `pgrep -f '^coda-qt'`).

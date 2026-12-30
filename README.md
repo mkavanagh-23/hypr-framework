@@ -314,6 +314,22 @@ The dark and light themes are in 'zen/', and Zen switches between them while it 
 
 Zen's own theme has to be 'System theme — auto' in 'about:addons', which is the default. Mods, extensions and the workspace colors are not included.
 
+### Unraid
+
+The theme for Unraid's web interface is 'unraid/oldworld.css'. It needs Unraid 7.2 or later and the [ThemeUI](https://github.com/onyxhq-dev/ThemeUI) plugin, and follows the light or dark setting of the device that opens the page. Under Settings > ThemeUI:
+
+1. Turn on ThemeUI, and set the theme to Black and White
+2. Paste this into Custom CSS Override, and apply:
+
+```
+@import url("https://cdn.jsdelivr.net/gh/mkavanagh-23/hypr-framework@main/unraid/oldworld.css");
+:root { --oldworld-page: transparent; }
+```
+
+The second line makes the page see-through in Zen. Leave it out if you mostly use other browsers, as they show their own background color instead.
+
+GitHub's own raw links don't work here, as browsers refuse to load them as CSS. The login page keeps the Black and White theme, because ThemeUI doesn't load custom CSS there.
+
 ### Betterbird
 
 The dark and light themes are in 'betterbird/', and Betterbird switches between them while it runs. Open Betterbird once to create a profile, close it, then link the theme into the profile:
