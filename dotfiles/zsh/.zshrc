@@ -93,7 +93,6 @@ if [[ "$TERM" == "xterm-kitty" ]] || [[ "$TERM" == "xterm-ghostty" ]] || [[ "$TE
   eval "$(starship init zsh)"
   alias ls="eza --icons=auto"
   alias duf='duf --hide-fs tmpfs,devtmpfs'
-  alias vim='nvim'
 else
   alias ls="eza"
   alias duf='duf --hide-fs tmpfs,devtmpfs -style ascii'

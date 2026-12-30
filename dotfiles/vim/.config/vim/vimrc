@@ -1,0 +1,20 @@
+" Vim skips its own defaults when this file exists
+source $VIMRUNTIME/defaults.vim
+
+" The Linux console only has 16 colors
+if $TERM !=# 'linux'
+  " Vim only knows how to send these to xterm
+  let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
+  let &t_8b = "\<Esc>[48;2;%lu;%lu;%lum"
+  set termguicolors
+endif
+
+colorscheme oldworld
+
+" Follow theme-switch.sh while Vim is open. Vim can't watch a file, so look once a second
+function! s:FollowMode(timer) abort
+  if OldworldMode() !=# &background
+    colorscheme oldworld
+  endif
+endfunction
+call timer_start(1000, function('s:FollowMode'), {'repeat': -1})

@@ -49,6 +49,7 @@ Rules to keep:
 | --- | --- | --- |
 | Quickshell | Watches the mode file | `quickshell/.../desktopBar/theme/Theme.qml` |
 | Neovim | Watches the mode file | `nvim/.../lua/config/theme.lua` (light), the oldworld.nvim plugin (dark) |
+| Vim | Checks the mode file once a second | `vim/.config/vim/colors/oldworld.vim`, keep its light colors the same as Neovim's |
 | Hyprland | Script reloads `lua/theme.lua`, which reads the mode through `lua/mode.lua` | `hypr/.../lua/theme.lua` |
 | hyprlock | `lock.sh` picks the config | `hyprlock.conf`, `hyprlock-light.conf`, shared `hyprlock-layout.conf` |
 | hyprpaper | Script sends the wallpapers over IPC | `hyprpaper.conf`, `hyprpaper-light.conf` |

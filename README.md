@@ -94,6 +94,7 @@ paru -S carapace-bin zen-browser-bin nordvpn-bin papirus-folders
 | [ArtCraft Launcher](https://github.com/storytold/craft-launcher), PhotoCraft | Image editing. Download the packages from its releases page |
 | localsend (AUR) | Sending files to other devices |
 | collabora-office-bin (AUR), bubblewrap | Office apps. bubblewrap is needed for the theme |
+| vim | Default editor in SSH sessions, see '.zshrc' |
 | hyprpwcenter | Audio settings window |
 | sassc | Rebuilding the GTK4 theme |
 | kitty | Alternative terminal, config included |
