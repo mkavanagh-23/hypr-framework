@@ -1,0 +1,4 @@
+/* Imported by config.rasi in light mode */
+configuration {
+    icon-theme: "Papirus-Light";
+}

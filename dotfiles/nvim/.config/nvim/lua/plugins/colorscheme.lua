@@ -37,8 +37,7 @@ return {
         },
         highlight_overrides = {}
       })
-      vim.cmd [[ colorscheme oldworld ]]
-      vim.cmd [[ highlight Normal ctermbg=none guibg=none ]]
+      require("config.theme").setup()
     end
   },
   --{

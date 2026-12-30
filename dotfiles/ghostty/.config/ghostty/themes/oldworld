@@ -14,8 +14,11 @@ palette = 12=#acb1d7
 palette = 13=#b7aed5
 palette = 14=#97c0c4
 palette = 15=#d3d1d7
-background = #161617
+# Ghostty applies opacity in linear light, which renders #161617 slightly too bright
+background = #141415
 foreground = #c9c7cd
 cursor-color = #c9c7cd
 selection-background = #3C3B3E
 selection-foreground = #c9c7cd
+# Matches the quickshell bar background (#8A161617, 0x8A/255)
+background-opacity = 0.5412

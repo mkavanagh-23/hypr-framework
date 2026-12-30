@@ -13,3 +13,17 @@ border-color=#e29eca
 [urgency=low]
 text-color=#90b99f
 border-color=#90b99f
+
+# ~/.scripts/theme-switch.sh turns the "light" mode on and off
+[mode=light]
+background-color=#edebf0a6
+text-color=#27272a
+border-color=#6c6874
+
+[mode=light urgency=high]
+text-color=#933171
+border-color=#933171
+
+[mode=light urgency=low]
+text-color=#3c5f48
+border-color=#3c5f48

@@ -1,12 +1,10 @@
-local colors = require("lua.theme")
 hl.config({
     general = {
         gaps_in = 3, gaps_out = 5, border_size = 2,
-        col = { active_border = colors.active_border, inactive_border = colors.inactive_border },
         layout = "dwindle", allow_tearing = false,
     },
     decoration = {
-        rounding = 5, active_opacity = 0.8, inactive_opacity = 0.8,
+        rounding = 5,
         blur = {
             enabled = true, popups = true, size = 4, passes = 4,
             contrast = 1.1, brightness = 0.8,
@@ -14,7 +12,7 @@ hl.config({
         },
         shadow = {
             enabled = true, range = 2, render_power = 3,
-            offset = { 2, 2 }, color = "rgba(000000bb)",
+            offset = { 2, 2 },
         },
     },
     animations = { enabled = true },

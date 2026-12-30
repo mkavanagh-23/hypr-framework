@@ -1,0 +1,40 @@
+.titlebar-buttonbox-container{ display:none }
+
+/* The see-through look of the Transparent Zen mod, so that it also works without the mod.
+   With the mod installed, the dark color set in its options is used */
+.zen-browser-generic-background {
+  --zen-main-browser-background: var(--mod-sameerasw-zen_transparency_color, #1616178A) !important;
+}
+.browserStack > browser, #sidebar-box {
+  background-color: transparent !important;
+}
+hbox.browserSidebarContainer, #zen-tabbox-wrapper, #sidebar-box {
+  box-shadow: none !important;
+}
+
+/* Light mode. Private windows are always dark */
+@media (prefers-color-scheme: light) {
+  :root:not([privatebrowsingmode="temporary"]) {
+    /* Same 65% as the bar */
+    --mod-sameerasw-zen_transparency_color: rgba(237, 235, 240, 0.65) !important;
+
+    /* Zen picks these from the workspace's gradient, which can be a dark one */
+    --toolbox-textcolor: #27272a !important;
+    --toolbar-color-scheme: light !important;
+    --zen-primary-color: #8f3f30 !important;
+
+    & #browser {
+      color-scheme: light !important;
+    }
+
+    /* The selected search result has white text by default */
+    & .urlbarView-row[selected] {
+      --zen-selected-bg: #dbd8e0 !important;
+      --zen-selected-color: #27272a !important;
+
+      &, & * {
+        color: #27272a !important;
+      }
+    }
+  }
+}

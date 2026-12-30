@@ -1,0 +1,42 @@
+# Dark OldWorld colors. Anything not set here uses yazi's own dark theme, which takes
+# its colors from the terminal. tmtheme.xml, for file previews, is a link to bat's dark theme
+
+[mgr]
+cwd = { fg = "#85b5ba" }
+find_keyword  = { fg = "#f5a191", bold = true, underline = true }
+find_position = { fg = "#e29eca", bg = "reset", bold = true }
+
+marker_copied   = { fg = "#90b99f", bg = "#90b99f" }
+marker_cut      = { fg = "#ea83a5", bg = "#ea83a5" }
+marker_marked   = { fg = "#aca1cf", bg = "#aca1cf" }
+marker_selected = { fg = "#f5a191", bg = "#f5a191" }
+
+count_copied   = { fg = "#161617", bg = "#90b99f" }
+count_cut      = { fg = "#161617", bg = "#ea83a5" }
+count_selected = { fg = "#161617", bg = "#f5a191" }
+
+border_style = { fg = "#6c6874" }
+
+[tabs]
+active   = { fg = "#161617", bg = "#92a2d5", bold = true }
+inactive = { fg = "#92a2d5", bg = "#3b3b3e" }
+
+[mode]
+normal_main = { fg = "#161617", bg = "#92a2d5", bold = true }
+normal_alt  = { fg = "#92a2d5", bg = "#3b3b3e" }
+select_main = { fg = "#161617", bg = "#aca1cf", bold = true }
+select_alt  = { fg = "#aca1cf", bg = "#3b3b3e" }
+unset_main  = { fg = "#161617", bg = "#ea83a5", bold = true }
+unset_alt   = { fg = "#ea83a5", bg = "#3b3b3e" }
+
+[status]
+perm_sep        = { fg = "#6c6874" }
+progress_normal = { fg = "#90b99f", bg = "#3b3b3e" }
+progress_error  = { fg = "#ea83a5", bg = "#3b3b3e" }
+
+[which]
+mask = { bg = "#27272a" }
+cand = { fg = "#92a2d5" }
+rest = { fg = "#6c6874" }
+desc = { fg = "#aca1cf" }
+separator_style = { fg = "#6c6874" }

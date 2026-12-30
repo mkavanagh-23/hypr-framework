@@ -7,12 +7,20 @@ else
   vpn_option="Connect VPN"
 fi
 
+# Name the theme that would be switched to
+if [[ $("$HOME/.scripts/theme-switch.sh" status) == light ]]; then
+  theme_option="Dark Mode"
+else
+  theme_option="Light Mode"
+fi
+
 
 # Define menu options and corresponding actions
 options=(
   "Power"
   "Network Settings"
   "$vpn_option"
+  "$theme_option"
   "New Git Project"
   "Print Screen"
 )
@@ -22,6 +30,7 @@ declare -A actions
 actions["Power"]="$HOME/.scripts/powermenu.sh"
 actions["Network Settings"]="ghostty -e zsh -c 'sleep 0.2 && nmtui'"
 actions["$vpn_option"]="$HOME/.scripts/vpn-connect.sh"
+actions["$theme_option"]="$HOME/.scripts/theme-switch.sh toggle"
 actions["New Git Project"]="$HOME/.scripts/gh-new-repo.sh"
 actions["Print Screen"]="grimshot --notify savecopy screen"
 

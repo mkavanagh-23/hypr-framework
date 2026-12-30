@@ -1,0 +1,15 @@
+/* Sunrise-Compact-Light from the submodule, with the light OldWorld colors used by ~/.config/gtk-3.0/gtk.css */
+@import url("sunrise/gtk.css");
+
+@define-color ow_bg #edebf0;
+@define-color ow_fg #27272a;
+@define-color ow_dim #56525e;
+@define-color ow_popup rgba(237, 235, 240, 0.9);
+@define-color ow_hover rgba(39, 39, 42, 0.12);
+@define-color ow_line rgba(39, 39, 42, 0.2);
+@define-color ow_focused #d0ccd6;
+@define-color ow_selection #c4c0cb;
+@define-color ow_accent #3c539d;
+@define-color ow_orange #8f3f30;
+@define-color ow_red #973254;
+@define-color ow_window rgba(237, 235, 240, 0.65);

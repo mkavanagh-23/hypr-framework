@@ -1,23 +1,14 @@
-/* OldWorld colors on top of Sunrise-Compact-Dark for every GTK3 app, to match ghostty,
- * quickshell and the GTK4 and Qt themes. windowrules.lua turns off Hyprland's own opacity
- * for these apps, so only their background is see-through */
+/* OldWorld styles on top of Sunrise-Compact for every GTK3 app, to match ghostty, quickshell
+ * and the GTK4 and Qt themes. windowrules.lua turns off Hyprland's own opacity for these apps,
+ * so only their background is see-through.
+ *
+ * The @ow_ colors come from the selected theme, Sunrise-Compact-Dark or Sunrise-Compact-Light in
+ * ~/.local/share/themes. Colors set here would override both, and open apps couldn't switch */
 
-@define-color ow_bg #161617;
-@define-color ow_fg #c9c7cd;
-@define-color ow_dim #9f9ca6;
-@define-color ow_popup rgba(22, 22, 23, 0.9);
-@define-color ow_hover rgba(205, 214, 244, 0.15);
-@define-color ow_line rgba(205, 214, 244, 0.2);
-@define-color ow_focused #212830;
-@define-color ow_selection #3c3b3e;
-@define-color ow_accent #9ca2cf;
-@define-color ow_orange #f5a191;
-@define-color ow_red #ea83a5;
-
-/* Same background as the quickshell bar (#8A161617). Only the window paints it,
+/* Same background as the quickshell bar. Only the window paints it,
  * since stacking translucent layers would make it darker */
 window.background {
-  background-color: rgba(22, 22, 23, 0.5412);
+  background-color: @ow_window;
   background-image: none;
   color: @ow_fg;
 }

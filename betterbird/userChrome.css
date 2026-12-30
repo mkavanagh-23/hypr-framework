@@ -1,0 +1,67 @@
+/* OldWorld colors for Betterbird and Thunderbird. light-dark() follows the desktop */
+:root {
+  --layout-background-0: light-dark(#edebf0, #161617) !important;
+  --layout-background-1: light-dark(#f7f6f9, #1b1b1c) !important;
+  --layout-background-2: light-dark(#e3e0e7, #27272a) !important;
+  --layout-background-3: light-dark(#dbd8e0, #313134) !important;
+  --layout-background-4: light-dark(#c4c0cb, #3b3b3e) !important;
+  --layout-color-0: light-dark(#161617, #d3d1d7) !important;
+  --layout-color-1: light-dark(#27272a, #c9c7cd) !important;
+  --layout-color-2: light-dark(#56525e, #9f9ca6) !important;
+  --layout-color-3: light-dark(#6c6874, #8b8693) !important;
+  --layout-border-0: light-dark(#c4c0cb, #313134) !important;
+  --layout-border-1: light-dark(#c4c0cb, #3b3b3e) !important;
+  --layout-border-2: light-dark(#6c6874, #6c6874) !important;
+  --color-neutral-200: light-dark(#c4c0cb, #313134) !important;
+  --color-black: #161617 !important;
+
+  --selected-item-color: light-dark(#8f3f30, #f5a191) !important;
+  --selected-item-text-color: light-dark(#f7f6f9, #161617) !important;
+  --color-primary-default: light-dark(#8f3f30, #f5a191) !important;
+  --button-link-text-color: light-dark(#3c539d, #92a2d5) !important;
+  --button-link-active-text-color: light-dark(#5c4b94, #aca1cf) !important;
+
+  /* Unread and new message counts in the folder list */
+  --folderpane-unread-count-background: light-dark(#6c6874, #6c6874) !important;
+  --folderpane-unread-new-count-background: light-dark(#3c539d, #92a2d5) !important;
+}
+
+/* See-through main window: one layer behind everything, as dark or light as the bar */
+#messengerWindow {
+  --spaces-bg-color: transparent !important;
+  --toolbox-background-color: transparent !important;
+  background-color: light-dark(rgba(237, 235, 240, 0.65), rgba(22, 22, 23, 0.54)) !important;
+
+  & #messengerBody, & #navigation-toolbox, & #tabmail, & #tabpanelcontainer,
+  & #status-bar, & #unifiedToolbarContainer, & browser {
+    background-color: transparent !important;
+  }
+}
+
+/* The panes inside it: folders, messages, message */
+:root:has(#folderPane), :root:has(#folderPane) body {
+  background-color: transparent !important;
+}
+#folderPane, #folderPaneHeaderBar, #folderTree, #folderTree .mode-container,
+#threadPane, .list-header-bar:not([hidden]) {
+  background: transparent !important;
+}
+#threadPane {
+  --tree-view-bg: transparent !important;
+  --tree-pane-background: transparent !important;
+
+  & > tree-view, & .tree-view-scrollable-container {
+    background-color: transparent !important;
+  }
+}
+/* Scroll shadows, which only blend in with a solid panel */
+#folderTree::before, #folderTree::after {
+  display: none !important;
+}
+/* Solid, because messages scroll underneath */
+th[is="tree-view-table-header-cell"] {
+  background-color: var(--layout-background-0) !important;
+}
+#messagePane {
+  background-color: light-dark(rgba(247, 246, 249, 0.6), rgba(10, 10, 11, 0.5)) !important;
+}

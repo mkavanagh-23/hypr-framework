@@ -1,0 +1,27 @@
+# The numbers keep the same roles as in the oldworld theme: 0 and 8 stay close to the
+# background, 7 and 15 are text. 8 is a bit stronger, as shells use it for hints
+palette = 0=#dbd8e0
+palette = 1=#973254
+palette = 2=#3c5f48
+palette = 3=#7e4a2a
+palette = 4=#3c539d
+palette = 5=#5c4b94
+palette = 6=#375d61
+palette = 7=#27272a
+palette = 8=#6c6874
+palette = 9=#b43c64
+palette = 10=#477156
+palette = 11=#955832
+palette = 12=#4863b9
+palette = 13=#6d5aab
+palette = 14=#416f74
+palette = 15=#161617
+# Shows as #edebf0. Ghostty applies opacity in linear light, which makes light colors much too
+# bright, so this has to change along with background-opacity
+background = #bbbabd
+foreground = #27272a
+cursor-color = #27272a
+selection-background = #c4c0cb
+selection-foreground = #27272a
+# Matches the quickshell bar background in light mode
+background-opacity = 0.65

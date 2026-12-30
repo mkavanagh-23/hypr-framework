@@ -48,3 +48,6 @@
         gray5:          #444448;
         gray5alpha:     #44444822;
 }
+
+/* Light mode. ~/.scripts/theme-switch.sh links this to oldworld-light.rasi, and removes it for dark */
+?import "~/.local/state/oldworld/rofi.rasi"

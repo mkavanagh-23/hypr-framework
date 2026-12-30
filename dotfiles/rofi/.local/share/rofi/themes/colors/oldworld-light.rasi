@@ -1,0 +1,49 @@
+/* Light OldWorld colors, with the same names as oldworld.rasi */
+
+* {
+
+        bg:             #edebf0;
+        bgalpha:        #edebf022;
+        fg:             #27272a;
+        fgalpha:        #27272a22;
+        subtext1:       #3f3c46;
+        subtext1alpha:  #3f3c4622;
+        subtext2:       #56525e;
+        subtext2alpha:  #56525e22;
+        subtext3:       #625e6a;
+        subtext3alpha:  #625e6a22;
+        subtext4:       #6c6874;
+        subtext4alpha:  #6c687422;
+        bgdark:         #e3e0e7;
+        bgdarkalpha:    #e3e0e722;
+        black:          #dbd8e0;
+        blackalpha:     #dbd8e022;
+        red:            #973254;
+        redalpha:       #97325422;
+        green:          #3c5f48;
+        greenalpha:     #3c5f4822;
+        yellow:         #7e4a2a;
+        yellowalpha:    #7e4a2a22;
+        purple:         #5c4b94;
+        purplealpha:    #5c4b9422;
+        magenta:        #933171;
+        magentaalpha:   #93317122;
+        orange:         #8f3f30;
+        orangealpha:    #8f3f3022;
+        blue:           #3c539d;
+        bluealpha:      #3c539d22;
+        cyan:           #375d61;
+        cyanalpha:      #375d6122;
+        gray0:          #edebf0;
+        gray0alpha:     #edebf0a6;
+        gray1:          #f7f6f9;
+        gray1alpha:     #f7f6f922;
+        gray2:          #dbd8e0;
+        gray2alpha:     #dbd8e022;
+        gray3:          #f7f6f9;
+        gray3alpha:     #f7f6f980;
+        gray4:          #c4c0cb;
+        gray4alpha:     #c4c0cb22;
+        gray5:          #b4b0bc;
+        gray5alpha:     #b4b0bc22;
+}

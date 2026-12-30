@@ -42,7 +42,7 @@ sudo pacman -S --needed hyprland hyprlock hypridle hyprpaper hyprshutdown hyprpo
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk quickshell rofi mako ghostty \
   pipewire pipewire-pulse pipewire-alsa wireplumber pavucontrol playerctl brightnessctl \
   networkmanager tailscale bluez blueman upower fprintd sway-contrib wl-clipboard libnotify \
-  xdg-utils psmisc jq pacman-contrib flatpak kvantum qt6ct \
+  xdg-utils psmisc jq pacman-contrib flatpak kvantum qt6ct papirus-icon-theme \
   otf-geist-mono-nerd ttf-noto-nerd noto-fonts noto-fonts-emoji
 ```
 
@@ -72,7 +72,7 @@ cd /tmp/paru && makepkg -si
 ```
 
 ```
-paru -S carapace-bin zen-browser-bin nordvpn-bin
+paru -S carapace-bin zen-browser-bin nordvpn-bin papirus-folders
 ```
 
 '.zshrc' loads carapace in every shell. NordVPN is used by the VPN widget and menus.
@@ -81,8 +81,9 @@ paru -S carapace-bin zen-browser-bin nordvpn-bin
 
 | Package | Used for |
 | --- | --- |
-| thunar, thunderbird, discord | Apps opened by keybinds |
+| thunar, discord | Apps opened by keybinds |
 | tmux, tmux-sessionizer (AUR) | Opening the new project at the end of 'gh-new-repo.sh' |
+| betterbird-bin (AUR) | Mail client opened by Super + N, themed with 'betterbird/setup.sh' |
 | screen | 'serialmonitor.sh' |
 | yt-dlp | 'video-download.sh' |
 | [Cider](https://cider.sh/) | Music player, themed with 'cider-apply-css.sh' |
@@ -101,7 +102,7 @@ cd ~/.dotfiles
 
 This needs an SSH key added to GitHub. Without one, clone 'https://github.com/mkavanagh-23/hypr-framework.git' instead.
 
-The zsh plugins, GTK theme and icons are git submodules. If you cloned without `--recurse-submodules`, fetch them with:
+The zsh plugins and GTK themes are git submodules. If you cloned without `--recurse-submodules`, fetch them with:
 
 ```
 git submodule update --init
@@ -142,6 +143,15 @@ stow-config -R <pkgname>
 
 Stow stops with a conflict if a config file already exists. Move the existing file away and run it again.
 
+### First theme
+
+Some links and files depend on the theme in use, so they aren't in the repo. Create them by selecting a theme, and let bat load its themes:
+
+```
+~/.scripts/theme-switch.sh dark
+bat cache --build
+```
+
 ### Services and shell
 
 Enable the system services, allow your user to control NordVPN, and make zsh the login shell:
@@ -165,9 +175,27 @@ gh auth login       # New Git Project menu
 
 Open 'nvim' once and let it finish installing plugins.
 
-For Cider, start it once, quit it fully, then run '~/.scripts/cider-apply-css.sh'.
+For Cider, start it once, quit it fully, then run '~/.scripts/cider-apply-css.sh'. It covers both light and dark mode, and Cider switches between them while it runs.
 
 Hypridle suspends with 'suspend-then-hibernate' after 30 minutes. Hibernation needs swap space and resume configured, see the [Arch Wiki](https://wiki.archlinux.org/title/Power_management/Suspend_and_hibernate#Hibernation).
+
+### Dark and light mode
+
+Right-click the time in the bar to switch between dark and light mode, or use the system menu (Super + M). Both run '~/.scripts/theme-switch.sh', which can also be used directly:
+
+```
+~/.scripts/theme-switch.sh light|dark|toggle|status
+```
+
+The choice is saved in '~/.local/state/oldworld/mode' and kept after a restart. Switching never changes files tracked by git.
+
+Most apps switch while they are open. These need something more:
+
+- Dolphin and other Qt apps have to be opened again
+- An open terminal's prompt, fzf and syntax highlighting change at the next prompt
+- Zen, Betterbird and Cider have to be set up once, see below
+
+The light colors are derived from OldWorld, which only has dark variants. Hyprland's and hyprlock's light colors are in 'dotfiles/hypr/.config/hypr', and those of other apps are in files called 'oldworld-light' or 'OldWorldLight' in their own package.
 
 ### Machine-specific settings
 
@@ -177,20 +205,16 @@ Change these for a different machine or user:
 | --- | --- |
 | 'hypr/.config/hypr/lua/monitors.lua' | Monitor names, modes and positions, and the lid switch |
 | 'hypr/.config/hypr/lua/startup.lua' | Internal display turned off when starting with the lid closed |
-| 'hypr/.config/hypr/hyprpaper.conf' | Wallpaper for each monitor |
+| 'hypr/.config/hypr/hyprpaper.conf', 'hyprpaper-light.conf' | Wallpaper for each monitor, in dark and light mode |
 | 'hypr/.config/hypr/lua/input.lua' | Keyboard layout and mouse sensitivity |
 | 'quickshell/.config/quickshell/desktopBar/widgets/Brightness.qml' | Backlight device ('intel_backlight') |
 | 'quickshell/.config/quickshell/desktopBar/widgets/Battery.qml' | Battery charge limit set in the BIOS ('chargeLimit') |
 
 ### GTK theme
 
-GTK3 apps use [Sunrise-Compact-Dark](https://github.com/i-mint/sunrise), included as a submodule in 'third_party/sunrise' and linked by the 'gtk' package. On Wayland, the theme also has to be selected with gsettings:
+GTK3 apps use [Sunrise-Compact-Dark](https://github.com/i-mint/sunrise), included as a submodule in 'third_party/sunrise'. The 'gtk' package has two themes based on it, 'Sunrise-Compact-Dark' and 'Sunrise-Compact-Light', which set the OldWorld colors. 'theme-switch.sh' selects one of them with gsettings.
 
-```
-gsettings set org.gnome.desktop.interface gtk-theme Sunrise-Compact-Dark
-```
-
-OldWorld colors and the see-through background are added on top in 'dotfiles/gtk/.config/gtk-3.0/gtk.css'.
+The rules that use these colors, and the see-through background, are in 'dotfiles/gtk/.config/gtk-3.0/gtk.css'.
 
 To update the theme, run the following and commit the result:
 
@@ -198,31 +222,57 @@ To update the theme, run the following and commit the result:
 git submodule update --remote third_party/sunrise
 ```
 
-Sunrise has no GTK4 version, so GTK4 apps use Kanagawa-Orange-Dark from the 'third_party/kanagawa' submodule, recolored with the OldWorld palette. The compiled files are stored in 'dotfiles/gtk/.config/gtk-4.0', so there is nothing to build on a new machine. To change the colors, edit 'gtk4-oldworld/palette.scss' and rebuild (requires 'sassc'):
+Sunrise has no GTK4 version, so GTK4 apps use Kanagawa-Orange-Dark from the 'third_party/kanagawa' submodule, recolored with the OldWorld palette. The compiled files are stored in 'dotfiles/gtk/.config/gtk-4.0', so there is nothing to build on a new machine. To change the colors, edit 'palette-dark.scss' or 'palette-light.scss' in 'gtk4-oldworld' and rebuild (requires 'sassc'):
 
 ```
 ./gtk4-oldworld/build.sh
 ```
 
-The see-through window background is set in 'gtk4-oldworld/transparency.css'. Hyprland's own opacity is turned off for GTK and Kvantum apps automatically: 'dotfiles/hypr/.config/hypr/lua/windowrules.lua' detects them from the libraries they load. Other apps that should be fully opaque have to be added to the list in that file.
+The see-through window background is set in 'gtk4-oldworld/transparency.css'. Hyprland keeps all windows opaque, so only apps whose own theme draws a see-through background show the wallpaper.
 
 ### Icons
 
-Icons are from [Kanagawa](https://github.com/Fausto-Korpsvart/Kanagawa-GKT-Theme), included as a submodule in 'third_party/kanagawa' and linked by the 'gtk' package. Select them with:
+Icons are from [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme): 'Papirus-Dark' in dark mode and 'Papirus-Light' in light mode. '~/.scripts/theme-switch.sh' selects them together with the rest of the theme. To select them by hand:
 
 ```
-gsettings set org.gnome.desktop.interface icon-theme Kanagawa
+gsettings set org.gnome.desktop.interface icon-theme Papirus-Dark
+```
+
+The folders are recolored with 'papirus-folders' from the AUR, in the same color for both modes because they share some of the icons:
+
+```
+for t in Papirus Papirus-Dark Papirus-Light; do sudo papirus-folders -C paleorange -t $t; done
 ```
 
 ### Qt theme
 
-Qt6 apps use [Kvantum](https://github.com/tsujan/Kvantum) with an OldWorld recolor of Utterly-Kanagawa, stored in 'dotfiles/qt/.config/Kvantum/OldWorld' and linked by the 'qt' package:
+Qt6 apps use [Kvantum](https://github.com/tsujan/Kvantum) with an OldWorld recolor of Utterly-Kanagawa, stored in 'dotfiles/qt/.config/Kvantum/OldWorld' (dark) and 'OldWorldLight', and linked by the 'qt' package:
 
 ```
 sudo pacman -S --needed kvantum qt6ct
 ```
 
-KDE apps such as Dolphin also read their colors and icons from 'dotfiles/qt/.config/kdeglobals' and 'dotfiles/qt/.local/share/color-schemes/OldWorld.colors'.
+KDE apps such as Dolphin also read their colors and icons from '~/.config/kdeglobals'. 'theme-switch.sh' writes it from the color schemes in 'dotfiles/qt/.local/share/color-schemes', and keeps other settings that KDE apps save there.
+
+### Zen Browser
+
+The dark and light themes are in 'zen/', and Zen switches between them while it runs. Open Zen once to create a profile, close it, then link the theme into the profile:
+
+```
+~/.dotfiles/zen/setup.sh
+```
+
+Zen's own theme has to be 'System theme — auto' in 'about:addons', which is the default. Mods, extensions and the workspace colors are not included.
+
+### Betterbird
+
+The dark and light themes are in 'betterbird/', and Betterbird switches between them while it runs. Open Betterbird once to create a profile, close it, then link the theme into the profile:
+
+```
+~/.dotfiles/betterbird/setup.sh
+```
+
+As in Zen, the theme in Betterbird's own settings has to be 'System theme — auto', which is the default.
 
 ## Main keybinds
 
@@ -253,7 +303,10 @@ cd ~/.dotfiles
 git pull --recurse-submodules
 git submodule update --init
 ./stow_all.sh
+~/.scripts/theme-switch.sh "$(~/.scripts/theme-switch.sh status)"
 ```
+
+The last command selects the current theme again, in case an update added files that depend on it.
 
 ## Notes
 

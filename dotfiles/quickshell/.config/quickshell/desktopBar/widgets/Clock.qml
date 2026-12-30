@@ -5,7 +5,7 @@ import qs.theme
 Item {
   id: root
 
-  // Click to switch between the time and the date
+  // Click to switch between the time and the date, right-click to switch the light and dark theme
   property bool showDate: false
 
   implicitWidth: clockText.implicitWidth
@@ -27,6 +27,11 @@ Item {
 
   TapHandler {
     onTapped: root.showDate = !root.showDate
+  }
+
+  TapHandler {
+    acceptedButtons: Qt.RightButton
+    onTapped: Theme.toggle()
   }
 }
 

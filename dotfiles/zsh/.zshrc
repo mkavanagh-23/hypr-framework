@@ -101,10 +101,81 @@ fi
 alias la="ls -a"
 alias stow-config="stow --dir=$HOME/.dotfiles/dotfiles --target=$HOME"
 
-export FZF_DEFAULT_OPTS=" \
+# Ctrl+T (files), Ctrl+R (history) and Alt+C (folders). fzf-zsh-plugin only looks for these in ~/.fzf
+[[ -r /usr/share/fzf/key-bindings.zsh ]] && source /usr/share/fzf/key-bindings.zsh
+
+# Follow ~/.scripts/theme-switch.sh. Runs before every prompt, so open shells switch too
+_oldworld_theme() {
+  local state="$HOME/.local/state/oldworld" config="$HOME/.config/starship.toml" mode=""
+  [[ -r $state/mode ]] && mode=$(<$state/mode)
+
+  if [[ $mode != "$_oldworld_shell_mode" ]]; then
+    _oldworld_highlight "$mode"
+    typeset -g _oldworld_shell_mode=$mode
+  fi
+
+  if [[ $mode == light ]]; then
+    # Starship can't choose a palette by itself, so it gets a copy of the config with the light one
+    if [[ ! $state/starship.toml -nt $config ]]; then
+      sed "s/^palette = .*/palette = 'oldworld_light'/" "$config" >| "$state/starship.toml"
+    fi
+    export STARSHIP_CONFIG="$state/starship.toml"
+    export BAT_THEME="oldworld-light"
+
+    export FZF_DEFAULT_OPTS=" \
+--color=light,bg+:#c4c0cb,bg:#edebf0,spinner:#7e4a2a,hl:#973254 \
+--color=fg:#27272a,header:#3c5f48,info:#5c4b94,pointer:#8f3f30 \
+--color=marker:#7e4a2a,fg+:#27272a,prompt:#5c4b94,hl+:#933171"
+  else
+    unset STARSHIP_CONFIG
+    unset BAT_THEME # Uses the theme in bat's config
+
+    export FZF_DEFAULT_OPTS=" \
 --color=bg+:#3b3b3e,bg:#161617,spinner:#e6b99d,hl:#ea83a5 \
 --color=fg:#c9c7cd,header:#90b99f,info:#aca1cf,pointer:#f5e0dc \
 --color=marker:#e6b99d,fg+:#c9c7cd,prompt:#aca1cf,hl+:#e29eca"
+  fi
+}
+autoload -Uz add-zsh-hook
+# The syntax highlighting mostly uses the terminal's colors. The rest are fixed pale colors and
+# dark backgrounds, so light mode replaces those
+typeset -gA _oldworld_highlight_dark
+_oldworld_highlight() {
+  if [[ $1 != light ]]; then
+    (( $#_oldworld_highlight_dark )) && FAST_HIGHLIGHT_STYLES=("${(@kv)_oldworld_highlight_dark}")
+    return 0
+  fi
+
+  (( $#FAST_HIGHLIGHT_STYLES )) || return 0
+  # The colors inside $(...) are normally only loaded once they are needed
+  if (( ! ${+FAST_HIGHLIGHT_STYLES[freedefault]} )) && [[ -r $FAST_WORK_DIR/secondary_theme.zsh ]]; then
+    source "$FAST_WORK_DIR/secondary_theme.zsh"
+  fi
+  _oldworld_highlight_dark=("${(@kv)FAST_HIGHLIGHT_STYLES}")
+
+  local -A fg=(
+    69 blue 70 green 109 cyan 110 cyan 112 green 113 blue 116 cyan 118 green
+    130 '#8f3f30' 150 green 166 '#8f3f30' 180 yellow 183 magenta black '#6c6874'
+  )
+  local -A bg=(blue '#c4c0cb' 18 '#dbd8e0' 19 '#dbd8e0' 52 '#ecd3dc' 55 '#d3e0d8')
+  local key part
+  local -a parts
+  for key in "${(@k)FAST_HIGHLIGHT_STYLES}"; do
+    parts=()
+    for part in "${(@s:,:)FAST_HIGHLIGHT_STYLES[$key]}"; do
+      case $part in
+        fg=*) part="fg=${fg[${part#fg=}]:-${part#fg=}}" ;;
+        bg=*) part="bg=${bg[${part#bg=}]:-${part#bg=}}" ;;
+      esac
+      parts+=("$part")
+    done
+    FAST_HIGHLIGHT_STYLES[$key]="${(j:,:)parts}"
+  done
+}
+
+add-zsh-hook precmd _oldworld_theme
+# Also now, for anything that uses these before the first prompt
+_oldworld_theme
 
 export PROMPT_EOL_MARK=''
 setopt PROMPT_SP

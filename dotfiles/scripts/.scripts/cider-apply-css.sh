@@ -1,5 +1,6 @@
 #!/bin/bash
-# Write a CSS file into Cider's visual.customCSS (spa-config.yml).
+# Write a CSS file into Cider's visual.customCSS (spa-config.yml), and make Cider
+# follow the desktop's light or dark setting.
 # Usage: cider-apply-css.sh [css-file]
 # Safe to re-run: replaces whatever customCSS is currently set.
 
@@ -51,6 +52,16 @@ while end > key + 1 and lines[end - 1] == "":
 
 block = ["  customCSS: |"] + [("    " + l) if l else "" for l in css]
 lines[key:end] = block
+
+# "auto" follows the desktop, so the CSS can style both modes
+for i in range(start + 1, len(lines)):
+    if lines[i] and not lines[i].startswith(" "):
+        break
+    if lines[i].startswith("  appearance:"):
+        lines[i] = "  appearance: auto"
+        break
+if "  appearance: auto" not in lines[start:]:
+    sys.exit("No 'visual.appearance' key in config")
 open(config_path, "w").write("\n".join(lines))
 EOF
 

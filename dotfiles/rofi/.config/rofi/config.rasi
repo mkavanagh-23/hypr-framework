@@ -10,6 +10,9 @@
 @theme "oldworld-orange"
 
 configuration {
-    icon-theme: "Kanagawa";
+    icon-theme: "Papirus-Dark";
     fallback-application-icon: "applications-other";
 }
+
+/* Light mode icons. Linked by ~/.scripts/theme-switch.sh, like the colors */
+?import "~/.local/state/oldworld/rofi-config.rasi"

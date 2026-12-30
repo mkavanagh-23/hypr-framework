@@ -1,0 +1,42 @@
+# Light OldWorld colors. Anything not set here uses yazi's own light theme, which takes
+# its colors from the terminal. tmtheme.xml, for file previews, is a link to bat's light theme
+
+[mgr]
+cwd = { fg = "#375d61" }
+find_keyword  = { fg = "#8f3f30", bold = true, underline = true }
+find_position = { fg = "#933171", bg = "reset", bold = true }
+
+marker_copied   = { fg = "#477156", bg = "#477156" }
+marker_cut      = { fg = "#b43c64", bg = "#b43c64" }
+marker_marked   = { fg = "#6d5aab", bg = "#6d5aab" }
+marker_selected = { fg = "#aa4b39", bg = "#aa4b39" }
+
+count_copied   = { fg = "#f7f6f9", bg = "#3c5f48" }
+count_cut      = { fg = "#f7f6f9", bg = "#973254" }
+count_selected = { fg = "#f7f6f9", bg = "#8f3f30" }
+
+border_style = { fg = "#8b8693" }
+
+[tabs]
+active   = { fg = "#f7f6f9", bg = "#3c539d", bold = true }
+inactive = { fg = "#3c539d", bg = "#c4c0cb" }
+
+[mode]
+normal_main = { fg = "#f7f6f9", bg = "#3c539d", bold = true }
+normal_alt  = { fg = "#3c539d", bg = "#c4c0cb" }
+select_main = { fg = "#f7f6f9", bg = "#5c4b94", bold = true }
+select_alt  = { fg = "#5c4b94", bg = "#c4c0cb" }
+unset_main  = { fg = "#f7f6f9", bg = "#973254", bold = true }
+unset_alt   = { fg = "#973254", bg = "#c4c0cb" }
+
+[status]
+perm_sep        = { fg = "#6c6874" }
+progress_normal = { fg = "#3c5f48", bg = "#c4c0cb" }
+progress_error  = { fg = "#973254", bg = "#c4c0cb" }
+
+[which]
+mask = { bg = "#dbd8e0" }
+cand = { fg = "#3c539d" }
+rest = { fg = "#6c6874" }
+desc = { fg = "#5c4b94" }
+separator_style = { fg = "#6c6874" }

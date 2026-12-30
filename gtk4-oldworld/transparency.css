@@ -1,10 +1,9 @@
 
 /* See-through window background, matching Thunar, ghostty and the quickshell bar.
  * Only the window paints it, since stacking translucent layers would make it darker.
- * Apps also need an opacity exception in Hyprland's windowrules.lua, or their text fades too.
  * ghostty removes the "background" class when transparent, so this leaves it alone */
 window.background:not(.dialog):not(.messagedialog) {
-  background-color: rgba(22, 22, 23, 0.5412);
+  background-color: @WINDOW_BACKGROUND@;
 }
 
 window.background headerbar,

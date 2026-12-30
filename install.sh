@@ -22,7 +22,7 @@ PACKAGES=(
     xdg-desktop-portal-hyprland xdg-desktop-portal-gtk quickshell rofi mako ghostty
     pipewire pipewire-pulse pipewire-alsa wireplumber pavucontrol playerctl brightnessctl
     networkmanager tailscale bluez blueman upower fprintd sway-contrib wl-clipboard libnotify
-    xdg-utils psmisc jq pacman-contrib flatpak kvantum qt6ct
+    xdg-utils psmisc jq pacman-contrib flatpak kvantum qt6ct papirus-icon-theme
     otf-geist-mono-nerd ttf-noto-nerd noto-fonts noto-fonts-emoji
 
     # Shell and command line tools
@@ -31,10 +31,10 @@ PACKAGES=(
     # Neovim
     neovim ripgrep tree-sitter-cli nodejs npm go python unzip
 )
-AUR_PACKAGES=(carapace-bin zen-browser-bin nordvpn-bin)
+AUR_PACKAGES=(carapace-bin zen-browser-bin nordvpn-bin papirus-folders)
 
-OPTIONAL_PACKAGES=(thunar thunderbird discord tmux screen yt-dlp kitty sassc)
-OPTIONAL_AUR_PACKAGES=(tmux-sessionizer)
+OPTIONAL_PACKAGES=(thunar discord tmux screen yt-dlp kitty sassc)
+OPTIONAL_AUR_PACKAGES=(tmux-sessionizer betterbird-bin)
 
 SERVICES=(NetworkManager bluetooth nordvpnd tailscaled)
 
@@ -198,6 +198,18 @@ link_dotfiles() {
     success "Linked: ${packages[*]##*/}"
 }
 
+# Creates the links and files that depend on the theme, which aren't in the repo
+set_up_theme() {
+    heading "Selecting the theme"
+
+    local switch="$HOME/.scripts/theme-switch.sh" mode
+    # Dark, unless light mode was selected before
+    mode=$("$switch" status) && "$switch" "$mode" ||
+        warn "Could not select the theme. Retry with: $switch dark"
+    # Bat only finds the themes in its config folder after this
+    bat cache --build >/dev/null || warn "Could not load bat's themes. Retry with: bat cache --build"
+}
+
 set_up_system() {
     heading "System setup"
 
@@ -222,9 +234,12 @@ set_up_system() {
         fi
     fi
 
-    { gsettings set org.gnome.desktop.interface gtk-theme Sunrise-Compact-Dark &&
-        gsettings set org.gnome.desktop.interface icon-theme Kanagawa; } ||
-        warn "Could not select the GTK and icon themes, see the README for the commands"
+    if command -v papirus-folders >/dev/null; then
+        local theme
+        for theme in Papirus Papirus-Dark Papirus-Light; do
+            sudo papirus-folders -C paleorange -t "$theme" || warn "Could not color the folders of $theme"
+        done
+    fi
 }
 
 finish() {
@@ -245,6 +260,13 @@ Still to do by hand:
   - sudo tailscale up --operator=\$USER   Tailscale widget
   - gh auth login                        New Git Project menu
   - nvim                                 Installs its plugins on first launch
+
+Open each of these once, close it, then run its script to theme it:
+  - Zen          $DOTFILES_DIR/zen/setup.sh
+  - Betterbird   $DOTFILES_DIR/betterbird/setup.sh
+  - Cider        ~/.scripts/cider-apply-css.sh
+
+Right-click the time in the bar to switch between dark and light mode.
 EOF
 }
 
@@ -256,6 +278,7 @@ main() {
     clone_repo
     install_oh_my_zsh
     link_dotfiles
+    set_up_theme
     set_up_system
     finish
 }

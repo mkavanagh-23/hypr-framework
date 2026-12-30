@@ -1,6 +1,6 @@
 #!/bin/bash
-# Builds the GTK4 theme from the Kanagawa submodule with the colors in palette.scss
-# and the see-through background in transparency.css
+# Builds the dark and light GTK4 themes from the Kanagawa submodule with the colors in
+# palette-dark.scss and palette-light.scss, and the see-through background in transparency.css
 
 set -euo pipefail
 
@@ -18,9 +18,18 @@ mkdir "$BUILD_DIR/main"
 cp -r "$SRC_DIR/sass" "$BUILD_DIR/sass"
 cp -r "$SRC_DIR/main/gtk-4.0" "$BUILD_DIR/main/gtk-4.0"
 
-cp "$REPO_DIR/gtk4-oldworld/palette.scss" "$BUILD_DIR/sass/_color-palette-default.scss"
 sed '/\$theme:/s/default/orange/' "$SRC_DIR/sass/_tweaks.scss" > "$BUILD_DIR/sass/_tweaks-temp.scss"
 
-sassc -t expanded "$BUILD_DIR/main/gtk-4.0/gtk-Dark.scss" "$BUILD_DIR/gtk.css"
-cat "$BUILD_DIR/gtk.css" "$REPO_DIR/gtk4-oldworld/transparency.css" > "$DEST_DIR/gtk.css"
-echo "Built $DEST_DIR/gtk.css"
+# build <Dark|Light> <window background>
+build() {
+    local mode="${1,,}"
+    cp "$REPO_DIR/gtk4-oldworld/palette-$mode.scss" "$BUILD_DIR/sass/_color-palette-default.scss"
+    sassc -t expanded "$BUILD_DIR/main/gtk-4.0/gtk-$1.scss" "$BUILD_DIR/gtk.css"
+    sed "s/@WINDOW_BACKGROUND@/$2/" "$REPO_DIR/gtk4-oldworld/transparency.css" |
+        cat "$BUILD_DIR/gtk.css" - > "$DEST_DIR/oldworld-$mode.css"
+    echo "Built $DEST_DIR/oldworld-$mode.css"
+}
+
+# Same backgrounds as the quickshell bar. gtk.css picks one of the two files
+build Dark "rgba(22, 22, 23, 0.5412)"
+build Light "rgba(237, 235, 240, 0.65)"
