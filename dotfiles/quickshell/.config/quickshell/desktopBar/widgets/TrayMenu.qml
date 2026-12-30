@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Widgets
 import QtQuick
+import QtQuick.Effects
 import QtQuick.Layouts
 import qs.theme
 
@@ -175,6 +176,16 @@ PopupWindow {
                 anchors.fill: parent
                 visible: entry.modelData.buttonType === QsMenuButtonType.None && entry.modelData.icon !== ""
                 source: entry.modelData.icon
+
+                // Symbolic icons come in one fixed color, meant to be replaced by the text color.
+                // Colorizing multiplies the colors, so the contrast and brightness make the icon white first
+                layer.enabled: entry.modelData.icon.endsWith("-symbolic")
+                layer.effect: MultiEffect {
+                  contrast: -1
+                  brightness: 0.5
+                  colorization: 1
+                  colorizationColor: Theme.text
+                }
               }
             }
 
