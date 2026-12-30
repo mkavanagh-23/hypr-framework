@@ -59,6 +59,15 @@ apply_btop() {
     return 0
 }
 
+# Claude Code always uses the theme called "oldworld", and reloads it when the file changes
+apply_claude() {
+    local themes="$HOME/.claude/themes"
+    mkdir -p "$themes"
+    # Renamed into place, so it never reads a half-written file
+    cp "$HOME/.local/share/claude-themes/oldworld-$1.json" "$STATE_DIR/claude.json.tmp" &&
+        mv "$STATE_DIR/claude.json.tmp" "$themes/oldworld.json"
+}
+
 # Kvantum and qt6ct always use the same names, which are links to the theme in use
 # Qt apps read all of this when they start, so open ones keep their colors
 apply_qt() {
@@ -131,5 +140,6 @@ apply_rofi "$mode"
 apply_hyprland
 apply_mako "$mode"
 apply_btop "$mode"
+apply_claude "$mode"
 apply_qt "$mode"
 apply_system "$mode"

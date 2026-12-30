@@ -54,6 +54,7 @@ Rules to keep:
 | mako | `light` mode turned on or off | `mako/.config/mako/config` |
 | Rofi | Optional `?import` of links in the state folder, which only exist in light mode | `rofi/.local/share/rofi/themes/colors/`, icons in `rofi/.config/rofi/light.rasi` |
 | btop | `themes/current.theme` link, then a signal | `btop/.../themes/` |
+| Claude Code | Script copies the theme to `~/.claude/themes/oldworld.json`, which is watched | `claude/.local/share/claude-themes/` |
 | Starship, bat, fzf, syntax highlighting | `_oldworld_theme` in `.zshrc`, before each prompt | `.zshrc`, `starship.toml`, `bat/.../themes/` |
 | Ghostty | Desktop setting (`theme = light:…,dark:…`) | `ghostty/.../themes/` |
 | yazi | Terminal background | `yazi/.../flavors/` |
@@ -112,4 +113,5 @@ Dark is based on [oldworld.nvim](https://github.com/dgox16/oldworld.nvim), which
 - **Cider** overwrites its config while it runs. Quit it fully before running `cider-apply-css.sh`.
 - **Discord** class names end in a random part that changes with updates, so set its CSS variables where possible and only match the start of a class. The see-through part only applies with BetterDiscord's Transparency setting, which needs a restart. After editing the theme, run `touch -h ~/.config/BetterDiscord/themes/oldworld.theme.css` to reload it, as BetterDiscord doesn't notice changes behind a link. `~/.scripts/discord.sh` starts Discord and restores BetterDiscord if an update removed it.
 - **Zen and Betterbird** only read their CSS at startup. Their profiles hold logins and mail: close the app and make a backup before changing anything in a profile, and test on a separate profile.
+- **Claude Code:** `~/.claude/themes/oldworld.json` is generated, so editing it there or in `/theme` is lost at the next switch. Never put a `.claude` folder in a stow package: on a new machine stow would link all of `~/.claude`, and its credentials would land in the repo.
 - **Papirus** folder colors are set with `papirus-folders`, outside this repo, and are the same in both modes.
