@@ -6,7 +6,8 @@ import qs.theme
 Item {
   id: root
 
-  readonly property var audio: Pipewire.defaultAudioSink?.audio ?? null
+  readonly property var sink: Pipewire.defaultAudioSink
+  readonly property var audio: sink?.audio ?? null
   readonly property bool muted: audio?.muted ?? false
   readonly property int percent: Math.round((audio?.volume ?? 0) * 100)
 
@@ -50,10 +51,15 @@ Item {
   Tooltip {
     target: root
     visible: hover.hovered
-    text: root.percent + "%" + (root.muted ? " (muted)" : "")
+    text: {
+      if (!root.sink) return "No output device"
+
+      const volume = "Volume " + root.percent + "%" + (root.muted ? " (muted)" : "")
+      return volume + "\n" + (root.sink.description || root.sink.name)
+    }
   }
 
   PwObjectTracker {
-    objects: [Pipewire.defaultAudioSink]
+    objects: [root.sink]
   }
 }
