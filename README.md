@@ -230,7 +230,6 @@ Change these for a different machine or user:
 | 'hypr/.config/hypr/lua/startup.lua' | Internal display turned off when starting with the lid closed |
 | 'hypr/.config/hypr/hyprpaper.conf', 'hyprpaper-light.conf' | Wallpaper for each monitor, in dark and light mode |
 | 'hypr/.config/hypr/lua/input.lua' | Keyboard layout and mouse sensitivity |
-| 'quickshell/.config/quickshell/desktopBar/widgets/Brightness.qml' | Backlight device ('intel_backlight') |
 | 'quickshell/.config/quickshell/desktopBar/widgets/Battery.qml' | Battery charge limit set in the BIOS ('chargeLimit') |
 
 ### Boot theme

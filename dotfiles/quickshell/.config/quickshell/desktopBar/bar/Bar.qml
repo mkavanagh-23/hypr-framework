@@ -121,7 +121,6 @@ Scope {
           Network {}
           Microphone {}
           Volume {}
-          Brightness {}
           Battery {}
           IdleInhibitor {}
         }
