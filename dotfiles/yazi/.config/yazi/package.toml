@@ -2,4 +2,4 @@
 deps = []
 
 [flavor]
-deps = [{ use = "dangooddd/kanagawa", rev = "d98f0c3" }]
+deps = []
