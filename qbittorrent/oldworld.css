@@ -1,0 +1,278 @@
+/* OldWorld for qBittorrent's WebUI, in dark and light mode. Written for 5.2.
+
+   build.sh adds this file to a copy of the official WebUI, after its own styles. See the
+   qBittorrent section of README.md.
+
+   The WebUI puts a "dark" class on each page, from its own Color scheme setting or, if that
+   is Auto, from the device that opens the page. light-dark() follows that through
+   color-scheme. The login page has no such class and always follows the device.
+
+   The page is solid, unless the browser sets --oldworld-page. Zen does so in
+   ../zen/userContent.css. */
+
+:root {
+  --ow-bg: light-dark(#edebf0, #161617);
+  --ow-raised: light-dark(#f7f6f9, #1b1b1c);
+  --ow-selected: light-dark(#dbd8e0, #27272a);
+  --ow-border: light-dark(#c4c0cb, #3b3b3e);
+  --ow-text: light-dark(#27272a, #c9c7cd);
+  --ow-secondary: light-dark(#56525e, #9f9ca6);
+  --ow-dim: #6c6874;
+  --ow-red: light-dark(#973254, #ea83a5);
+  --ow-orange: light-dark(#8f3f30, #f5a191);
+  --ow-yellow: light-dark(#7e4a2a, #e6b99d);
+  --ow-green: light-dark(#3c5f48, #90b99f);
+  --ow-blue: light-dark(#3c539d, #92a2d5);
+  --ow-on-accent: light-dark(#f7f6f9, #161617);
+  /* Laid over the page, so that a see-through page shows through the table too */
+  --ow-stripe: light-dark(rgb(255 255 255 / 40%), rgb(201 199 205 / 3%));
+  --ow-hover: light-dark(rgb(39 39 42 / 5%), rgb(201 199 205 / 7%));
+  --ow-active: light-dark(rgb(39 39 42 / 10%), rgb(201 199 205 / 14%));
+  --ow-shadow: light-dark(rgb(39 39 42 / 25%), rgb(0 0 0 / 50%));
+}
+
+/* The WebUI's own variables, which most of it is colored with */
+:root,
+:root.dark {
+  --color-accent-blue: var(--ow-orange);
+  --color-text-blue: var(--ow-blue);
+  --color-text-orange: var(--ow-orange);
+  --color-text-red: var(--ow-red);
+  --color-text-green: var(--ow-green);
+  --color-text-white: var(--ow-text);
+  --color-text-disabled: var(--ow-dim);
+  --color-text-default: var(--ow-text);
+  --color-background-primary: var(--ow-bg);
+  --color-background-blue: var(--ow-active);
+  --color-background-popup: var(--ow-bg);
+  --color-background-default: var(--ow-raised);
+  --color-background-hover: var(--ow-hover);
+  --color-border-blue: var(--ow-orange);
+  --color-border-default: var(--ow-border);
+  /* Icons turn white on hovered and selected rows otherwise */
+  --color-icon-hover: none;
+
+  scrollbar-color: var(--ow-dim) transparent;
+
+  & #torrentTrackersTableDiv tr {
+    --color-tracker-disabled: var(--ow-dim);
+    --color-tracker-not-contacted: var(--ow-yellow);
+    --color-tracker-working: var(--ow-green);
+    --color-tracker-updating: var(--ow-blue);
+    --color-tracker-not-working: var(--ow-red);
+  }
+
+  /* These are turned white in dark mode */
+  & #rssButtonBar img,
+  & #startSearchButton img,
+  & #manageSearchPlugins img {
+    filter: none;
+  }
+}
+
+::selection {
+  background-color: var(--ow-orange);
+  color: var(--ow-on-accent);
+}
+
+/* Page. Everything on it is see-through, so that only this layer adds opacity */
+body:has(#desktop, #loginform) {
+  background-color: var(--oldworld-page, var(--ow-bg));
+}
+
+#desktopNavbar,
+#properties,
+#rssTorrentDetailsAuthor,
+#rssTorrentDetailsDate,
+#rssTorrentDetailsLink {
+  background-color: transparent;
+}
+
+/* Tables */
+.altRowColors tbody tr:nth-child(odd of :not(.invisible)) {
+  background-color: var(--ow-stripe);
+}
+
+.dynamicTable th {
+  color: var(--ow-secondary);
+}
+
+/* A column header while it's dragged, colored from JavaScript */
+.dynamicTable th[style*="background-color"] {
+  background-color: var(--ow-selected) !important;
+}
+
+.dynamicTable th[style*="rgb(238, 102, 0)"] {
+  border-color: var(--ow-orange) !important;
+}
+
+#watched_folders_tab :is(td, th) {
+  border-color: var(--ow-border);
+}
+
+/* Progress. The bars take these variables into their shadow DOM */
+progress-bar {
+  --color-background-blue: color-mix(in srgb, var(--ow-orange) 35%, transparent);
+  --color-background-default: transparent;
+
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+/* Drawn on a canvas, which build.sh changes to read its colors from here */
+pieces-bar {
+  accent-color: var(--ow-orange);
+  caret-color: var(--ow-green);
+}
+
+availability-bar {
+  accent-color: var(--ow-blue);
+}
+
+/* Sidebar and tabs. Dialogs load the styles of tabs and lists again, after this file, so
+   those need :root here to win */
+.filterTitle {
+  color: var(--ow-secondary);
+}
+
+:root .tab-menu li a {
+  background-color: transparent;
+  color: var(--ow-secondary);
+}
+
+:root .tab-menu li:hover a {
+  background-color: var(--ow-hover);
+  color: var(--ow-text);
+}
+
+:root .tab-menu li.selected a {
+  background-color: var(--ow-active);
+  color: var(--ow-orange);
+}
+
+/* Menus */
+#desktopNavbar li ul,
+.contextMenu,
+.contextMenu li ul,
+:root .vsb-menu {
+  border-radius: 4px;
+  box-shadow: 0 2px 8px var(--ow-shadow);
+}
+
+#contextCategoryList img.highlightedCategoryIcon {
+  background-color: var(--ow-active);
+}
+
+:root li.disabled,
+:root li.overflow {
+  background-color: transparent;
+  opacity: 0.5;
+}
+
+:root .vsb-menu .multi li.grouped-option:hover {
+  color: var(--ow-orange);
+}
+
+/* Forms */
+input:is([type="search"], [type="text"], [type="number"], [type="password"]),
+#torrentsFilterInput,
+#rssButtonBar input,
+textarea,
+select {
+  background-color: var(--ow-raised);
+  border: 1px solid var(--ow-border);
+  color: var(--ow-text);
+}
+
+/* Lists open with the background of the box itself */
+option,
+optgroup {
+  background-color: var(--ow-raised);
+  color: var(--ow-text);
+}
+
+::placeholder {
+  color: var(--ow-dim);
+  opacity: 1;
+}
+
+input:is([type="button"], [type="submit"]),
+button:not(.categoryToggle),
+#btn-group-tagsSelect button,
+.imageButton {
+  background-color: var(--ow-selected);
+  border: 1px solid var(--ow-border);
+  border-radius: 3px;
+  color: var(--ow-text);
+}
+
+input:is([type="button"], [type="submit"]):hover:enabled,
+button:not(.categoryToggle):hover:enabled,
+.imageButton:hover {
+  background-color: var(--ow-selected);
+  border-color: var(--ow-orange);
+}
+
+input:is([type="search"], [type="text"], [type="number"], [type="password"]):focus,
+input:is([type="button"], [type="submit"]):focus-visible,
+button:focus-visible,
+textarea:focus,
+select:focus {
+  border-color: var(--ow-orange);
+}
+
+:is(input, button, textarea, select):disabled {
+  color: var(--ow-dim);
+}
+
+input:is([type="checkbox"], [type="radio"]) {
+  accent-color: var(--ow-orange);
+}
+
+/* The two parts of one box, which has a border of its own */
+.select-watched-folder-editable :is(select, input) {
+  border: none;
+}
+
+.iconWrapper:hover,
+a.propButton {
+  border-color: var(--ow-border);
+}
+
+/* Dialogs */
+.mocha {
+  border: 1px solid var(--ow-border);
+  box-shadow: 0 4px 16px var(--ow-shadow);
+}
+
+#modalOverlay {
+  background: rgb(0 0 0 / 40%);
+}
+
+#windowUnderlay {
+  background: var(--ow-bg);
+}
+
+/* Login page */
+:root:has(#loginform) {
+  color-scheme: light dark;
+}
+
+body:has(#loginform) {
+  color: var(--ow-text);
+}
+
+#loginButton {
+  background-color: var(--ow-orange);
+  border-color: var(--ow-orange);
+  color: var(--ow-on-accent);
+  cursor: pointer;
+}
+
+#loginButton:hover:enabled {
+  background-color: color-mix(in srgb, var(--ow-orange) 85%, var(--ow-text));
+}
+
+#error_msg {
+  color: var(--ow-red);
+}

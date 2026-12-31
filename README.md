@@ -331,6 +331,24 @@ The page is see-through in Zen once 'zen/setup.sh' has linked 'zen/userContent.c
 
 GitHub's own raw links don't work here, as browsers refuse to load them as CSS. The login page keeps the Black and White theme, because ThemeUI doesn't load custom CSS there.
 
+### qBittorrent
+
+The theme for qBittorrent's web interface is 'qbittorrent/oldworld.css'. It's written for version 5.2.2, and follows the light or dark setting of the device that opens the page, as long as the color scheme under Options > Behavior is Auto.
+
+qBittorrent can only load a theme as part of a full copy of its web interface. This downloads the official one and adds the theme, as the folder 'qbittorrent/webui':
+
+```
+~/.dotfiles/qbittorrent/build.sh 5.2.2
+```
+
+1. Copy the 'webui' folder to the machine that runs qBittorrent. With Docker, put it in the folder that is mounted as '/config'
+2. Under Options > WebUI, turn on 'Use alternative WebUI', and set the files location to the folder as qBittorrent sees it, such as '/config/webui'
+3. Save, and reload the page without the cache (Ctrl + Shift + R)
+
+The version has to match the one that qBittorrent runs, so build and copy the folder again after an update. The interface is in English only.
+
+The page is see-through in Zen once 'zen/setup.sh' has linked 'zen/userContent.css', and solid in other browsers.
+
 ### Betterbird
 
 The dark and light themes are in 'betterbird/', and Betterbird switches between them while it runs. Open Betterbird once to create a profile, close it, then link the theme into the profile:
