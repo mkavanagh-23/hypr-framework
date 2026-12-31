@@ -6,11 +6,12 @@ import qs.theme
 Item {
   id: root
 
-  readonly property var audio: Pipewire.defaultAudioSource?.audio ?? null
+  readonly property var source: Pipewire.defaultAudioSource
+  readonly property var audio: source?.audio ?? null
   readonly property bool muted: audio?.muted ?? false
   readonly property int percent: Math.round((audio?.volume ?? 0) * 100)
 
-  visible: Pipewire.defaultAudioSource !== null
+  visible: source !== null
   implicitWidth: micIcon.implicitWidth
   implicitHeight: micIcon.implicitHeight
 
@@ -44,10 +45,15 @@ Item {
   Tooltip {
     target: root
     visible: hover.hovered
-    text: "Microphone " + root.percent + "%" + (root.muted ? " (muted)" : "")
+    text: {
+      if (!root.source) return "No input device"
+
+      const volume = "Microphone " + root.percent + "%" + (root.muted ? " (muted)" : "")
+      return volume + "\n" + (root.source.description || root.source.name)
+    }
   }
 
   PwObjectTracker {
-    objects: [Pipewire.defaultAudioSource]
+    objects: [root.source]
   }
 }
