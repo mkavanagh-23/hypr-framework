@@ -326,6 +326,161 @@
   }
 }
 
+/* The menu Bitwarden opens below login fields. It's a page of its own, with fixed colors instead of
+   the ones above. It covers part of a website, so its background stays solid */
+@-moz-document regexp("moz-extension://[^/]+/overlay/menu-list\\.html.*") {
+  body,
+  .inline-menu-list-button-container,
+  .inline-menu-list-heading {
+    background: var(--ow-raised) !important;
+    color: var(--ow-text) !important;
+  }
+  .inline-menu-list-button-container,
+  .inline-menu-list-actions,
+  .inline-menu-list-actions-item,
+  .inline-menu-list-heading--bordered {
+    border-color: var(--ow-border) !important;
+  }
+  .inline-menu-list-heading:not(.inline-menu-list-heading--bordered) {
+    border-color: var(--ow-raised) !important;
+  }
+  .inline-menu-list-actions {
+    scrollbar-color: var(--ow-border) var(--ow-raised) !important;
+  }
+  .inline-menu-list-button-container:hover,
+  .inline-menu-list-actions-item:hover,
+  .password-generator-actions:hover {
+    background: var(--ow-selected) !important;
+  }
+  .inline-menu-list-container * {
+    outline-color: var(--ow-accent) !important;
+  }
+
+  .inline-menu-list-message,
+  .cipher-name,
+  .totp-sec-span,
+  .password-generator-actions .inline-menu-list-action {
+    color: var(--ow-text) !important;
+  }
+  .cipher-subtitle,
+  .passkey-authenticating-loader {
+    color: var(--ow-secondary) !important;
+  }
+  .inline-menu-list-button,
+  .cipher-icon {
+    color: var(--ow-accent) !important;
+  }
+  .totp-sec-span-danger,
+  .colorized-password .password-special {
+    color: var(--ow-red) !important;
+  }
+  .colorized-password .password-number {
+    color: var(--ow-blue) !important;
+  }
+
+  .inline-menu-list-button svg path,
+  .view-cipher-button svg path,
+  .cipher-icon svg path,
+  .password-generator-actions svg path {
+    fill: var(--ow-accent) !important;
+  }
+  .cipher-subtitle--passkey svg,
+  .cipher-subtitle--passkey svg path,
+  .passkey-authenticating-loader svg path {
+    fill: var(--ow-secondary) !important;
+  }
+  .circle-color {
+    stroke: var(--ow-accent) !important;
+  }
+  .circle-danger-color {
+    stroke: var(--ow-red) !important;
+  }
+
+  /* Bitwarden's newer version of the menu, which its server can turn on. Its class names are random */
+  div[data-testid^="inline-menu-"],
+  div[data-testid^="inline-menu-"] > div,
+  div[data-testid^="inline-menu-"] > button,
+  [data-cipher-heading] {
+    background: var(--ow-raised) !important;
+    border-color: var(--ow-border) !important;
+    color: var(--ow-text) !important;
+  }
+  [data-cipher-heading] {
+    border-color: var(--ow-raised) !important;
+  }
+  [data-cipher-item] {
+    border-color: var(--ow-border) !important;
+  }
+  [data-cipher-list-scroll] {
+    scrollbar-color: var(--ow-border) var(--ow-raised) !important;
+  }
+  div[data-testid^="inline-menu-"] > div:has(> button):hover,
+  [data-cipher-item]:hover,
+  [data-password-generator-actions]:hover {
+    background: var(--ow-selected) !important;
+  }
+  [data-fill-cipher] > div > span:first-child,
+  [data-fill-generated-password] > div > div,
+  [data-totp-seconds] {
+    color: var(--ow-text) !important;
+  }
+  [data-fill-cipher] > div > span:not(:first-child) {
+    color: var(--ow-secondary) !important;
+  }
+  div[data-testid^="inline-menu-"] > div > button {
+    color: var(--ow-accent) !important;
+  }
+  div[data-testid^="inline-menu-"] svg path {
+    fill: var(--ow-accent) !important;
+  }
+  [data-fill-cipher] > div > span svg path,
+  div[data-testid^="inline-menu-"] > button svg path {
+    fill: var(--ow-secondary) !important;
+  }
+  /* The countdown of a one-time code. Its last seconds are only marked by Bitwarden's own red */
+  [data-totp-inner],
+  [data-totp-outer] {
+    stroke: var(--ow-accent) !important;
+  }
+  circle:is([stroke="rgba(184, 0, 23)"], [stroke="rgba(255, 141, 133)"]) {
+    stroke: var(--ow-red) !important;
+  }
+  svg:has([stroke="rgba(184, 0, 23)"], [stroke="rgba(255, 141, 133)"]) + [data-totp-seconds] {
+    color: var(--ow-red) !important;
+  }
+}
+
+/* The menu and the icon in the field get a white background if a frame and the page inside it differ
+   in color scheme, so set both to follow the desktop */
+iframe[src^="moz-extension://"][src*="/overlay/menu"] {
+  color-scheme: light dark !important;
+}
+@-moz-document regexp("moz-extension://[^/]+/overlay/menu(-button|-list)?\\.html.*") {
+  :root {
+    color-scheme: light dark !important;
+  }
+}
+
+/* The lock on the icon in the field while Bitwarden is locked, which is gray on a white circle */
+@-moz-document regexp("moz-extension://[^/]+/overlay/menu-button\\.html.*") {
+  .logo-locked-icon circle {
+    fill: var(--ow-raised) !important;
+  }
+  .logo-locked-icon circle + path {
+    fill: var(--ow-accent) !important;
+  }
+}
+
+/* The border around that menu belongs to the website it's shown on */
+iframe[src^="moz-extension://"][src$="/overlay/menu.html"] {
+  border-color: #3b3b3e !important;
+}
+@media (prefers-color-scheme: light) {
+  iframe[src^="moz-extension://"][src$="/overlay/menu.html"] {
+    border-color: #c4c0cb !important;
+  }
+}
+
 /* Zen Internet's popup and settings. */
 @-moz-document regexp("moz-extension://[^/]+/(popup/popup|popup/custom-image|data-viewer/data-viewer)\\.html.*") {
   :root {
