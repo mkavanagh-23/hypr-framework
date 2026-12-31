@@ -85,7 +85,10 @@ RowLayout {
               // Look icons up again once the desktop entries have loaded
               DesktopEntries.applications.values
 
-              const name = DesktopEntries.heuristicLookup(modelData)?.icon || modelData
+              // Some apps only match by the last part, like "sh.cider.cider" for cider.desktop
+              const entry = DesktopEntries.heuristicLookup(modelData)
+                || DesktopEntries.heuristicLookup(modelData.split(".").pop())
+              const name = entry?.icon || modelData
               return Quickshell.iconPath(name, true)
             }
 
