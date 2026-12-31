@@ -82,6 +82,7 @@ paru -S carapace-bin zen-browser-bin nordvpn-bin papirus-folders
 | Package | Used for |
 | --- | --- |
 | thunar, discord | Apps opened by keybinds |
+| gvfs | Trash and removable drives in Thunar |
 | tmux, tmux-sessionizer (AUR) | Project picker opened by Super + T, and opening the new project at the end of 'gh-new-repo.sh' |
 | betterdiscord-installer-bin, bdcli-bin (AUR) | Theming Discord, see [Discord](#discord) |
 | betterbird-bin (AUR) | Mail client opened by Super + N, themed with 'betterbird/setup.sh' |
