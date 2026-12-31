@@ -1,0 +1,6 @@
+/* Jellyfin's dashboard doesn't load custom CSS, only a theme from a file. This one takes the
+   place of the built-in "WMC" theme: the official "Dark" theme, with OldWorld on top. See the
+   Jellyfin section of README.md. */
+
+@import url("../dark/theme.css");
+@import url("https://cdn.jsdelivr.net/gh/mkavanagh-23/hypr-framework@main/jellyfin/oldworld.css");

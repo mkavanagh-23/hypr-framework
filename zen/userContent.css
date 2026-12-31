@@ -1,10 +1,12 @@
 /* Styles for web pages. Needs the same setting in user.js as userChrome.css.
 
-   Makes the pages of the Unraid and qBittorrent themes (../unraid/oldworld.css and
-   ../qbittorrent/oldworld.css) see-through. Only those themes use this variable, so it does
-   nothing on other sites. */
+   Makes the pages of the Unraid, qBittorrent and Jellyfin themes (../unraid/oldworld.css,
+   ../qbittorrent/oldworld.css and ../jellyfin/oldworld.css) see-through. Only those themes use
+   these variables, so they do nothing on other sites. */
 :root {
   --oldworld-page: transparent;
+  /* Pictures behind the page in Jellyfin */
+  --oldworld-backdrop: 0.14;
 }
 
 /* Colors for the themes of the other extensions below. All of it is in this one

@@ -1,0 +1,666 @@
+/* OldWorld for Jellyfin's web interface, in dark and light mode. Written for 12.4. Follows
+   the light or dark setting of the device that opens the page.
+
+   Loaded on top of the "Dark" theme, through the Custom CSS box for everything but the
+   dashboard, and through dashboard/theme.css for that. See the Jellyfin section of README.md.
+
+   The page is solid, unless the browser sets --oldworld-page and --oldworld-backdrop. Zen does
+   so in ../zen/userContent.css.
+
+   Jellyfin's apps for phones and TVs load this too. The ones with a browser engine that is
+   too old for these colors skip all of it, and keep the theme they have. */
+
+@supports (color: rgb(from light-dark(#000, #fff) r g b / 50%)) {
+  :root {
+    color-scheme: light dark;
+
+    --ow-bg: light-dark(#edebf0, #161617);
+    --ow-raised: light-dark(#f7f6f9, #1b1b1c);
+    --ow-selected: light-dark(#dbd8e0, #27272a);
+    --ow-border: light-dark(#c4c0cb, #3b3b3e);
+    --ow-text: light-dark(#27272a, #c9c7cd);
+    --ow-strong: light-dark(#161617, #e3e1e6);
+    --ow-secondary: light-dark(#56525e, #9f9ca6);
+    --ow-dim: #6c6874;
+    --ow-red: light-dark(#973254, #ea83a5);
+    --ow-orange: light-dark(#8f3f30, #f5a191);
+    --ow-orange-hover: light-dark(#7a3528, #f8b8ac);
+    --ow-yellow: light-dark(#7e4a2a, #e6b99d);
+    --ow-green: light-dark(#3c5f48, #90b99f);
+    --ow-cyan: light-dark(#375d61, #85b5ba);
+    --ow-blue: light-dark(#3c539d, #92a2d5);
+    --ow-purple: light-dark(#5c4b94, #aca1cf);
+    --ow-on-accent: light-dark(#f7f6f9, #161617);
+    /* Laid over the page, so that a see-through page shows through lists and cards too */
+    --ow-surface: light-dark(rgb(255 255 255 / 55%), rgb(201 199 205 / 4%));
+    --ow-button: light-dark(rgb(39 39 42 / 9%), rgb(201 199 205 / 10%));
+    --ow-hover: light-dark(rgb(39 39 42 / 6%), rgb(201 199 205 / 7%));
+    --ow-active: light-dark(rgb(39 39 42 / 13%), rgb(201 199 205 / 16%));
+    --ow-bar: light-dark(rgb(247 246 249 / 65%), rgb(27 27 28 / 54%));
+    --ow-shadow: light-dark(rgb(39 39 42 / 25%), rgb(0 0 0 / 50%));
+  }
+
+  /* These lie on top of video and pictures, so they keep the dark colors in both modes */
+  .videoOsdBottom,
+  .osdHeader,
+  .upNextContainer,
+  .playerStats,
+  .subtitleSyncContainer,
+  .iconOsd,
+  .slideshowDialog,
+  .cardOverlayContainer,
+  .skip-button,
+  .syncPlayContainer,
+  main .MuiCardMedia-root[style*="background-image"] {
+    color-scheme: dark;
+  }
+
+  /* Jellyfin's own variables, which most of it is colored with. The ones ending in Channel
+     are used as rgba(var(--channel) / 20%), so they hold the start of a relative color. */
+  :root[data-theme] {
+    --jf-palette-primary-main: var(--ow-orange);
+    --jf-palette-primary-light: var(--ow-orange);
+    --jf-palette-primary-dark: var(--ow-orange-hover);
+    --jf-palette-primary-contrastText: var(--ow-on-accent);
+    --jf-palette-primary-mainChannel: from var(--ow-orange) r g b;
+    --jf-palette-primary-lightChannel: from var(--ow-orange) r g b;
+    --jf-palette-primary-darkChannel: from var(--ow-orange-hover) r g b;
+    --jf-palette-primary-contrastTextChannel: from var(--ow-on-accent) r g b;
+    --jf-palette-secondary-main: var(--ow-orange);
+    --jf-palette-secondary-light: var(--ow-orange);
+    --jf-palette-secondary-dark: var(--ow-orange-hover);
+    --jf-palette-secondary-contrastText: var(--ow-on-accent);
+    --jf-palette-secondary-mainChannel: from var(--ow-orange) r g b;
+    --jf-palette-secondary-lightChannel: from var(--ow-orange) r g b;
+    --jf-palette-secondary-darkChannel: from var(--ow-orange-hover) r g b;
+    --jf-palette-secondary-contrastTextChannel: from var(--ow-on-accent) r g b;
+    --jf-palette-error-main: var(--ow-red);
+    --jf-palette-error-light: var(--ow-red);
+    --jf-palette-error-dark: color-mix(in srgb, var(--ow-red) 85%, var(--ow-text));
+    --jf-palette-error-contrastText: var(--ow-on-accent);
+    --jf-palette-error-mainChannel: from var(--ow-red) r g b;
+    --jf-palette-error-lightChannel: from var(--ow-red) r g b;
+    --jf-palette-error-darkChannel: from var(--ow-red) r g b;
+    --jf-palette-error-contrastTextChannel: from var(--ow-on-accent) r g b;
+    --jf-palette-warning-main: var(--ow-yellow);
+    --jf-palette-warning-light: var(--ow-yellow);
+    --jf-palette-warning-dark: var(--ow-yellow);
+    --jf-palette-warning-contrastText: var(--ow-on-accent);
+    --jf-palette-warning-mainChannel: from var(--ow-yellow) r g b;
+    --jf-palette-warning-lightChannel: from var(--ow-yellow) r g b;
+    --jf-palette-warning-darkChannel: from var(--ow-yellow) r g b;
+    --jf-palette-warning-contrastTextChannel: from var(--ow-on-accent) r g b;
+    --jf-palette-info-main: var(--ow-blue);
+    --jf-palette-info-light: var(--ow-blue);
+    --jf-palette-info-dark: var(--ow-blue);
+    --jf-palette-info-contrastText: var(--ow-on-accent);
+    --jf-palette-info-mainChannel: from var(--ow-blue) r g b;
+    --jf-palette-info-lightChannel: from var(--ow-blue) r g b;
+    --jf-palette-info-darkChannel: from var(--ow-blue) r g b;
+    --jf-palette-info-contrastTextChannel: from var(--ow-on-accent) r g b;
+    --jf-palette-success-main: var(--ow-green);
+    --jf-palette-success-light: var(--ow-green);
+    --jf-palette-success-dark: var(--ow-green);
+    --jf-palette-success-contrastText: var(--ow-on-accent);
+    --jf-palette-success-mainChannel: from var(--ow-green) r g b;
+    --jf-palette-success-lightChannel: from var(--ow-green) r g b;
+    --jf-palette-success-darkChannel: from var(--ow-green) r g b;
+    --jf-palette-success-contrastTextChannel: from var(--ow-on-accent) r g b;
+    --jf-palette-starIcon-main: var(--ow-yellow);
+    --jf-palette-starIcon-mainChannel: from var(--ow-yellow) r g b;
+
+    /* Menus, tooltips and dialogs use these two, so they stay solid */
+    --jf-palette-background-default: var(--ow-bg);
+    --jf-palette-background-paper: var(--ow-raised);
+    --jf-palette-background-defaultChannel: from var(--ow-bg) r g b;
+    --jf-palette-background-paperChannel: from var(--ow-raised) r g b;
+    --jf-palette-background-defaultImage: none;
+
+    --jf-palette-text-primary: var(--ow-text);
+    --jf-palette-text-secondary: var(--ow-secondary);
+    --jf-palette-text-disabled: var(--ow-dim);
+    --jf-palette-text-icon: var(--ow-secondary);
+    --jf-palette-text-primaryChannel: from var(--ow-text) r g b;
+    --jf-palette-text-secondaryChannel: from var(--ow-secondary) r g b;
+    --jf-palette-divider: var(--ow-border);
+    --jf-palette-dividerChannel: from var(--ow-border) r g b;
+
+    --jf-palette-action-active: var(--ow-text);
+    --jf-palette-action-hover: var(--ow-hover);
+    --jf-palette-action-selected: var(--ow-active);
+    --jf-palette-action-focus: var(--ow-active);
+    --jf-palette-action-disabled: var(--ow-dim);
+    --jf-palette-action-disabledBackground: var(--ow-hover);
+    --jf-palette-action-activeChannel: from var(--ow-text) r g b;
+    --jf-palette-action-selectedChannel: from var(--ow-text) r g b;
+
+    --jf-palette-common-background: var(--ow-bg);
+    --jf-palette-common-onBackground: var(--ow-text);
+    --jf-palette-common-backgroundChannel: from var(--ow-bg) r g b;
+    --jf-palette-common-onBackgroundChannel: from var(--ow-text) r g b;
+
+    --jf-palette-AppBar-defaultBg: var(--ow-bar);
+    --jf-palette-AppBar-darkBg: var(--ow-bar);
+    --jf-palette-AppBar-darkColor: var(--ow-text);
+    --jf-palette-AppBar-transparentBg: transparent;
+    --jf-palette-AppBar-gradient: none;
+    --jf-palette-Avatar-defaultBg: var(--ow-selected);
+    --jf-palette-Button-inheritContainedBg: var(--ow-button);
+    --jf-palette-Button-inheritContainedHoverBg: var(--ow-active);
+    --jf-palette-Chip-defaultBorder: var(--ow-border);
+    --jf-palette-Chip-defaultAvatarColor: var(--ow-text);
+    --jf-palette-Chip-defaultIconColor: var(--ow-secondary);
+    --jf-palette-FilledInput-bg: var(--ow-surface);
+    --jf-palette-FilledInput-hoverBg: var(--ow-hover);
+    --jf-palette-FilledInput-disabledBg: var(--ow-hover);
+    --jf-palette-FilledInput-borderColor: var(--ow-border);
+    --jf-palette-SnackbarContent-bg: var(--ow-selected);
+    --jf-palette-SnackbarContent-color: var(--ow-text);
+    --jf-palette-SpeedDialAction-fabHoverBg: var(--ow-selected);
+    --jf-palette-StepConnector-border: var(--ow-border);
+    --jf-palette-StepContent-border: var(--ow-border);
+    --jf-palette-TableCell-border: var(--ow-border);
+    --jf-palette-Tooltip-bg: var(--ow-selected);
+
+    --jf-palette-Alert-errorColor: var(--ow-text);
+    --jf-palette-Alert-infoColor: var(--ow-text);
+    --jf-palette-Alert-successColor: var(--ow-text);
+    --jf-palette-Alert-warningColor: var(--ow-text);
+    --jf-palette-Alert-errorFilledBg: var(--ow-red);
+    --jf-palette-Alert-infoFilledBg: var(--ow-blue);
+    --jf-palette-Alert-successFilledBg: var(--ow-green);
+    --jf-palette-Alert-warningFilledBg: var(--ow-yellow);
+    --jf-palette-Alert-errorFilledColor: var(--ow-on-accent);
+    --jf-palette-Alert-infoFilledColor: var(--ow-on-accent);
+    --jf-palette-Alert-successFilledColor: var(--ow-on-accent);
+    --jf-palette-Alert-warningFilledColor: var(--ow-on-accent);
+    --jf-palette-Alert-errorStandardBg: color-mix(in srgb, var(--ow-red) 14%, var(--ow-raised));
+    --jf-palette-Alert-infoStandardBg: color-mix(in srgb, var(--ow-blue) 14%, var(--ow-raised));
+    --jf-palette-Alert-successStandardBg: color-mix(in srgb, var(--ow-green) 14%, var(--ow-raised));
+    --jf-palette-Alert-warningStandardBg: color-mix(in srgb, var(--ow-yellow) 14%, var(--ow-raised));
+    --jf-palette-Alert-errorIconColor: var(--ow-red);
+    --jf-palette-Alert-infoIconColor: var(--ow-blue);
+    --jf-palette-Alert-successIconColor: var(--ow-green);
+    --jf-palette-Alert-warningIconColor: var(--ow-yellow);
+
+    --jf-palette-LinearProgress-primaryBg: var(--ow-active);
+    --jf-palette-LinearProgress-secondaryBg: var(--ow-active);
+    --jf-palette-LinearProgress-errorBg: var(--ow-active);
+    --jf-palette-LinearProgress-infoBg: var(--ow-active);
+    --jf-palette-LinearProgress-successBg: var(--ow-active);
+    --jf-palette-LinearProgress-warningBg: var(--ow-active);
+    --jf-palette-Skeleton-bg: var(--ow-hover);
+    --jf-palette-Slider-primaryTrack: var(--ow-active);
+    --jf-palette-Slider-secondaryTrack: var(--ow-active);
+    --jf-palette-Switch-defaultColor: var(--ow-secondary);
+    --jf-palette-Switch-defaultDisabledColor: var(--ow-dim);
+    --jf-palette-Switch-primaryDisabledColor: var(--ow-dim);
+    --jf-palette-Switch-secondaryDisabledColor: var(--ow-dim);
+
+    /* A dark palette lightens raised parts with these */
+    --jf-overlays-1: none;
+    --jf-overlays-2: none;
+    --jf-overlays-3: none;
+    --jf-overlays-4: none;
+    --jf-overlays-6: none;
+    --jf-overlays-8: none;
+    --jf-overlays-16: none;
+    --jf-overlays-24: none;
+  }
+
+  * {
+    scrollbar-color: var(--ow-dim) transparent;
+  }
+
+  ::selection {
+    color: var(--ow-on-accent);
+    background-color: var(--ow-orange);
+  }
+
+  /* Page. Jellyfin paints it twice, so the second layer is only kept where it dims a
+     backdrop picture. On a see-through page the picture itself is faded instead. */
+  html {
+    color: var(--ow-text);
+    background: var(--oldworld-page, var(--ow-bg));
+  }
+
+  .backgroundContainer:not(.withBackdrop) {
+    background: transparent;
+  }
+
+  .backgroundContainer.withBackdrop,
+  .noBackdropTransparency .detailPageWrapperContainer {
+    background: var(--oldworld-page, var(--ow-bg));
+  }
+
+  .backdropContainer {
+    opacity: var(--oldworld-backdrop, 1);
+  }
+
+  /* Bars, which stay on screen while scrolling, so they blur what's behind them */
+  .MuiAppBar-root:not(.MuiAppBar-colorTransparent),
+  .skinHeader-withBackground:not(.osdHeader, .semiTransparent),
+  .appfooter {
+    background-color: var(--ow-bar);
+    backdrop-filter: blur(16px);
+  }
+
+  /* The logo with the name in white */
+  @media (prefers-color-scheme: light) {
+    .pageTitleWithDefaultLogo,
+    .splashLogo {
+      filter: brightness(0) opacity(0.8);
+    }
+
+    /* Title logos of films and shows are mostly white */
+    .detailLogo {
+      filter: drop-shadow(0 0 1px rgb(39 39 42 / 90%)) drop-shadow(0 0 6px rgb(39 39 42 / 55%));
+    }
+  }
+
+  /* Side menu of the dashboard, next to the page instead of over it */
+  .MuiDrawer-docked > .MuiDrawer-paper {
+    background-color: var(--ow-surface);
+    border-color: var(--ow-border);
+  }
+
+  /* Lists and cards on the page */
+  .paperList,
+  .visualCardBox,
+  .collapseContent,
+  .cardBox:not(.visualCardBox) .cardPadder,
+  .nowPlayingPlaylist,
+  .detailRibbon,
+  main .MuiPaper-root:not(.MuiAlert-root, .MuiAppBar-root),
+  main .MuiPaper-root .MuiList-root,
+  main .MuiList-root {
+    background-color: var(--ow-surface);
+    background-image: none;
+  }
+
+  /* One inside the other would add up */
+  main .MuiPaper-root :is(.MuiPaper-root, .MuiList-root):not(.MuiAlert-root),
+  main .MuiPaper-root .MuiToolbar-root {
+    background-color: transparent;
+  }
+
+  /* Tables, which take their background from JavaScript instead of a variable */
+  main .MuiTableContainer-root,
+  main :is(.MuiTable-root, .MuiTableHead-root, .MuiTableBody-root, .MuiTableFooter-root),
+  main :is(.MuiTableRow-root, .MuiTableCell-root),
+  main .MuiPaper-root:has(.MuiTable-root),
+  main .MuiPaper-root:has(.MuiTable-root) > .MuiBox-root {
+    background-color: transparent !important;
+  }
+
+  main .MuiPaper-root:has(.MuiTable-root) {
+    background-color: var(--ow-surface) !important;
+  }
+
+  main .MuiTableBody-root > .MuiTableRow-root:hover {
+    background-color: var(--ow-hover) !important;
+  }
+
+  .MuiPopover-paper .MuiList-root {
+    background-color: transparent !important;
+  }
+
+  /* Icons of devices are white */
+  @media (prefers-color-scheme: light) {
+    main img[src*="img/devices/"]:not([style*="background-image"] *) {
+      filter: invert(0.85);
+    }
+  }
+
+  /* Search box of the dashboard */
+  main div:has(> div + .MuiInputBase-root > input[aria-label]) {
+    background-color: var(--ow-surface);
+    box-shadow: inset 0 0 0 1px var(--ow-border);
+  }
+
+  .cardPadder .cardImageIcon {
+    color: var(--ow-dim);
+  }
+
+  .defaultCardBackground1,
+  .defaultCardBackground2,
+  .defaultCardBackground3,
+  .defaultCardBackground4,
+  .defaultCardBackground5 {
+    color: var(--ow-secondary);
+    background-color: var(--ow-button);
+  }
+
+  /* Dialogs and menus */
+  .dialog {
+    background-color: var(--ow-raised);
+    box-shadow: 0 4px 16px var(--ow-shadow);
+  }
+
+  .formDialogHeader:not(.formDialogHeader-clear),
+  .formDialogFooter:not(.formDialogFooter-clear) {
+    background-color: var(--ow-selected);
+  }
+
+  .MuiTooltip-tooltip {
+    color: var(--ow-text);
+    border: 1px solid var(--ow-border);
+  }
+
+  /* Buttons and fields */
+  a[data-role="button"]:focus,
+  .fab:focus,
+  .raised:focus {
+    color: var(--ow-on-accent);
+  }
+
+  .button-delete:hover {
+    background: var(--jf-palette-error-dark);
+  }
+
+  /* Lists open with the background of the box itself */
+  .emby-select-withcolor,
+  .emby-select-withcolor > option {
+    background: var(--ow-raised);
+  }
+
+  .emby-input,
+  .emby-textarea,
+  .emby-select-withcolor {
+    border-width: 1px;
+  }
+
+  .emby-checkbox:focus + span + .checkboxOutline {
+    border-color: var(--ow-orange);
+  }
+
+  .checkboxIcon-checked {
+    color: var(--ow-on-accent);
+  }
+
+  /* Switches, radio buttons and sliders */
+  .mdl-switch__track {
+    background: var(--ow-active);
+  }
+
+  .mdl-switch__thumb {
+    background: var(--ow-secondary);
+  }
+
+  .mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__track {
+    background: rgb(from var(--ow-orange) r g b / 45%);
+  }
+
+  .mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__thumb {
+    background: var(--ow-orange);
+  }
+
+  .mdl-switch__input:focus + .mdl-switch__label + .mdl-switch__trackContainer .mdl-switch__focus-helper {
+    background-color: var(--ow-hover);
+    box-shadow: 0 0 0 1.39em var(--ow-hover);
+  }
+
+  .mdl-radio__button:checked + .mdl-radio__circles :is(.mdl-radio__outer-circle, .mdl-radio__inner-circle),
+  .mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles :is(.mdl-radio__outer-circle, .mdl-radio__inner-circle) {
+    color: var(--ow-orange);
+  }
+
+  .mdl-radio__button:disabled + :is(.mdl-radio__circles, .mdl-radio__label) {
+    color: var(--ow-dim);
+  }
+
+  .mdl-radio__focus-circle {
+    background: var(--ow-orange);
+  }
+
+  .mdl-slider {
+    color: var(--ow-orange);
+  }
+
+  /* Browsers drop a rule with a part they don't know, so these can't be one */
+  .mdl-slider::-moz-range-thumb {
+    background: var(--ow-orange);
+  }
+
+  .mdl-slider::-webkit-slider-thumb {
+    background: var(--ow-orange);
+  }
+
+  .mdl-slider-background-flex,
+  .sliderMarker.unwatched {
+    background: rgb(from var(--ow-text) r g b / 25%);
+  }
+
+  .mdl-slider-background-upper {
+    background: rgb(from var(--ow-text) r g b / 30%);
+  }
+
+  .mdl-slider-background-lower:not(.mdl-slider-background-lower-clear),
+  .sliderMarker.watched {
+    background-color: var(--ow-orange);
+  }
+
+  .sliderBubble {
+    color: var(--ow-text);
+    background: var(--ow-selected);
+  }
+
+  /* Progress */
+  .itemProgressBar {
+    background: rgb(from var(--ow-bg) r g b / 80%);
+  }
+
+  .itemLinearProgress {
+    background-color: rgb(from var(--ow-bg) r g b / 80%);
+  }
+
+  .itemLinearProgress > .MuiLinearProgress-bar {
+    background-color: var(--ow-orange) !important;
+  }
+
+  /* How far a stream is transcoded */
+  .MuiLinearProgress-buffer > .MuiLinearProgress-bar2 {
+    background-color: var(--ow-yellow) !important;
+  }
+
+  progress {
+    background: var(--ow-active) !important;
+  }
+
+  progress::-moz-progress-bar {
+    background-color: var(--ow-orange);
+  }
+
+  progress::-webkit-progress-bar {
+    background: var(--ow-active);
+  }
+
+  progress::-webkit-progress-value {
+    background-color: var(--ow-orange);
+  }
+
+  .recordingProgressBar::-moz-progress-bar {
+    background-color: var(--ow-red);
+  }
+
+  .recordingProgressBar::-webkit-progress-value {
+    background-color: var(--ow-red);
+  }
+
+  .playbackProgress > div {
+    background-color: var(--ow-orange);
+  }
+
+  .transcodingProgress > div {
+    background-color: var(--ow-yellow);
+  }
+
+  .backgroundProgress > div {
+    background-color: var(--ow-active);
+  }
+
+  .mdl-spinner__layer {
+    border-color: var(--ow-orange);
+  }
+
+  .progressring-bg {
+    background: var(--ow-raised);
+    border-color: var(--ow-selected);
+  }
+
+  .progressring-text {
+    color: var(--ow-text);
+  }
+
+  /* Labels and icons */
+  .starIcon {
+    color: var(--ow-yellow);
+  }
+
+  .videoIndicator {
+    color: var(--ow-text);
+    background: var(--ow-selected);
+  }
+
+  .missingIndicator,
+  .unairedIndicator,
+  .liveTvProgram {
+    color: var(--ow-on-accent);
+    background: var(--ow-red);
+  }
+
+  .newTvProgram {
+    color: var(--ow-on-accent);
+    background: var(--ow-blue);
+  }
+
+  .premiereTvProgram {
+    color: var(--ow-on-accent);
+    background: var(--ow-yellow);
+  }
+
+  .repeatTvProgram {
+    color: var(--ow-on-accent);
+    background: var(--ow-cyan);
+  }
+
+  .filterIndicator,
+  .listItemIcon:not(.listItemIcon-transparent) {
+    color: var(--ow-on-accent);
+    background: var(--ow-orange);
+  }
+
+  .timerIndicator,
+  .offlineEditorNode {
+    color: var(--ow-red);
+  }
+
+  .btnUserRating .ratingbutton-icon-withrating,
+  .ratingbutton-icon-withrating,
+  .playstatebutton-icon-played {
+    color: var(--ow-red) !important;
+  }
+
+  .timerIndicator-inactive,
+  .searchfields-icon,
+  .reviewerName {
+    color: var(--ow-secondary);
+  }
+
+  .button-accent-flat {
+    color: var(--ow-orange) !important;
+  }
+
+  .quickConnectError {
+    color: var(--ow-text);
+    background-color: var(--jf-palette-Alert-errorStandardBg);
+  }
+
+  .criticReview {
+    background: var(--ow-surface);
+  }
+
+  /* TV guide */
+  .channelPrograms,
+  .guide-channelHeaderCell,
+  .programCell {
+    border-color: var(--ow-border);
+  }
+
+  .programCell-active {
+    background: var(--ow-hover) !important;
+  }
+
+  .programCell-sports {
+    background: rgb(from var(--ow-blue) r g b / 30%) !important;
+  }
+
+  .programCell-movie {
+    background: rgb(from var(--ow-purple) r g b / 30%) !important;
+  }
+
+  .programCell-kids {
+    background: rgb(from var(--ow-cyan) r g b / 30%) !important;
+  }
+
+  .programCell-news {
+    background: rgb(from var(--ow-green) r g b / 30%) !important;
+  }
+
+  .guide-programTextIcon {
+    color: var(--ow-on-accent);
+    background: var(--ow-secondary);
+  }
+
+  /* Metadata editor */
+  .jstree-wholerow-hovered {
+    background: var(--ow-hover) !important;
+  }
+
+  .jstree-default .jstree-hovered {
+    color: var(--ow-text) !important;
+  }
+
+  .jstree-default .jstree-wholerow-clicked {
+    background: var(--ow-active) !important;
+  }
+
+  [dir] .editPageSidebar {
+    border-color: var(--ow-border);
+  }
+
+  /* On top of video and pictures. Text there is given a color of its own, as it would take
+     over the one of the page */
+  .videoOsdBottom,
+  .osdHeader,
+  .upNextContainer,
+  .playerStats,
+  .subtitleSyncContainer,
+  .iconOsd,
+  main .MuiCardMedia-root[style*="background-image"] {
+    color: var(--ow-strong);
+  }
+
+  .iconOsdProgressInner {
+    background: var(--ow-orange);
+  }
+
+  .brightnessOsdProgressInner {
+    background: var(--ow-yellow);
+  }
+
+  .upNextDialog-button,
+  .skip-button {
+    color: var(--ow-text);
+    background: var(--ow-selected);
+  }
+
+  .listItemImageButton:hover {
+    color: var(--ow-orange);
+    background: rgb(0 0 0 / 60%);
+  }
+
+  .syncPlayIconCircle {
+    filter: hue-rotate(170deg) saturate(0.6);
+  }
+}

@@ -350,6 +350,24 @@ The version has to match the one that qBittorrent runs, so build and copy the fo
 
 The page is see-through in Zen once 'zen/setup.sh' has linked 'zen/userContent.css', and solid in other browsers.
 
+### Jellyfin
+
+The theme for Jellyfin's web interface is 'jellyfin/oldworld.css'. It's written for version 12.4, and follows the light or dark setting of the device that opens the page. Under Dashboard > Branding, paste this into Custom CSS code, and save:
+
+```
+@import url("https://cdn.jsdelivr.net/gh/mkavanagh-23/hypr-framework@main/jellyfin/oldworld.css");
+```
+
+This is stored on the server, so it applies to the login page and to everyone who uses the server. The box under Settings > Display takes the same line, but only for the browser it's set in, and not on the login page. Keep the theme under Settings > Display on Dark.
+
+The dashboard doesn't load custom CSS, only themes from the server's files. To theme it too, 'jellyfin/dashboard/theme.css' takes the place of the built-in WMC theme:
+
+1. Copy the file to the machine that runs Jellyfin
+2. Mount it over 'themes/wmc/theme.css' in the folder of the web interface. That's '/jellyfin/jellyfin-web' in the official Docker image, and '/usr/share/jellyfin/web' in the one from LinuxServer.io
+3. Restart Jellyfin, and set Settings > Display > Server Dashboard theme to WMC
+
+The page is see-through in Zen once 'zen/setup.sh' has linked 'zen/userContent.css', and solid in other browsers.
+
 ### Betterbird
 
 The dark and light themes are in 'betterbird/', and Betterbird switches between them while it runs. Open Betterbird once to create a profile, close it, then link the theme into the profile:
