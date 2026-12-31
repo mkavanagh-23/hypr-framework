@@ -5,3 +5,1279 @@
 :root {
   --oldworld-page: transparent;
 }
+
+/* Colors for the themes of the other extensions below. All of it is in this one
+   file, as Zen doesn't load files imported from here through a link */
+@-moz-document url-prefix("moz-extension://") {
+  :root {
+    --ow-bg: #161617;
+    --ow-raised: #1b1b1c;
+    --ow-selected: #27272a;
+    --ow-border: #3b3b3e;
+    --ow-text: #c9c7cd;
+    --ow-secondary: #9f9ca6;
+    --ow-dim: #6c6874;
+    --ow-accent: #f5a191;
+    --ow-red: #ea83a5;
+    --ow-yellow: #e6b99d;
+    --ow-green: #90b99f;
+    --ow-cyan: #85b5ba;
+    --ow-blue: #92a2d5;
+    --ow-purple: #aca1cf;
+    --ow-magenta: #e29eca;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --ow-bg: #edebf0;
+      --ow-raised: #f7f6f9;
+      --ow-selected: #dbd8e0;
+      --ow-border: #c4c0cb;
+      --ow-text: #27272a;
+      --ow-secondary: #56525e;
+      --ow-dim: #6c6874;
+      --ow-accent: #8f3f30;
+      --ow-red: #973254;
+      --ow-yellow: #7e4a2a;
+      --ow-green: #3c5f48;
+      --ow-cyan: #375d61;
+      --ow-blue: #3c539d;
+      --ow-purple: #5c4b94;
+      --ow-magenta: #933171;
+    }
+  }
+}
+
+/* Bitwarden's popup and login window. Follows the desktop while Bitwarden's own theme is set to
+   System. The address of an extension is random, so this matches on the page's name instead.
+   Backgrounds are solid, as Zen can't make the windows of extensions see-through.
+   Bitwarden builds all its colors from the ones below, numbered from light to dark */
+@-moz-document regexp("moz-extension://[^/]+/popup/index\\.html.*") {
+  html.theme_dark {
+    --ow-red: #ea83a5;
+    --ow-orange: #f5a191;
+    --ow-yellow: #e6b99d;
+    --ow-green: #90b99f;
+    --ow-cyan: #85b5ba;
+    --ow-purple: #aca1cf;
+    --ow-magenta: #e29eca;
+    --ow-mix: #161617;
+    --ow-050: 100%;
+    --ow-100: 100%;
+    --ow-200: 100%;
+    --ow-300: 100%;
+    --ow-400: 100%;
+    --ow-500: 85%;
+    --ow-600: 60%;
+    --ow-700: 45%;
+    --ow-800: 35%;
+    --ow-900: 22%;
+    --ow-950: 14%;
+
+    --color-gray-050: #c9c7cd !important;
+    --color-gray-100: #c9c7cd !important;
+    --color-gray-200: #c9c7cd !important;
+    --color-gray-300: #9f9ca6 !important;
+    --color-gray-400: #9f9ca6 !important;
+    --color-gray-500: #6c6874 !important;
+    --color-gray-600: #6c6874 !important;
+    --color-gray-700: #3b3b3e !important;
+    --color-gray-800: #27272a !important;
+    --color-gray-900: #1b1b1c !important;
+    --color-gray-950: #161617 !important;
+    --color-gray-400-rgb: 159, 156, 166 !important;
+    --color-gray-700-rgb: 59, 59, 62 !important;
+    --color-gray-800-rgb: 39, 39, 42 !important;
+    --color-gray-950-rgb: 22, 22, 23 !important;
+    --color-white: #c9c7cd !important;
+    --color-white-rgb: 201, 199, 205 !important;
+
+    /* Older colors, as red green blue */
+    --color-background: 27 27 28 !important;
+    --color-background-alt: 22 22 23 !important;
+    --color-background-alt2: 39 39 42 !important;
+    --color-background-alt3: 39 39 42 !important;
+    --color-background-alt4: 22 22 23 !important;
+    --color-primary-100: 39 39 42 !important;
+    --color-primary-300: 245 161 145 !important;
+    --color-primary-600: 245 161 145 !important;
+    --color-primary-700: 245 161 145 !important;
+    --color-secondary-100: 39 39 42 !important;
+    --color-secondary-300: 59 59 62 !important;
+    --color-secondary-500: 108 104 116 !important;
+    --color-secondary-600: 159 156 166 !important;
+    --color-secondary-700: 159 156 166 !important;
+    --color-success-100: 39 39 42 !important;
+    --color-success-600: 144 185 159 !important;
+    --color-success-700: 144 185 159 !important;
+    --color-danger-100: 39 39 42 !important;
+    --color-danger-600: 234 131 165 !important;
+    --color-danger-700: 234 131 165 !important;
+    --color-warning-100: 39 39 42 !important;
+    --color-warning-600: 230 185 157 !important;
+    --color-warning-700: 230 185 157 !important;
+    --color-info-100: 39 39 42 !important;
+    --color-info-600: 133 181 186 !important;
+    --color-info-700: 133 181 186 !important;
+    --color-notification-100: 39 39 42 !important;
+    --color-notification-600: 226 158 202 !important;
+    --color-text-main: 201 199 205 !important;
+    --color-text-muted: 159 156 166 !important;
+    --color-text-contrast: 22 22 23 !important;
+    --color-text-code: 226 158 202 !important;
+    --color-marketing-logo: 245 161 145 !important;
+    --color-bw-blue: 245 161 145 !important;
+    --color-illustration-logo: 245 161 145 !important;
+    --tw-ring-offset-color: #161617 !important;
+  }
+
+  html:not(.theme_dark) {
+    --ow-red: #973254;
+    --ow-orange: #8f3f30;
+    --ow-yellow: #7e4a2a;
+    --ow-green: #3c5f48;
+    --ow-cyan: #375d61;
+    --ow-purple: #5c4b94;
+    --ow-magenta: #933171;
+    --ow-mix: #f7f6f9;
+    --ow-050: 10%;
+    --ow-100: 16%;
+    --ow-200: 32%;
+    --ow-300: 50%;
+    --ow-400: 75%;
+    --ow-500: 90%;
+    --ow-600: 100%;
+    --ow-700: 100%;
+    --ow-800: 100%;
+    --ow-900: 100%;
+    --ow-950: 100%;
+
+    --color-gray-050: #edebf0 !important;
+    --color-gray-100: #dbd8e0 !important;
+    --color-gray-200: #c4c0cb !important;
+    --color-gray-300: #c4c0cb !important;
+    --color-gray-400: #6c6874 !important;
+    --color-gray-500: #56525e !important;
+    --color-gray-600: #56525e !important;
+    --color-gray-700: #27272a !important;
+    --color-gray-800: #27272a !important;
+    --color-gray-900: #27272a !important;
+    --color-gray-950: #27272a !important;
+    --color-gray-400-rgb: 108, 104, 116 !important;
+    --color-gray-700-rgb: 39, 39, 42 !important;
+    --color-gray-800-rgb: 39, 39, 42 !important;
+    --color-gray-950-rgb: 39, 39, 42 !important;
+    --color-white: #f7f6f9 !important;
+    --color-white-rgb: 247, 246, 249 !important;
+
+    /* Older colors, as red green blue */
+    --color-background: 247 246 249 !important;
+    --color-background-alt: 237 235 240 !important;
+    --color-background-alt2: 219 216 224 !important;
+    --color-background-alt3: 219 216 224 !important;
+    --color-background-alt4: 237 235 240 !important;
+    --color-primary-100: 219 216 224 !important;
+    --color-primary-300: 143 63 48 !important;
+    --color-primary-600: 143 63 48 !important;
+    --color-primary-700: 143 63 48 !important;
+    --color-secondary-100: 219 216 224 !important;
+    --color-secondary-300: 196 192 203 !important;
+    --color-secondary-500: 108 104 116 !important;
+    --color-secondary-600: 86 82 94 !important;
+    --color-secondary-700: 86 82 94 !important;
+    --color-success-100: 219 216 224 !important;
+    --color-success-600: 60 95 72 !important;
+    --color-success-700: 60 95 72 !important;
+    --color-danger-100: 219 216 224 !important;
+    --color-danger-600: 151 50 84 !important;
+    --color-danger-700: 151 50 84 !important;
+    --color-warning-100: 219 216 224 !important;
+    --color-warning-600: 126 74 42 !important;
+    --color-warning-700: 126 74 42 !important;
+    --color-info-100: 219 216 224 !important;
+    --color-info-600: 55 93 97 !important;
+    --color-info-700: 55 93 97 !important;
+    --color-notification-100: 219 216 224 !important;
+    --color-notification-600: 147 49 113 !important;
+    --color-text-main: 39 39 42 !important;
+    --color-text-muted: 86 82 94 !important;
+    --color-text-contrast: 247 246 249 !important;
+    --color-text-code: 147 49 113 !important;
+    --color-marketing-logo: 143 63 48 !important;
+    --color-bw-blue: 143 63 48 !important;
+    --color-illustration-logo: 143 63 48 !important;
+    --tw-ring-offset-color: #edebf0 !important;
+  }
+
+  /* The bar at the top is a solid accent color in light mode by default */
+  html:not(.theme_dark) {
+    & .tw-bg-bg-nav {
+      background-color: #dbd8e0 !important;
+    }
+    & .tw-bg-bg-nav bit-svg path {
+      fill: #27272a !important;
+    }
+    & .tw-text-fg-nav, & .tw-bg-bg-nav :is(button, a, svg) {
+      color: #27272a !important;
+    }
+  }
+
+  /* Each color goes from the background to its full strength, by the percentages above */
+  html {
+    --color-brand-050: color-mix(in srgb, var(--ow-orange) var(--ow-050), var(--ow-mix)) !important;
+    --color-brand-100: color-mix(in srgb, var(--ow-orange) var(--ow-100), var(--ow-mix)) !important;
+    --color-brand-200: color-mix(in srgb, var(--ow-orange) var(--ow-200), var(--ow-mix)) !important;
+    --color-brand-300: color-mix(in srgb, var(--ow-orange) var(--ow-300), var(--ow-mix)) !important;
+    --color-brand-400: color-mix(in srgb, var(--ow-orange) var(--ow-400), var(--ow-mix)) !important;
+    --color-brand-500: color-mix(in srgb, var(--ow-orange) var(--ow-500), var(--ow-mix)) !important;
+    --color-brand-600: color-mix(in srgb, var(--ow-orange) var(--ow-600), var(--ow-mix)) !important;
+    --color-brand-700: color-mix(in srgb, var(--ow-orange) var(--ow-700), var(--ow-mix)) !important;
+    --color-brand-800: color-mix(in srgb, var(--ow-orange) var(--ow-800), var(--ow-mix)) !important;
+    --color-brand-900: color-mix(in srgb, var(--ow-orange) var(--ow-900), var(--ow-mix)) !important;
+    --color-brand-950: color-mix(in srgb, var(--ow-orange) var(--ow-950), var(--ow-mix)) !important;
+    --color-coral-050: color-mix(in srgb, var(--ow-orange) var(--ow-050), var(--ow-mix)) !important;
+    --color-coral-100: color-mix(in srgb, var(--ow-orange) var(--ow-100), var(--ow-mix)) !important;
+    --color-coral-200: color-mix(in srgb, var(--ow-orange) var(--ow-200), var(--ow-mix)) !important;
+    --color-coral-300: color-mix(in srgb, var(--ow-orange) var(--ow-300), var(--ow-mix)) !important;
+    --color-coral-400: color-mix(in srgb, var(--ow-orange) var(--ow-400), var(--ow-mix)) !important;
+    --color-coral-500: color-mix(in srgb, var(--ow-orange) var(--ow-500), var(--ow-mix)) !important;
+    --color-coral-600: color-mix(in srgb, var(--ow-orange) var(--ow-600), var(--ow-mix)) !important;
+    --color-coral-700: color-mix(in srgb, var(--ow-orange) var(--ow-700), var(--ow-mix)) !important;
+    --color-coral-800: color-mix(in srgb, var(--ow-orange) var(--ow-800), var(--ow-mix)) !important;
+    --color-coral-900: color-mix(in srgb, var(--ow-orange) var(--ow-900), var(--ow-mix)) !important;
+    --color-coral-950: color-mix(in srgb, var(--ow-orange) var(--ow-950), var(--ow-mix)) !important;
+    --color-red-050: color-mix(in srgb, var(--ow-red) var(--ow-050), var(--ow-mix)) !important;
+    --color-red-100: color-mix(in srgb, var(--ow-red) var(--ow-100), var(--ow-mix)) !important;
+    --color-red-200: color-mix(in srgb, var(--ow-red) var(--ow-200), var(--ow-mix)) !important;
+    --color-red-300: color-mix(in srgb, var(--ow-red) var(--ow-300), var(--ow-mix)) !important;
+    --color-red-400: color-mix(in srgb, var(--ow-red) var(--ow-400), var(--ow-mix)) !important;
+    --color-red-500: color-mix(in srgb, var(--ow-red) var(--ow-500), var(--ow-mix)) !important;
+    --color-red-600: color-mix(in srgb, var(--ow-red) var(--ow-600), var(--ow-mix)) !important;
+    --color-red-700: color-mix(in srgb, var(--ow-red) var(--ow-700), var(--ow-mix)) !important;
+    --color-red-800: color-mix(in srgb, var(--ow-red) var(--ow-800), var(--ow-mix)) !important;
+    --color-red-900: color-mix(in srgb, var(--ow-red) var(--ow-900), var(--ow-mix)) !important;
+    --color-red-950: color-mix(in srgb, var(--ow-red) var(--ow-950), var(--ow-mix)) !important;
+    --color-orange-050: color-mix(in srgb, var(--ow-yellow) var(--ow-050), var(--ow-mix)) !important;
+    --color-orange-100: color-mix(in srgb, var(--ow-yellow) var(--ow-100), var(--ow-mix)) !important;
+    --color-orange-200: color-mix(in srgb, var(--ow-yellow) var(--ow-200), var(--ow-mix)) !important;
+    --color-orange-300: color-mix(in srgb, var(--ow-yellow) var(--ow-300), var(--ow-mix)) !important;
+    --color-orange-400: color-mix(in srgb, var(--ow-yellow) var(--ow-400), var(--ow-mix)) !important;
+    --color-orange-500: color-mix(in srgb, var(--ow-yellow) var(--ow-500), var(--ow-mix)) !important;
+    --color-orange-600: color-mix(in srgb, var(--ow-yellow) var(--ow-600), var(--ow-mix)) !important;
+    --color-orange-700: color-mix(in srgb, var(--ow-yellow) var(--ow-700), var(--ow-mix)) !important;
+    --color-orange-800: color-mix(in srgb, var(--ow-yellow) var(--ow-800), var(--ow-mix)) !important;
+    --color-orange-900: color-mix(in srgb, var(--ow-yellow) var(--ow-900), var(--ow-mix)) !important;
+    --color-orange-950: color-mix(in srgb, var(--ow-yellow) var(--ow-950), var(--ow-mix)) !important;
+    --color-yellow-050: color-mix(in srgb, var(--ow-yellow) var(--ow-050), var(--ow-mix)) !important;
+    --color-yellow-100: color-mix(in srgb, var(--ow-yellow) var(--ow-100), var(--ow-mix)) !important;
+    --color-yellow-200: color-mix(in srgb, var(--ow-yellow) var(--ow-200), var(--ow-mix)) !important;
+    --color-yellow-300: color-mix(in srgb, var(--ow-yellow) var(--ow-300), var(--ow-mix)) !important;
+    --color-yellow-400: color-mix(in srgb, var(--ow-yellow) var(--ow-400), var(--ow-mix)) !important;
+    --color-yellow-500: color-mix(in srgb, var(--ow-yellow) var(--ow-500), var(--ow-mix)) !important;
+    --color-yellow-600: color-mix(in srgb, var(--ow-yellow) var(--ow-600), var(--ow-mix)) !important;
+    --color-yellow-700: color-mix(in srgb, var(--ow-yellow) var(--ow-700), var(--ow-mix)) !important;
+    --color-yellow-800: color-mix(in srgb, var(--ow-yellow) var(--ow-800), var(--ow-mix)) !important;
+    --color-yellow-900: color-mix(in srgb, var(--ow-yellow) var(--ow-900), var(--ow-mix)) !important;
+    --color-yellow-950: color-mix(in srgb, var(--ow-yellow) var(--ow-950), var(--ow-mix)) !important;
+    --color-green-050: color-mix(in srgb, var(--ow-green) var(--ow-050), var(--ow-mix)) !important;
+    --color-green-100: color-mix(in srgb, var(--ow-green) var(--ow-100), var(--ow-mix)) !important;
+    --color-green-200: color-mix(in srgb, var(--ow-green) var(--ow-200), var(--ow-mix)) !important;
+    --color-green-300: color-mix(in srgb, var(--ow-green) var(--ow-300), var(--ow-mix)) !important;
+    --color-green-400: color-mix(in srgb, var(--ow-green) var(--ow-400), var(--ow-mix)) !important;
+    --color-green-500: color-mix(in srgb, var(--ow-green) var(--ow-500), var(--ow-mix)) !important;
+    --color-green-600: color-mix(in srgb, var(--ow-green) var(--ow-600), var(--ow-mix)) !important;
+    --color-green-700: color-mix(in srgb, var(--ow-green) var(--ow-700), var(--ow-mix)) !important;
+    --color-green-800: color-mix(in srgb, var(--ow-green) var(--ow-800), var(--ow-mix)) !important;
+    --color-green-900: color-mix(in srgb, var(--ow-green) var(--ow-900), var(--ow-mix)) !important;
+    --color-green-950: color-mix(in srgb, var(--ow-green) var(--ow-950), var(--ow-mix)) !important;
+    --color-teal-050: color-mix(in srgb, var(--ow-cyan) var(--ow-050), var(--ow-mix)) !important;
+    --color-teal-100: color-mix(in srgb, var(--ow-cyan) var(--ow-100), var(--ow-mix)) !important;
+    --color-teal-200: color-mix(in srgb, var(--ow-cyan) var(--ow-200), var(--ow-mix)) !important;
+    --color-teal-300: color-mix(in srgb, var(--ow-cyan) var(--ow-300), var(--ow-mix)) !important;
+    --color-teal-400: color-mix(in srgb, var(--ow-cyan) var(--ow-400), var(--ow-mix)) !important;
+    --color-teal-500: color-mix(in srgb, var(--ow-cyan) var(--ow-500), var(--ow-mix)) !important;
+    --color-teal-600: color-mix(in srgb, var(--ow-cyan) var(--ow-600), var(--ow-mix)) !important;
+    --color-teal-700: color-mix(in srgb, var(--ow-cyan) var(--ow-700), var(--ow-mix)) !important;
+    --color-teal-800: color-mix(in srgb, var(--ow-cyan) var(--ow-800), var(--ow-mix)) !important;
+    --color-teal-900: color-mix(in srgb, var(--ow-cyan) var(--ow-900), var(--ow-mix)) !important;
+    --color-teal-950: color-mix(in srgb, var(--ow-cyan) var(--ow-950), var(--ow-mix)) !important;
+    --color-purple-050: color-mix(in srgb, var(--ow-purple) var(--ow-050), var(--ow-mix)) !important;
+    --color-purple-100: color-mix(in srgb, var(--ow-purple) var(--ow-100), var(--ow-mix)) !important;
+    --color-purple-200: color-mix(in srgb, var(--ow-purple) var(--ow-200), var(--ow-mix)) !important;
+    --color-purple-300: color-mix(in srgb, var(--ow-purple) var(--ow-300), var(--ow-mix)) !important;
+    --color-purple-400: color-mix(in srgb, var(--ow-purple) var(--ow-400), var(--ow-mix)) !important;
+    --color-purple-500: color-mix(in srgb, var(--ow-purple) var(--ow-500), var(--ow-mix)) !important;
+    --color-purple-600: color-mix(in srgb, var(--ow-purple) var(--ow-600), var(--ow-mix)) !important;
+    --color-purple-700: color-mix(in srgb, var(--ow-purple) var(--ow-700), var(--ow-mix)) !important;
+    --color-purple-800: color-mix(in srgb, var(--ow-purple) var(--ow-800), var(--ow-mix)) !important;
+    --color-purple-900: color-mix(in srgb, var(--ow-purple) var(--ow-900), var(--ow-mix)) !important;
+    --color-purple-950: color-mix(in srgb, var(--ow-purple) var(--ow-950), var(--ow-mix)) !important;
+    --color-pink-050: color-mix(in srgb, var(--ow-magenta) var(--ow-050), var(--ow-mix)) !important;
+    --color-pink-100: color-mix(in srgb, var(--ow-magenta) var(--ow-100), var(--ow-mix)) !important;
+    --color-pink-200: color-mix(in srgb, var(--ow-magenta) var(--ow-200), var(--ow-mix)) !important;
+    --color-pink-300: color-mix(in srgb, var(--ow-magenta) var(--ow-300), var(--ow-mix)) !important;
+    --color-pink-400: color-mix(in srgb, var(--ow-magenta) var(--ow-400), var(--ow-mix)) !important;
+    --color-pink-500: color-mix(in srgb, var(--ow-magenta) var(--ow-500), var(--ow-mix)) !important;
+    --color-pink-600: color-mix(in srgb, var(--ow-magenta) var(--ow-600), var(--ow-mix)) !important;
+    --color-pink-700: color-mix(in srgb, var(--ow-magenta) var(--ow-700), var(--ow-mix)) !important;
+    --color-pink-800: color-mix(in srgb, var(--ow-magenta) var(--ow-800), var(--ow-mix)) !important;
+    --color-pink-900: color-mix(in srgb, var(--ow-magenta) var(--ow-900), var(--ow-mix)) !important;
+    --color-pink-950: color-mix(in srgb, var(--ow-magenta) var(--ow-950), var(--ow-mix)) !important;
+  }
+}
+
+/* Zen Internet's popup and settings. */
+@-moz-document regexp("moz-extension://[^/]+/(popup/popup|popup/custom-image|data-viewer/data-viewer)\\.html.*") {
+  :root {
+    --accent-color: var(--ow-accent) !important;
+    --hover-color: var(--ow-accent) !important;
+    --success-color: var(--ow-green) !important;
+    --warning-color: var(--ow-yellow) !important;
+    --danger-color: var(--ow-red) !important;
+    --danger-hover-color: var(--ow-red) !important;
+    --danger-bg-color: color-mix(in srgb, var(--ow-red) 10%, transparent) !important;
+    --danger-border-color: color-mix(in srgb, var(--ow-red) 30%, transparent) !important;
+    --bg-color: var(--ow-bg) !important;
+    --secondary-bg: var(--ow-raised) !important;
+    --border-color: var(--ow-border) !important;
+    --text-primary: var(--ow-text) !important;
+    --text-secondary: var(--ow-secondary) !important;
+    --header-bg-start: var(--ow-raised) !important;
+    --header-bg-end: var(--ow-raised) !important;
+  }
+
+  .app-header {
+    background-color: var(--ow-raised) !important;
+  }
+  .icon-button, .whats-new-button {
+    color: var(--ow-text) !important;
+  }
+  input:not(:checked) + .slider {
+    background-color: var(--ow-border) !important;
+  }
+
+  /* White by default, which is hard to read on the lighter colors of dark mode */
+  .action-button.primary, .current-badge, .toggle-option.active, .status-open, .badge.enabled, .feature-status.enabled {
+    color: var(--ow-bg) !important;
+  }
+}
+
+/* Tampermonkey's popup, dashboard, settings and script editor.
+   Made for its Default layout, under Settings > Appearance */
+@-moz-document regexp("moz-extension://[^/]+/(action|options|ask)\\.html.*") {
+  html, body, .tv_contents, .tv_content, .tr_content {
+    background: var(--ow-bg) !important;
+    color: var(--ow-text) !important;
+  }
+  span:not(.tag, [class*="cm-"]), label, td, th, .section_head, .nameNname64, .actiontable div,
+  .header, .help-text, .disable {
+    color: var(--ow-text) !important;
+  }
+  a, .settingsth a {
+    color: var(--ow-accent) !important;
+  }
+  .disabled, .shortcut, .version {
+    color: var(--ow-secondary) !important;
+  }
+  hr {
+    border-color: var(--ow-border) !important;
+  }
+
+  /* Popup menu, and the sections and tables of the settings */
+  .actiontable, .section, .scripttr, .settingstr {
+    background: var(--ow-raised) !important;
+    border-color: var(--ow-bg) !important;
+  }
+  .actiontable tr:hover, .scripttr:hover {
+    background: var(--ow-selected) !important;
+  }
+
+  /* Header and tabs */
+  .head_container {
+    background: var(--ow-raised) !important;
+  }
+  .head_container .background {
+    opacity: 0.15 !important;
+  }
+  .head_container :is(.header_title, .social, sup, a) {
+    color: var(--ow-text) !important;
+  }
+  .tr_tabs, .script_tab_head {
+    background: var(--ow-raised) !important;
+  }
+  .tv_tab {
+    background: var(--ow-selected) !important;
+    border-color: var(--ow-selected) !important;
+
+    &, & div, & span {
+      color: var(--ow-secondary) !important;
+    }
+  }
+  .tv_selected {
+    background: var(--ow-bg) !important;
+    border-color: var(--ow-bg) !important;
+
+    &, & div, & span {
+      color: var(--ow-text) !important;
+    }
+  }
+
+  /* Messages */
+  .global_hint, .speech-bubble {
+    background: var(--ow-selected) !important;
+    border-color: var(--ow-border) !important;
+  }
+  .speech-bubble::before {
+    border-top-color: var(--ow-selected) !important;
+  }
+  .speech-bubble .yes {
+    background: var(--ow-raised) !important;
+    border-color: var(--ow-border) !important;
+  }
+  .speech-bubble .close {
+    filter: none !important;
+  }
+
+  /* Buttons and fields. In dark mode it inverts them */
+  button, select, option, textarea, input {
+    filter: none !important;
+  }
+  button, select, textarea, input:not([type="checkbox"], [type="radio"], [type="image"]) {
+    background-color: var(--ow-selected) !important;
+    border: 1px solid var(--ow-border) !important;
+    border-radius: 4px !important;
+    color: var(--ow-text) !important;
+
+    &:hover, &:focus {
+      border-color: var(--ow-accent) !important;
+    }
+    &:disabled {
+      color: var(--ow-secondary) !important;
+    }
+  }
+  input:is([type="checkbox"], [type="radio"]) {
+    accent-color: var(--ow-accent) !important;
+  }
+
+  /* Script editor */
+  .editormenu, .submenu, .submenulist {
+    background: var(--ow-raised) !important;
+    border-color: var(--ow-border) !important;
+  }
+  .editormenuentry:hover, .submenu tr:hover {
+    background: var(--ow-selected) !important;
+  }
+  .CodeMirror {
+    background: var(--ow-bg) !important;
+    border-color: var(--ow-border) !important;
+    color: var(--ow-text) !important;
+  }
+  .editor_border {
+    border-color: var(--ow-border) !important;
+  }
+  .CodeMirror-gutters {
+    background: var(--ow-raised) !important;
+    border-color: var(--ow-border) !important;
+  }
+  .CodeMirror-linenumber {
+    color: var(--ow-dim) !important;
+  }
+  .CodeMirror-activeline-gutter, .CodeMirror-activeline-gutter .CodeMirror-linenumber, .CodeMirror-selected, .CodeMirror-line::selection, .CodeMirror-line > span::selection,
+  .CodeMirror-line > span > span::selection {
+    background: var(--ow-selected) !important;
+  }
+  .CodeMirror-activeline-background {
+    background: var(--ow-raised) !important;
+  }
+  .CodeMirror-cursor {
+    border-color: var(--ow-text) !important;
+  }
+  .CodeMirror-dialog, .CodeMirror-hints {
+    background: var(--ow-raised) !important;
+    border-color: var(--ow-border) !important;
+    color: var(--ow-text) !important;
+  }
+  .CodeMirror-hint {
+    color: var(--ow-text) !important;
+  }
+  .CodeMirror-hint-active {
+    background: var(--ow-selected) !important;
+  }
+  .CodeMirror {
+    & .cm-comment { color: var(--ow-dim) !important; }
+    & .cm-keyword { color: var(--ow-purple) !important; }
+    & .cm-def { color: var(--ow-blue) !important; }
+    & :is(.cm-string, .cm-string-2) { color: var(--ow-green) !important; }
+    & :is(.cm-number, .cm-atom) { color: var(--ow-magenta) !important; }
+    & :is(.cm-property, .cm-attribute) { color: var(--ow-cyan) !important; }
+    & :is(.cm-variable-2, .cm-builtin, .cm-type) { color: var(--ow-yellow) !important; }
+    & :is(.cm-variable, .cm-operator) { color: var(--ow-text) !important; }
+    & .cm-error { color: var(--ow-red) !important; }
+  }
+
+  /* Black icons, which it only inverts in some places */
+  .head_container :is(.banner, .social img) {
+    filter: brightness(0) invert(0.8) !important;
+  }
+  .page_action .social img {
+    filter: none !important;
+  }
+  @media (prefers-color-scheme: light) {
+    .head_container :is(.banner, .social img) {
+      filter: brightness(0) invert(0.15) !important;
+    }
+  }
+}
+
+/* uBlock Origin's popup, dashboard, logger and blocked pages. By itself it only picks a mode when a
+   page loads, so these follow the desktop instead of its theme setting. Colors ending in -rgb and the
+   numbered ones are red green blue. Its color-blind mode keeps its own cells */
+@-moz-document regexp("moz-extension://[^/]+/(popup-fenix|dashboard|settings|3p-filters|1p-filters|dyna-rules|whitelist|support|about|logger-ui|asset-viewer|code-viewer|advanced-settings|cloud-ui|document-blocked|devtools|no-dashboard)\\.html.*") {
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface-0-rgb: 27 27 28 !important;
+      --ink-rgb: 201 199 205 !important;
+      --button-surface-rgb: 59 59 62 !important;
+      --popup-power-ink-rgb: 245 161 145 !important;
+      --dashboard-tab-active-ink-rgb: 245 161 145 !important;
+      --dashboard-tab-focus-surface-rgb: 39 39 42 !important;
+      --dashboard-highlight-surface-rgb: 39 39 42 !important;
+      --primary-50: 245 161 145 !important;
+      --primary-70: 245 161 145 !important;
+      --primary-80: 245 161 145 !important;
+      --info0-ink-rgb: 108 104 116 !important;
+      --info1-ink-rgb: 146 162 213 !important;
+      --info2-ink-rgb: 230 185 157 !important;
+      --info3-ink-rgb: 234 131 165 !important;
+    }
+    :root:not(.colorBlind) {
+      --popup-cell-allow-own-surface-rgb: 144 185 159 !important;
+      --popup-cell-allow-surface-rgb: 77 95 84 !important;
+      --popup-cell-block-own-surface-rgb: 234 131 165 !important;
+      --popup-cell-block-surface-rgb: 117 71 87 !important;
+      --popup-cell-noop-own-surface-rgb: 108 104 116 !important;
+      --popup-cell-noop-surface-rgb: 61 59 65 !important;
+    }
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --surface-0-rgb: 247 246 249 !important;
+      --ink-rgb: 39 39 42 !important;
+      --button-surface-rgb: 196 192 203 !important;
+      --popup-power-ink-rgb: 143 63 48 !important;
+      --dashboard-tab-active-ink-rgb: 143 63 48 !important;
+      --dashboard-tab-focus-surface-rgb: 219 216 224 !important;
+      --dashboard-highlight-surface-rgb: 219 216 224 !important;
+      --primary-50: 143 63 48 !important;
+      --primary-70: 143 63 48 !important;
+      --primary-80: 143 63 48 !important;
+      --info0-ink-rgb: 108 104 116 !important;
+      --info1-ink-rgb: 60 83 157 !important;
+      --info2-ink-rgb: 126 74 42 !important;
+      --info3-ink-rgb: 151 50 84 !important;
+    }
+    :root:not(.colorBlind) {
+      --popup-cell-allow-own-surface-rgb: 60 95 72 !important;
+      --popup-cell-allow-surface-rgb: 157 172 164 !important;
+      --popup-cell-block-own-surface-rgb: 151 50 84 !important;
+      --popup-cell-block-surface-rgb: 198 152 170 !important;
+      --popup-cell-noop-own-surface-rgb: 108 104 116 !important;
+      --popup-cell-noop-surface-rgb: 179 176 184 !important;
+    }
+  }
+
+  :root {
+    color-scheme: light dark !important;
+    --surface-1: var(--ow-bg) !important;
+    --surface-2: var(--ow-selected) !important;
+    --surface-3: var(--ow-border) !important;
+    --ink-0: var(--ow-text) !important;
+    --ink-100: var(--ow-bg) !important;
+    --elevation-up-surface: var(--ow-text) !important;
+    --elevation-down-surface: var(--ow-bg) !important;
+    --border-1: var(--ow-border) !important;
+    --border-2: var(--ow-border) !important;
+    --border-3: var(--ow-dim) !important;
+    --border-4: var(--ow-dim) !important;
+    --accent-surface-1: var(--ow-accent) !important;
+    --link-ink: var(--ow-accent) !important;
+    --link-hover-ink: var(--ow-accent) !important;
+    --cm-active-line: var(--ow-selected) !important;
+    --cm-selection-surface: var(--ow-border) !important;
+    --cm-selection-focused-surface: var(--ow-border) !important;
+    --df-noop-ink: var(--ow-dim) !important;
+    --ubo-red: var(--ow-red) !important;
+    --error-surface: var(--ow-red) !important;
+    --popup-icon-x-ink: var(--ow-red) !important;
+    --popup-cell-cname-ink: var(--ow-blue) !important;
+    --popup-cell-label-mixed-surface: var(--ow-yellow) !important;
+    --dashboard-happy-green: var(--ow-green) !important;
+    --cloud-used-surface: var(--ow-purple) !important;
+    --cloud-total-used-surface: color-mix(in srgb, var(--ow-purple) 25%, transparent) !important;
+
+    /* Filter lists and rules */
+    --cm-positive: var(--ow-green) !important;
+    --cm-negative: var(--ow-red) !important;
+    --cm-foldmarker-ink: var(--ow-blue) !important;
+    --cm-merge-copy-ink: var(--ow-blue) !important;
+    --cm-matchingbracket: color-mix(in srgb, var(--ow-green) 40%, transparent) !important;
+    --cm-searching-ink: var(--ow-bg) !important;
+    --cm-searching-surface: var(--ow-yellow) !important;
+    --cm-search-match-surface: color-mix(in srgb, var(--ow-yellow) 35%, transparent) !important;
+    --sf-def-ink: var(--ow-blue) !important;
+    --sf-keyword-ink: var(--ow-purple) !important;
+    --sf-tag-ink: var(--ow-green) !important;
+    --sf-value-ink: var(--ow-accent) !important;
+    --sf-error-ink: var(--ow-red) !important;
+    --sf-error-surface: color-mix(in srgb, var(--ow-red) 25%, transparent) !important;
+    --sf-warning-ink: var(--ow-yellow) !important;
+    --sf-warning-surface: color-mix(in srgb, var(--ow-yellow) 25%, transparent) !important;
+
+    /* Logger */
+    --logger-modified-surface: color-mix(in srgb, var(--ow-purple) 20%, transparent) !important;
+    --logger-modified-em-surface: color-mix(in srgb, var(--ow-purple) 35%, transparent) !important;
+    --logger-redirected-surface: color-mix(in srgb, var(--ow-yellow) 20%, transparent) !important;
+    --logger-scriptlet-surface: color-mix(in srgb, var(--ow-yellow) 30%, transparent) !important;
+  }
+
+  /* These use the browser's own colors */
+  select, textarea, input:not([type="checkbox"], [type="radio"], [type="color"], [type="file"]) {
+    background-color: var(--ow-raised) !important;
+    border: 1px solid var(--ow-border) !important;
+    border-radius: 4px;
+    color: var(--ow-text) !important;
+  }
+}
+
+
+/* SponsorBlock's popup, also as shown on YouTube, and its settings and help. It has its own dark mode
+   switch, but these follow the desktop. Its pride theme is left alone */
+@-moz-document regexp("moz-extension://[^/]+/(popup|options/options|help/index|permissions/index)\\.html.*") {
+  #sponsorBlockPopupHTML {
+    color-scheme: light dark !important;
+  }
+  #sponsorBlockPopupHTML, #sponsorBlockPopupBody:not(.prideTheme) {
+    --sb-main-bg-color: var(--ow-bg) !important;
+    --sb-main-fg-color: var(--ow-text) !important;
+    --sb-grey-bg-color: var(--ow-selected) !important;
+    --sb-grey-bg-active-color: var(--ow-border) !important;
+    --sb-grey-fg-color: var(--ow-secondary) !important;
+    --sb-red-bg-color: var(--ow-red) !important;
+    --sb-red-bg-active-color: color-mix(in srgb, var(--ow-red) 85%, var(--ow-text)) !important;
+    --sb-skip-profile-bg: var(--ow-raised) !important;
+    --sb-skip-profile-disabled: var(--ow-dim) !important;
+    --sb-skip-profile-option-bg: var(--ow-bg) !important;
+    --sb-skip-profile-highlighted: var(--ow-red) !important;
+  }
+  :root:not(#sponsorBlockPopupHTML, [data-theme="pride"]) {
+    --color-scheme: light dark !important;
+    --background: var(--ow-bg) !important;
+    --menu-background: var(--ow-raised) !important;
+    --menu-foreground: var(--ow-text) !important;
+    --header-color: var(--ow-raised) !important;
+    --dialog-background: var(--ow-raised) !important;
+    --dialog-border: var(--ow-border) !important;
+    --tab-color: var(--ow-selected) !important;
+    --tab-button-hover: var(--ow-border) !important;
+    --tab-hover: var(--ow-text) !important;
+    --tab-selected: var(--ow-red) !important;
+    --description: var(--ow-secondary) !important;
+    --text: var(--ow-text) !important;
+    --title: var(--ow-text) !important;
+    --disabled: color-mix(in srgb, var(--ow-red) 20%, var(--ow-bg)) !important;
+    --slider: var(--ow-border) !important;
+    --border-color: var(--ow-border) !important;
+    --black: var(--ow-bg) !important;
+    --white: var(--ow-text) !important;
+    --selector-red: var(--ow-red) !important;
+    --selector-red-hover: color-mix(in srgb, var(--ow-red) 85%, var(--ow-text)) !important;
+  }
+
+  /* Text on red, which is white by default */
+  .sbMediumButton, .optionsSelector, .categoryOptionsSelector, .option-button:not(.disabled), .tab-heading.selected, .tab-heading:active,
+  #sbBetaServerWarning {
+    background-color: var(--ow-red) !important;
+    color: var(--ow-bg) !important;
+  }
+  .tab-heading:not(.selected):hover {
+    color: var(--ow-text) !important;
+  }
+
+  /* Popup */
+  #sponsorBlockPopupBody:not(.prideTheme) {
+    & button:not(.sbMediumButton), & textarea, & input {
+      color: var(--ow-text) !important;
+    }
+    & textarea, & #issueReporterTabs > span {
+      background-color: var(--ow-selected) !important;
+    }
+    & #issueReporterTabs > span > span::after {
+      background-color: var(--ow-red) !important;
+    }
+    & #sbFooter a {
+      background-color: var(--ow-selected) !important;
+    }
+    & .segmentActive {
+      color: var(--ow-cyan) !important;
+    }
+    & .segmentPassed {
+      color: var(--ow-dim) !important;
+    }
+    & .switchBg.green {
+      background-color: var(--ow-green) !important;
+    }
+    & .switchBg.white {
+      background-color: var(--ow-border) !important;
+    }
+    & .switchDot {
+      background-color: var(--ow-raised) !important;
+    }
+  }
+
+  /* Help and permissions */
+  #title {
+    background-color: var(--ow-raised) !important;
+    color: var(--ow-text) !important;
+  }
+  .profilepic {
+    background-color: transparent !important;
+  }
+  .donate-ask, .donate-ask a {
+    background-color: var(--ow-selected) !important;
+    color: var(--ow-text) !important;
+  }
+  .donate-ask a {
+    background-color: var(--ow-border) !important;
+  }
+  :is(.subtitle, .smalllink, #contact, #recentPostTitle, #recentPostDate, .small-description, .medium-description,
+      .switch-container, .text-label-container) {
+    color: var(--ow-text) !important;
+  }
+
+  /* White icons */
+  @media (prefers-color-scheme: light) {
+    #sponsorBlockPopupBody:not(.prideTheme) button img {
+      filter: brightness(0) invert(0.15) !important;
+    }
+  }
+}
+
+/* BEGIN Dark Reader */
+/* Dark Reader's popup and settings. Written by build-dark-reader.py from Dark Reader's stylesheets
+   (MIT license, https://github.com/darkreader/darkreader). */
+
+@-moz-document regexp("moz-extension://[^/]+/ui/popup/index\\.html.*") {
+  .button { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-text) !important; outline: none !important; }
+  .button:hover { background-color: var(--ow-selected) !important; }
+  .button:active { background-color: var(--ow-border) !important; }
+  .check-button .checkbox__checkmark { background-color: var(--ow-border) !important; }
+  .check-button .checkbox__input:checked ~ * { color: var(--ow-text) !important; }
+  .checkbox { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; }
+  .checkbox:hover { background-color: var(--ow-selected) !important; }
+  .checkbox__checkmark::before, .checkbox__checkmark::after { background-color: var(--ow-border) !important; }
+  .checkbox__input:checked + .checkbox__checkmark::before, .checkbox__input:checked + .checkbox__checkmark::after { background-color: var(--ow-text) !important; }
+  .dropdown__selected { background-color: var(--ow-border) !important; color: var(--ow-text) !important; }
+  .dropdown__list { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; border-top: none !important; box-shadow: 0 0 0.25rem black !important; }
+  .dropdown__list__item { background-color: var(--ow-bg) !important; color: var(--ow-text) !important; }
+  .dropdown__list__item:hover { background-color: var(--ow-selected) !important; }
+  .message-box { background-color: var(--ow-bg) !important; border-bottom: 0.125rem solid var(--ow-border) !important; border-top: 0.125rem solid var(--ow-border) !important; }
+  .message-box__button-ok { border-color: gray !important; }
+  .multi-switch { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-text) !important; }
+  .multi-switch__option:hover:not(.multi-switch__option--selected) { background-color: var(--ow-selected) !important; }
+  .multi-switch__highlight { background-color: var(--ow-border) !important; }
+  .overlay { background-color: color-mix(in srgb, var(--ow-bg) 50%, transparent) !important; }
+  .shortcut { color: var(--ow-secondary) !important; outline: none !important; }
+  .shortcut--edit { color: var(--ow-text) !important; }
+  .tab-panel__button { border-bottom: 0.125rem solid var(--ow-border) !important; border-left: none !important; border-right: none !important; border-top: none !important; color: var(--ow-secondary) !important; }
+  .tab-panel__button:hover { color: var(--ow-secondary) !important; }
+  .tab-panel__button:active { background-color: var(--ow-selected) !important; }
+  .tab-panel__button--active { border-bottom: none !important; border-left: 0.125rem solid var(--ow-border) !important; border-right: 0.125rem solid var(--ow-border) !important; border-top: 0.125rem solid var(--ow-border) !important; color: var(--ow-accent) !important; }
+  .tab-panel__button--active:hover { color: var(--ow-accent) !important; }
+  .tab-panel__buttons::before, .tab-panel__buttons::after { border-bottom: 0.125rem solid var(--ow-border) !important; }
+  .tab-panel__tab { background-color: var(--ow-bg) !important; }
+  .select__textbox.textbox { border-right: none !important; }
+  .select__expand { border-left: none !important; }
+  .select__expand__icon::before, .select__expand__icon::after { background-color: var(--ow-text) !important; }
+  .select__list { background-color: var(--ow-bg) !important; border-bottom: 0.125rem solid var(--ow-border) !important; border-left: 0.125rem solid var(--ow-border) !important; border-right: 0.125rem solid var(--ow-border) !important; }
+  .select__option { background-color: var(--ow-bg) !important; }
+  .select__option:hover { background-color: var(--ow-selected) !important; }
+  .slider__track { background-color: var(--ow-selected) !important; }
+  .slider__track__fill { background-color: var(--ow-border) !important; }
+  .slider__track__fill::before { background-color: var(--ow-border) !important; }
+  .slider__track::before, .slider__track::after { background-color: var(--ow-selected) !important; }
+  .slider__thumb { background-color: var(--ow-text) !important; }
+  .slider__thumb__value { color: var(--ow-text) !important; }
+  .slider--active .slider__thumb { box-shadow: 0 0 0.25rem black !important; }
+  .text-list { border-top: 0.125rem solid var(--ow-border) !important; }
+  .text-list__textbox.textbox { border-bottom: 0.0625rem solid var(--ow-border) !important; border-left: 0.125rem solid var(--ow-border) !important; border-right: 0.125rem solid var(--ow-border) !important; border-top: none !important; }
+  .text-list__textbox.textbox:last-child { border-bottom: 0.125rem solid var(--ow-border) !important; }
+  .text-list::-webkit-scrollbar-thumb { border-left: 0.5rem solid var(--ow-bg) !important; }
+  .textbox { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-secondary) !important; outline: none !important; }
+  .textbox:hover, .textbox:focus { background-color: var(--ow-selected) !important; }
+  .textbox:focus { color: var(--ow-text) !important; }
+  .textbox::placeholder { color: var(--ow-secondary) !important; }
+  .time-range-picker__input { background-color: var(--ow-bg) !important; }
+  .time-range-picker__input--start { border-right: none !important; }
+  .time-range-picker__input--end { border-left: 0.0625rem solid var(--ow-border) !important; }
+  .toggle { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-text) !important; }
+  .toggle__btn:hover:not(.toggle__btn--active) { background-color: var(--ow-selected) !important; }
+  .toggle::before { background-color: var(--ow-border) !important; }
+  .updown__icon::before, .updown__icon::after { background-color: var(--ow-text) !important; }
+  .updown__button--disabled:hover, .updown__button--disabled:active { background-color: var(--ow-bg) !important; }
+  .updown__button--disabled .updown__icon::before, .updown__button--disabled .updown__icon::after { background-color: var(--ow-border) !important; }
+  .track { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; }
+  .track:hover { background-color: var(--ow-selected) !important; }
+  .track__value { background-color: var(--ow-border) !important; }
+  .track__label { color: var(--ow-text) !important; }
+  .hsb-picker__hue-cursor, .hsb-picker__sb-cursor { box-shadow: 0 0 0 0.125rem var(--ow-text) !important; }
+  .color-picker__wrapper { background-color: var(--ow-bg) !important; }
+  .color-picker--focused .color-picker__wrapper { border: 0.125rem solid var(--ow-border) !important; }
+  .color-picker__input { background-color: var(--ow-border) !important; border: none !important; color: var(--ow-text) !important; }
+  .color-picker--focused .color-picker__hsb-line { border-color: var(--ow-border) !important; }
+  html { background-color: var(--ow-bg) !important; color: var(--ow-secondary) !important; }
+  ::-moz-selection { background-color: var(--ow-accent) !important; color: var(--ow-bg) !important; }
+  ::selection { background-color: var(--ow-accent) !important; color: var(--ow-bg) !important; }
+  ::-webkit-scrollbar { background-color: var(--ow-bg) !important; }
+  ::-webkit-scrollbar-thumb { background-color: var(--ow-selected) !important; }
+  ::-webkit-scrollbar-thumb:hover { background-color: var(--ow-selected) !important; }
+  ::-webkit-scrollbar-thumb:active { background-color: var(--ow-border) !important; }
+  ::-webkit-scrollbar-corner { background-color: var(--ow-bg) !important; }
+  .custom-settings-toggle { color: var(--ow-secondary) !important; }
+  .custom-settings-toggle--checked, .custom-settings-toggle:active, .custom-settings-toggle--checked:hover { background-color: var(--ow-border) !important; color: var(--ow-secondary) !important; }
+  .custom-settings-toggle__url { color: var(--ow-text) !important; }
+  .engine-switch__css-edit-button { background-color: var(--ow-accent) !important; color: var(--ow-bg) !important; }
+  .engine-switch__css-edit-button:hover { box-shadow: 0 0 0.75rem var(--ow-text) !important; }
+  .mode-toggle__button--active { background: var(--ow-border) !important; }
+  .mode-toggle__button--active:hover { background: var(--ow-border) !important; }
+  .header__logo { outline: none !important; }
+  .header__app-toggle__time { background-color: var(--ow-accent) !important; color: var(--ow-bg) !important; }
+  .header__more-settings-button__icon g { fill: var(--ow-secondary) !important; }
+  .header__more-settings-button--off { color: var(--ow-accent) !important; }
+  .header__more-settings-button--off .header__more-settings-button__icon g { fill: var(--ow-accent) !important; }
+  .header__more-settings { background-color: color-mix(in srgb, var(--ow-bg) 90%, transparent) !important; border-bottom: 0.125rem solid var(--ow-border) !important; border-top: 0.125rem solid var(--ow-border) !important; }
+  .header__more-settings__top { color: var(--ow-accent) !important; }
+  .header__more-settings__top__close { color: var(--ow-accent) !important; }
+  .header__more-settings__top__close:hover { background-color: color-mix(in srgb, var(--ow-border) 25%, transparent) !important; }
+  .header__more-settings__line .checkbox { border-right: none !important; }
+  .header__more-settings__line .time-range-picker .time-range-picker__input--start { border-left: 0.0625rem solid var(--ow-border) !important; }
+  .header__more-settings__warning { color: var(--ow-accent) !important; }
+  .header__more-settings::after { background-image: linear-gradient( to bottom, color-mix(in srgb, var(--ow-bg) 90%, transparent), color-mix(in srgb, var(--ow-bg) 0%, transparent) ) !important; }
+  .header__more-settings__location__latitude { border-left: 0.0625rem solid var(--ow-border) !important; border-right: none !important; }
+  .header__more-settings__location__longitude { border-left: 0.0625rem solid var(--ow-border) !important; }
+  .header__more-settings__system-dark-mode__button { border-left-width: 0.0625rem !important; }
+  .header__more-settings__system-dark-mode__button:not( .header__more-settings__system-dark-mode__button--active ) { color: var(--ow-secondary) !important; }
+  .header__more-settings__system-dark-mode:hover .header__more-settings__system-dark-mode__button, .header__more-settings__system-dark-mode:hover .header__more-settings__system-dark-mode__checkbox { background-color: var(--ow-selected) !important; }
+  .header__more-settings__shortcut-wrapper svg { --icon-color: var(--ow-secondary) !important; border-right: 0.0625rem solid var(--ow-border) !important; }
+  .header__more-settings__shortcut-wrapper--set svg { --icon-color: var(--ow-text) !important; }
+  .header__more-settings__shortcut { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; }
+  .header__more-settings__shortcut:hover { background-color: var(--ow-selected) !important; }
+  .header__more-settings__enabled-by-default__button { border-left-width: 0.0625rem !important; }
+  .header__more-settings__enabled-by-default__button:not( .header__more-settings__enabled-by-default__button--active ) { color: var(--ow-secondary) !important; }
+  .header__more-settings__enabled-by-default:hover .header__more-settings__enabled-by-default__button, .header__more-settings__enabled-by-default:hover .header__more-settings__enabled-by-default__checkbox { background-color: var(--ow-selected) !important; }
+  .header__more-settings__detect-dark-theme__button { border-left-width: 0.0625rem !important; }
+  .header__more-settings__detect-dark-theme__button:not( .header__more-settings__detect-dark-theme__button--active ) { color: var(--ow-secondary) !important; }
+  .header__more-settings__detect-dark-theme:hover .header__more-settings__detect-dark-theme__button, .header__more-settings__detect-dark-theme:hover .header__more-settings__detect-dark-theme__checkbox { background-color: var(--ow-selected) !important; }
+  .header__more-new-highlight__text { background: var(--ow-accent) !important; color: var(--ow-bg) !important; }
+  .header__more-new-highlight__lines path { fill: none !important; stroke: var(--ow-accent) !important; }
+  .header__more-new-highlight__lines circle { fill: var(--ow-accent) !important; stroke: none !important; }
+  .loader { background-color: var(--ow-bg) !important; }
+  .loader--complete { background-color: color-mix(in srgb, var(--ow-bg) 0%, transparent) !important; }
+  .loader::before { background-color: var(--ow-border) !important; }
+  .loader__message { color: var(--ow-accent) !important; }
+  .loader--complete .loader__message { color: color-mix(in srgb, var(--ow-accent) 0%, transparent) !important; }
+  .more-settings__description--warning { color: var(--ow-accent) !important; }
+  .more-settings__warning { color: var(--ow-accent) !important; }
+  .news::before { background-image: linear-gradient(to top, var(--ow-bg), color-mix(in srgb, var(--ow-bg) 0%, transparent)) !important; }
+  .news__header { background-image: linear-gradient( to bottom, color-mix(in srgb, var(--ow-bg) 90%, transparent), color-mix(in srgb, var(--ow-bg) 95%, transparent) ) !important; border-top: 0.125rem solid var(--ow-border) !important; color: var(--ow-accent) !important; }
+  .news__header__text__phone-icon { color: var(--ow-secondary) !important; }
+  .news__header__text__mobile { color: var(--ow-text) !important; }
+  .news__close { color: var(--ow-accent) !important; }
+  .news__close:hover { background-color: color-mix(in srgb, var(--ow-border) 25%, transparent) !important; }
+  .news__list { background-color: color-mix(in srgb, var(--ow-bg) 95%, transparent) !important; border-bottom: 0.125rem solid var(--ow-border) !important; }
+  .news__event { color: var(--ow-secondary) !important; }
+  .news__event__link { color: inherit !important; }
+  .news__event--unread:first-child { color: var(--ow-accent) !important; }
+  .news__event--important { color: var(--ow-accent) !important; }
+  .news__event--important.news__event--unread::before { background-color: var(--ow-accent) !important; }
+  .news__read-more { color: inherit !important; }
+  .news__mobile__learn-more { color: var(--ow-secondary) !important; }
+  .news__mobile__learn-more:hover { color: var(--ow-text) !important; }
+  .news-button--active { border-top: none !important; }
+  .news-button::after { background-color: var(--ow-accent) !important; color: var(--ow-bg) !important; }
+  .site-list-settings__toggle { border-bottom: none !important; }
+  .site-toggle { color: var(--ow-secondary) !important; }
+  .site-toggle__mark svg { fill: currentColor !important; }
+  .site-toggle--active { color: var(--ow-text) !important; }
+  .footer-links__link { color: var(--ow-secondary) !important; }
+  .donate-link { background-color: var(--ow-border) !important; color: var(--ow-text) !important; }
+  .donate-link:hover { box-shadow: 0 0 0.75rem var(--ow-border) !important; }
+  .mobile-link { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; }
+  .mobile-link__text { color: var(--ow-text) !important; }
+  .mobile-link:hover { background-color: var(--ow-selected) !important; }
+  .mobile-link:hover .mobile-link__icon { box-shadow: 0 0 0.5rem var(--ow-secondary) !important; }
+  .mobile-link:active { background-color: var(--ow-border) !important; }
+  .birthday-container .birthday-message { color: var(--ow-text) !important; }
+  .birthday-container .birthday-message a { color: var(--ow-text) !important; }
+  .birthday-container .birthday-message-darkreader { color: var(--ow-accent) !important; }
+  .birthday-container .donate-link { background-color: transparent !important; background-image: linear-gradient( to right, color-mix(in srgb, var(--ow-selected) 50%, transparent), var(--ow-selected), color-mix(in srgb, var(--ow-selected) 50%, transparent) ) !important; box-shadow: none !important; }
+  .birthday-container .donate-link:hover { background-color: var(--ow-selected) !important; box-shadow: none !important; }
+  .ui-upgrade__button { background-image: linear-gradient( to right, var(--ow-accent), var(--ow-accent), var(--ow-secondary) ) !important; color: var(--ow-bg) !important; }
+  .ui-upgrade__button__text { background-color: var(--ow-bg) !important; }
+  .ui-upgrade__button::before { background-color: var(--ow-text) !important; }
+  .ui-upgrade__button:hover .ui-upgrade__button__text { background-color: var(--ow-selected) !important; }
+  .footer-help-link { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-text) !important; }
+  .footer-help-link::before { background-color: var(--ow-border) !important; color: var(--ow-text) !important; }
+  .footer-help-link:hover { background-color: var(--ow-selected) !important; }
+  body { border: 2px solid var(--ow-text) !important; }
+  .mobile body { border: none !important; }
+  .mobile .m-logo, .preview .m-logo { outline: none !important; }
+  .mobile .m-help-button, .preview .m-help-button { border: 0.125rem solid var(--ow-border) !important; }
+  .mobile .m-help-button:hover, .preview .m-help-button:hover { background-color: var(--ow-selected) !important; }
+  .mobile .m-help-button__text, .preview .m-help-button__text { color: var(--ow-text) !important; }
+  .mobile .m-help-button__text::before, .preview .m-help-button__text::before { border: 0.0625rem solid var(--ow-text) !important; color: var(--ow-text) !important; }
+  .mobile .m-donate-button, .preview .m-donate-button { background-color: black !important; border: 0.125rem solid var(--ow-border) !important; }
+  .mobile .m-donate-button__text, .preview .m-donate-button__text { color: var(--ow-text) !important; }
+  .mobile .m-donate-button__darkreader, .preview .m-donate-button__darkreader { color: var(--ow-accent) !important; }
+  .mobile .m-donate-button__icon::before, .preview .m-donate-button__icon::before { background-color: var(--ow-accent) !important; }
+  .mobile .m-donate-button__icon::after, .preview .m-donate-button__icon::after { background-color: var(--ow-secondary) !important; }
+  .mobile .m-donate-button:hover, .preview .m-donate-button:hover { background-color: var(--ow-bg) !important; }
+  .mobile .app-switch__description--on, .preview .app-switch__description--on { color: var(--ow-green) !important; }
+  .mobile .app-switch__description--off, .preview .app-switch__description--off { color: var(--ow-accent) !important; }
+  .mobile .app-switch__time, .preview .app-switch__time { background-color: var(--ow-accent) !important; color: var(--ow-bg) !important; }
+  .mobile .site-toggle-group__description--on, .preview .site-toggle-group__description--on { color: var(--ow-green) !important; }
+  .mobile .site-toggle-group__description--off, .preview .site-toggle-group__description--off { color: var(--ow-accent) !important; }
+  .mobile .theme-group__presets-wrapper, .preview .theme-group__presets-wrapper { background-color: var(--ow-border) !important; border: 0.125rem solid var(--ow-border) !important; }
+  .mobile .theme-group__presets-wrapper::before, .preview .theme-group__presets-wrapper::before { border: 0.125rem solid var(--ow-border) !important; border-bottom: none !important; }
+  .mobile .theme-group__controls-wrapper, .preview .theme-group__controls-wrapper { border-bottom: 0.125rem solid var(--ow-border) !important; border-left: 0.125rem solid var(--ow-border) !important; border-right: 0.125rem solid var(--ow-border) !important; }
+  .mobile .theme-group__more-button, .preview .theme-group__more-button { background-color: var(--ow-border) !important; border: none !important; }
+  .mobile .news-section, .preview .news-section { background-color: var(--ow-bg) !important; }
+  .mobile .news-section__popover, .preview .news-section__popover { background-color: var(--ow-bg) !important; }
+  .mobile .news-section__popover__top, .preview .news-section__popover__top { border-top: 0.125rem solid var(--ow-border) !important; }
+  .mobile .news-section__title, .preview .news-section__title { color: var(--ow-accent) !important; }
+  .mobile .news-section__news, .preview .news-section__news { color: var(--ow-secondary) !important; }
+  .mobile .news-section__news--highlight, .preview .news-section__news--highlight { color: var(--ow-accent) !important; }
+  .mobile .news-section__news:hover, .preview .news-section__news:hover { color: var(--ow-text) !important; }
+  .mobile .news-section__close, .preview .news-section__close { color: var(--ow-accent) !important; }
+  .mobile .news-section__close:hover, .preview .news-section__close:hover { background-color: color-mix(in srgb, var(--ow-border) 25%, transparent) !important; }
+  .mobile .page, .preview .page { background-color: var(--ow-bg) !important; }
+  .mobile .export-theme-button, .preview .export-theme-button { background-color: var(--ow-border) !important; border: none !important; }
+  .mobile .static-edit-button, .preview .static-edit-button { background-color: var(--ow-accent) !important; color: var(--ow-bg) !important; }
+  .mobile .static-edit-button:hover, .preview .static-edit-button:hover { box-shadow: 0 0 0.75rem var(--ow-text) !important; }
+  .mobile .collapsible-panel__group__expand-button, .preview .collapsible-panel__group__expand-button { background-color: var(--ow-border) !important; color: var(--ow-text) !important; }
+  .mobile .theme-page .theme-preset-picker .dropdown__list, .preview .theme-page .theme-preset-picker .dropdown__list { border: 0.125rem solid var(--ow-border) !important; border-top: none !important; box-shadow: 0 0 0.25rem 0.0625rem black !important; }
+  .mobile .theme-page .font-picker .select__textbox, .preview .theme-page .font-picker .select__textbox, .mobile .theme-page .font-picker .select__expand, .preview .theme-page .font-picker .select__expand, .mobile .theme-page .font-picker .select__list, .preview .theme-page .font-picker .select__list { border: none !important; }
+  .mobile .theme-page .font-picker .select__textbox, .preview .theme-page .font-picker .select__textbox { background-color: var(--ow-border) !important; color: var(--ow-text) !important; }
+  .mobile .theme-page .font-picker .select__textbox:hover, .preview .theme-page .font-picker .select__textbox:hover { background-color: var(--ow-selected) !important; }
+  .mobile .theme-page .font-picker .select__textbox:focus, .preview .theme-page .font-picker .select__textbox:focus { background-color: var(--ow-selected) !important; border: 0.125rem solid var(--ow-border) !important; }
+  .mobile .theme-page .font-picker .select__expand, .preview .theme-page .font-picker .select__expand { background-color: var(--ow-border) !important; }
+  .mobile .theme-page .font-picker .select__list, .preview .theme-page .font-picker .select__list { border-left: 0.125rem solid var(--ow-border) !important; border-right: 0.125rem solid var(--ow-border) !important; }
+  .mobile .theme-page .font-picker .select__list--expanded, .preview .theme-page .font-picker .select__list--expanded { border-bottom: 0.125rem solid var(--ow-border) !important; }
+  .mobile .theme-page .font-picker .select__list::-webkit-scrollbar, .preview .theme-page .font-picker .select__list::-webkit-scrollbar { background-color: transparent !important; }
+  .mobile .theme-page .font-picker.select--expanded, .preview .theme-page .font-picker.select--expanded { background-color: var(--ow-border) !important; }
+  .mobile .theme-page .font-picker.select--expanded .select__textbox, .preview .theme-page .font-picker.select--expanded .select__textbox { border: 0.125rem solid var(--ow-border) !important; }
+  .mobile .theme-page .font-picker.select--expanded::before, .preview .theme-page .font-picker.select--expanded::before { background-color: var(--ow-bg) !important; }
+  .mobile .theme-preset-picker .dropdown__list, .preview .theme-preset-picker .dropdown__list { border: none !important; box-shadow: 0 0 0 0.125rem var(--ow-border), 0 0 0.25rem 0.1875rem black !important; }
+  .mobile .theme-preset-picker__preset__remove-button:hover, .preview .theme-preset-picker__preset__remove-button:hover { background-color: var(--ow-border) !important; color: var(--ow-text) !important; }
+  .preview:not(.mobile) body { border-color: var(--ow-secondary) !important; }
+}
+
+@-moz-document regexp("moz-extension://[^/]+/ui/options/index\\.html.*") {
+  .button { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-text) !important; outline: none !important; }
+  .button:hover { background-color: var(--ow-selected) !important; }
+  .button:active { background-color: var(--ow-border) !important; }
+  .check-button .checkbox__checkmark { background-color: var(--ow-border) !important; }
+  .check-button .checkbox__input:checked ~ * { color: var(--ow-text) !important; }
+  .checkbox { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; }
+  .checkbox:hover { background-color: var(--ow-selected) !important; }
+  .checkbox__checkmark::before, .checkbox__checkmark::after { background-color: var(--ow-border) !important; }
+  .checkbox__input:checked + .checkbox__checkmark::before, .checkbox__input:checked + .checkbox__checkmark::after { background-color: var(--ow-text) !important; }
+  .dropdown__selected { background-color: var(--ow-border) !important; color: var(--ow-text) !important; }
+  .dropdown__list { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; border-top: none !important; box-shadow: 0 0 0.25rem black !important; }
+  .dropdown__list__item { background-color: var(--ow-bg) !important; color: var(--ow-text) !important; }
+  .dropdown__list__item:hover { background-color: var(--ow-selected) !important; }
+  .message-box { background-color: var(--ow-bg) !important; border-bottom: 0.125rem solid var(--ow-border) !important; border-top: 0.125rem solid var(--ow-border) !important; }
+  .message-box__button-ok { border-color: gray !important; }
+  .multi-switch { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-text) !important; }
+  .multi-switch__option:hover:not(.multi-switch__option--selected) { background-color: var(--ow-selected) !important; }
+  .multi-switch__highlight { background-color: var(--ow-border) !important; }
+  .overlay { background-color: color-mix(in srgb, var(--ow-bg) 50%, transparent) !important; }
+  .shortcut { color: var(--ow-secondary) !important; outline: none !important; }
+  .shortcut--edit { color: var(--ow-text) !important; }
+  .tab-panel__button { border-bottom: 0.125rem solid var(--ow-border) !important; border-left: none !important; border-right: none !important; border-top: none !important; color: var(--ow-secondary) !important; }
+  .tab-panel__button:hover { color: var(--ow-secondary) !important; }
+  .tab-panel__button:active { background-color: var(--ow-selected) !important; }
+  .tab-panel__button--active { border-bottom: none !important; border-left: 0.125rem solid var(--ow-border) !important; border-right: 0.125rem solid var(--ow-border) !important; border-top: 0.125rem solid var(--ow-border) !important; color: var(--ow-accent) !important; }
+  .tab-panel__button--active:hover { color: var(--ow-accent) !important; }
+  .tab-panel__buttons::before, .tab-panel__buttons::after { border-bottom: 0.125rem solid var(--ow-border) !important; }
+  .tab-panel__tab { background-color: var(--ow-bg) !important; }
+  .select__textbox.textbox { border-right: none !important; }
+  .select__expand { border-left: none !important; }
+  .select__expand__icon::before, .select__expand__icon::after { background-color: var(--ow-text) !important; }
+  .select__list { background-color: var(--ow-bg) !important; border-bottom: 0.125rem solid var(--ow-border) !important; border-left: 0.125rem solid var(--ow-border) !important; border-right: 0.125rem solid var(--ow-border) !important; }
+  .select__option { background-color: var(--ow-bg) !important; }
+  .select__option:hover { background-color: var(--ow-selected) !important; }
+  .slider__track { background-color: var(--ow-selected) !important; }
+  .slider__track__fill { background-color: var(--ow-border) !important; }
+  .slider__track__fill::before { background-color: var(--ow-border) !important; }
+  .slider__track::before, .slider__track::after { background-color: var(--ow-selected) !important; }
+  .slider__thumb { background-color: var(--ow-text) !important; }
+  .slider__thumb__value { color: var(--ow-text) !important; }
+  .slider--active .slider__thumb { box-shadow: 0 0 0.25rem black !important; }
+  .text-list { border-top: 0.125rem solid var(--ow-border) !important; }
+  .text-list__textbox.textbox { border-bottom: 0.0625rem solid var(--ow-border) !important; border-left: 0.125rem solid var(--ow-border) !important; border-right: 0.125rem solid var(--ow-border) !important; border-top: none !important; }
+  .text-list__textbox.textbox:last-child { border-bottom: 0.125rem solid var(--ow-border) !important; }
+  .text-list::-webkit-scrollbar-thumb { border-left: 0.5rem solid var(--ow-bg) !important; }
+  .textbox { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-secondary) !important; outline: none !important; }
+  .textbox:hover, .textbox:focus { background-color: var(--ow-selected) !important; }
+  .textbox:focus { color: var(--ow-text) !important; }
+  .textbox::placeholder { color: var(--ow-secondary) !important; }
+  .time-range-picker__input { background-color: var(--ow-bg) !important; }
+  .time-range-picker__input--start { border-right: none !important; }
+  .time-range-picker__input--end { border-left: 0.0625rem solid var(--ow-border) !important; }
+  .toggle { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-text) !important; }
+  .toggle__btn:hover:not(.toggle__btn--active) { background-color: var(--ow-selected) !important; }
+  .toggle::before { background-color: var(--ow-border) !important; }
+  .updown__icon::before, .updown__icon::after { background-color: var(--ow-text) !important; }
+  .updown__button--disabled:hover, .updown__button--disabled:active { background-color: var(--ow-bg) !important; }
+  .updown__button--disabled .updown__icon::before, .updown__button--disabled .updown__icon::after { background-color: var(--ow-border) !important; }
+  .track { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; }
+  .track:hover { background-color: var(--ow-selected) !important; }
+  .track__value { background-color: var(--ow-border) !important; }
+  .track__label { color: var(--ow-text) !important; }
+  .hsb-picker__hue-cursor, .hsb-picker__sb-cursor { box-shadow: 0 0 0 0.125rem var(--ow-text) !important; }
+  .color-picker__wrapper { background-color: var(--ow-bg) !important; }
+  .color-picker--focused .color-picker__wrapper { border: 0.125rem solid var(--ow-border) !important; }
+  .color-picker__input { background-color: var(--ow-border) !important; border: none !important; color: var(--ow-text) !important; }
+  .color-picker--focused .color-picker__hsb-line { border-color: var(--ow-border) !important; }
+  html { background-color: var(--ow-bg) !important; color: var(--ow-secondary) !important; }
+  ::-moz-selection { background-color: var(--ow-accent) !important; color: var(--ow-bg) !important; }
+  ::selection { background-color: var(--ow-accent) !important; color: var(--ow-bg) !important; }
+  ::-webkit-scrollbar { background-color: var(--ow-bg) !important; }
+  ::-webkit-scrollbar-thumb { background-color: var(--ow-selected) !important; }
+  ::-webkit-scrollbar-thumb:hover { background-color: var(--ow-selected) !important; }
+  ::-webkit-scrollbar-thumb:active { background-color: var(--ow-border) !important; }
+  ::-webkit-scrollbar-corner { background-color: var(--ow-bg) !important; }
+  .settings-tab-panel__button { border: none !important; box-shadow: none !important; color: var(--ow-secondary) !important; }
+  .settings-tab-panel__button--active { color: var(--ow-accent) !important; }
+  .about-tab .darkreader-version { color: var(--ow-text) !important; }
+  .about-tab a { color: var(--ow-secondary) !important; }
+  .automation__time-picker-control .checkbox { border-right: none !important; }
+  .automation__time-picker-control .time-range-picker .time-range-picker__input--start { border-left: 0.0625rem solid var(--ow-border) !important; }
+  .automation__location-control .checkbox { border-right: none !important; }
+  .automation__location-control__latitude { border-left: 0.0625rem solid var(--ow-border) !important; border-right: none !important; }
+  .automation__location-control__longitude { border-left: 0.0625rem solid var(--ow-border) !important; }
+  .automation__system-control__checkbox { border-right: none !important; }
+  .automation__system-control__button { border-left-width: 0.0625rem !important; }
+  .automation__system-control__button:not( .automation__system-control__button--active ) { color: var(--ow-secondary) !important; }
+  .automation__system-control:hover .automation__system-control__button, .automation__system-control:hover .automation__system-control__checkbox { background-color: var(--ow-selected) !important; }
+  .automation__behavior .dropdown { background-color: transparent !important; box-shadow: inset 0 0 0 0.125rem var(--ow-border) !important; }
+  .automation__behavior .dropdown__selected { background-color: transparent !important; }
+  .automation__behavior .dropdown__selected:hover { background-color: var(--ow-selected) !important; }
+  .automation__behavior .dropdown--open .dropdown__list { border: 0.125rem solid var(--ow-border) !important; }
+  .hotkeys__control { border: 0.125rem solid var(--ow-border) !important; }
+  .hotkeys__control.shortcut--set { color: var(--ow-text) !important; }
+  .hotkeys__control:hover { background-color: var(--ow-selected) !important; }
+  .site-list { border: 0.125rem solid var(--ow-border) !important; }
+  .site-list__textbox { border: none !important; }
+  .site-list__textbox:focus { box-shadow: 0 0 0 0.125rem var(--ow-border) !important; }
+  .site-list__item__remove { background-color: transparent !important; }
+  .site-list__item__remove:hover { background-color: var(--ow-border) !important; }
+  .site-list-tab__label { color: var(--ow-text) !important; }
+  .settings-tab a { color: var(--ow-secondary) !important; }
+  .settings-icon-list svg { fill: currentColor !important; }
+  .activation__error { color: var(--ow-red) !important; }
+}
+
+@-moz-document regexp("moz-extension://[^/]+/ui/devtools/index\\.html.*") {
+  .button { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-text) !important; outline: none !important; }
+  .button:hover { background-color: var(--ow-selected) !important; }
+  .button:active { background-color: var(--ow-border) !important; }
+  .check-button .checkbox__checkmark { background-color: var(--ow-border) !important; }
+  .check-button .checkbox__input:checked ~ * { color: var(--ow-text) !important; }
+  .checkbox { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; }
+  .checkbox:hover { background-color: var(--ow-selected) !important; }
+  .checkbox__checkmark::before, .checkbox__checkmark::after { background-color: var(--ow-border) !important; }
+  .checkbox__input:checked + .checkbox__checkmark::before, .checkbox__input:checked + .checkbox__checkmark::after { background-color: var(--ow-text) !important; }
+  .dropdown__selected { background-color: var(--ow-border) !important; color: var(--ow-text) !important; }
+  .dropdown__list { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; border-top: none !important; box-shadow: 0 0 0.25rem black !important; }
+  .dropdown__list__item { background-color: var(--ow-bg) !important; color: var(--ow-text) !important; }
+  .dropdown__list__item:hover { background-color: var(--ow-selected) !important; }
+  .message-box { background-color: var(--ow-bg) !important; border-bottom: 0.125rem solid var(--ow-border) !important; border-top: 0.125rem solid var(--ow-border) !important; }
+  .message-box__button-ok { border-color: gray !important; }
+  .multi-switch { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-text) !important; }
+  .multi-switch__option:hover:not(.multi-switch__option--selected) { background-color: var(--ow-selected) !important; }
+  .multi-switch__highlight { background-color: var(--ow-border) !important; }
+  .overlay { background-color: color-mix(in srgb, var(--ow-bg) 50%, transparent) !important; }
+  .shortcut { color: var(--ow-secondary) !important; outline: none !important; }
+  .shortcut--edit { color: var(--ow-text) !important; }
+  .tab-panel__button { border-bottom: 0.125rem solid var(--ow-border) !important; border-left: none !important; border-right: none !important; border-top: none !important; color: var(--ow-secondary) !important; }
+  .tab-panel__button:hover { color: var(--ow-secondary) !important; }
+  .tab-panel__button:active { background-color: var(--ow-selected) !important; }
+  .tab-panel__button--active { border-bottom: none !important; border-left: 0.125rem solid var(--ow-border) !important; border-right: 0.125rem solid var(--ow-border) !important; border-top: 0.125rem solid var(--ow-border) !important; color: var(--ow-accent) !important; }
+  .tab-panel__button--active:hover { color: var(--ow-accent) !important; }
+  .tab-panel__buttons::before, .tab-panel__buttons::after { border-bottom: 0.125rem solid var(--ow-border) !important; }
+  .tab-panel__tab { background-color: var(--ow-bg) !important; }
+  .select__textbox.textbox { border-right: none !important; }
+  .select__expand { border-left: none !important; }
+  .select__expand__icon::before, .select__expand__icon::after { background-color: var(--ow-text) !important; }
+  .select__list { background-color: var(--ow-bg) !important; border-bottom: 0.125rem solid var(--ow-border) !important; border-left: 0.125rem solid var(--ow-border) !important; border-right: 0.125rem solid var(--ow-border) !important; }
+  .select__option { background-color: var(--ow-bg) !important; }
+  .select__option:hover { background-color: var(--ow-selected) !important; }
+  .slider__track { background-color: var(--ow-selected) !important; }
+  .slider__track__fill { background-color: var(--ow-border) !important; }
+  .slider__track__fill::before { background-color: var(--ow-border) !important; }
+  .slider__track::before, .slider__track::after { background-color: var(--ow-selected) !important; }
+  .slider__thumb { background-color: var(--ow-text) !important; }
+  .slider__thumb__value { color: var(--ow-text) !important; }
+  .slider--active .slider__thumb { box-shadow: 0 0 0.25rem black !important; }
+  .text-list { border-top: 0.125rem solid var(--ow-border) !important; }
+  .text-list__textbox.textbox { border-bottom: 0.0625rem solid var(--ow-border) !important; border-left: 0.125rem solid var(--ow-border) !important; border-right: 0.125rem solid var(--ow-border) !important; border-top: none !important; }
+  .text-list__textbox.textbox:last-child { border-bottom: 0.125rem solid var(--ow-border) !important; }
+  .text-list::-webkit-scrollbar-thumb { border-left: 0.5rem solid var(--ow-bg) !important; }
+  .textbox { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-secondary) !important; outline: none !important; }
+  .textbox:hover, .textbox:focus { background-color: var(--ow-selected) !important; }
+  .textbox:focus { color: var(--ow-text) !important; }
+  .textbox::placeholder { color: var(--ow-secondary) !important; }
+  .time-range-picker__input { background-color: var(--ow-bg) !important; }
+  .time-range-picker__input--start { border-right: none !important; }
+  .time-range-picker__input--end { border-left: 0.0625rem solid var(--ow-border) !important; }
+  .toggle { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-text) !important; }
+  .toggle__btn:hover:not(.toggle__btn--active) { background-color: var(--ow-selected) !important; }
+  .toggle::before { background-color: var(--ow-border) !important; }
+  .updown__icon::before, .updown__icon::after { background-color: var(--ow-text) !important; }
+  .updown__button--disabled:hover, .updown__button--disabled:active { background-color: var(--ow-bg) !important; }
+  .updown__button--disabled .updown__icon::before, .updown__button--disabled .updown__icon::after { background-color: var(--ow-border) !important; }
+  .track { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; }
+  .track:hover { background-color: var(--ow-selected) !important; }
+  .track__value { background-color: var(--ow-border) !important; }
+  .track__label { color: var(--ow-text) !important; }
+  .hsb-picker__hue-cursor, .hsb-picker__sb-cursor { box-shadow: 0 0 0 0.125rem var(--ow-text) !important; }
+  .color-picker__wrapper { background-color: var(--ow-bg) !important; }
+  .color-picker--focused .color-picker__wrapper { border: 0.125rem solid var(--ow-border) !important; }
+  .color-picker__input { background-color: var(--ow-border) !important; border: none !important; color: var(--ow-text) !important; }
+  .color-picker--focused .color-picker__hsb-line { border-color: var(--ow-border) !important; }
+  html { background-color: var(--ow-bg) !important; color: var(--ow-secondary) !important; }
+  ::-moz-selection { background-color: var(--ow-accent) !important; color: var(--ow-bg) !important; }
+  ::selection { background-color: var(--ow-accent) !important; color: var(--ow-bg) !important; }
+  ::-webkit-scrollbar { background-color: var(--ow-bg) !important; }
+  ::-webkit-scrollbar-thumb { background-color: var(--ow-selected) !important; }
+  ::-webkit-scrollbar-thumb:hover { background-color: var(--ow-selected) !important; }
+  ::-webkit-scrollbar-thumb:active { background-color: var(--ow-border) !important; }
+  ::-webkit-scrollbar-corner { background-color: var(--ow-bg) !important; }
+  .settings-tab-panel__button { border: none !important; box-shadow: none !important; color: var(--ow-secondary) !important; }
+  .settings-tab-panel__button--active { color: var(--ow-accent) !important; }
+  .editor { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-secondary) !important; outline: none !important; }
+  .editor::placeholder { color: var(--ow-secondary) !important; }
+  .editor:hover { background-color: var(--ow-bg) !important; }
+  .editor:hover::-webkit-scrollbar, .editor:hover::-webkit-scrollbar-corner { background-color: var(--ow-bg) !important; }
+  .editor:focus { background-color: var(--ow-bg) !important; color: var(--ow-secondary) !important; }
+  .editor:focus::-webkit-scrollbar, .editor:focus::-webkit-scrollbar-corner { background-color: var(--ow-bg) !important; }
+  .error-text { color: var(--ow-red) !important; }
+  .description a { color: var(--ow-secondary) !important; }
+  .message-box { border: 0.125rem solid var(--ow-border) !important; }
+  .config-editor-per-site__url { border: none !important; color: var(--ow-secondary) !important; }
+  .config-editor-per-site__url--active { color: var(--ow-accent) !important; }
+}
+
+@-moz-document regexp("moz-extension://[^/]+/ui/stylesheet-editor/index\\.html.*") {
+  .button { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-text) !important; outline: none !important; }
+  .button:hover { background-color: var(--ow-selected) !important; }
+  .button:active { background-color: var(--ow-border) !important; }
+  .check-button .checkbox__checkmark { background-color: var(--ow-border) !important; }
+  .check-button .checkbox__input:checked ~ * { color: var(--ow-text) !important; }
+  .checkbox { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; }
+  .checkbox:hover { background-color: var(--ow-selected) !important; }
+  .checkbox__checkmark::before, .checkbox__checkmark::after { background-color: var(--ow-border) !important; }
+  .checkbox__input:checked + .checkbox__checkmark::before, .checkbox__input:checked + .checkbox__checkmark::after { background-color: var(--ow-text) !important; }
+  .dropdown__selected { background-color: var(--ow-border) !important; color: var(--ow-text) !important; }
+  .dropdown__list { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; border-top: none !important; box-shadow: 0 0 0.25rem black !important; }
+  .dropdown__list__item { background-color: var(--ow-bg) !important; color: var(--ow-text) !important; }
+  .dropdown__list__item:hover { background-color: var(--ow-selected) !important; }
+  .message-box { background-color: var(--ow-bg) !important; border-bottom: 0.125rem solid var(--ow-border) !important; border-top: 0.125rem solid var(--ow-border) !important; }
+  .message-box__button-ok { border-color: gray !important; }
+  .multi-switch { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-text) !important; }
+  .multi-switch__option:hover:not(.multi-switch__option--selected) { background-color: var(--ow-selected) !important; }
+  .multi-switch__highlight { background-color: var(--ow-border) !important; }
+  .overlay { background-color: color-mix(in srgb, var(--ow-bg) 50%, transparent) !important; }
+  .shortcut { color: var(--ow-secondary) !important; outline: none !important; }
+  .shortcut--edit { color: var(--ow-text) !important; }
+  .tab-panel__button { border-bottom: 0.125rem solid var(--ow-border) !important; border-left: none !important; border-right: none !important; border-top: none !important; color: var(--ow-secondary) !important; }
+  .tab-panel__button:hover { color: var(--ow-secondary) !important; }
+  .tab-panel__button:active { background-color: var(--ow-selected) !important; }
+  .tab-panel__button--active { border-bottom: none !important; border-left: 0.125rem solid var(--ow-border) !important; border-right: 0.125rem solid var(--ow-border) !important; border-top: 0.125rem solid var(--ow-border) !important; color: var(--ow-accent) !important; }
+  .tab-panel__button--active:hover { color: var(--ow-accent) !important; }
+  .tab-panel__buttons::before, .tab-panel__buttons::after { border-bottom: 0.125rem solid var(--ow-border) !important; }
+  .tab-panel__tab { background-color: var(--ow-bg) !important; }
+  .select__textbox.textbox { border-right: none !important; }
+  .select__expand { border-left: none !important; }
+  .select__expand__icon::before, .select__expand__icon::after { background-color: var(--ow-text) !important; }
+  .select__list { background-color: var(--ow-bg) !important; border-bottom: 0.125rem solid var(--ow-border) !important; border-left: 0.125rem solid var(--ow-border) !important; border-right: 0.125rem solid var(--ow-border) !important; }
+  .select__option { background-color: var(--ow-bg) !important; }
+  .select__option:hover { background-color: var(--ow-selected) !important; }
+  .slider__track { background-color: var(--ow-selected) !important; }
+  .slider__track__fill { background-color: var(--ow-border) !important; }
+  .slider__track__fill::before { background-color: var(--ow-border) !important; }
+  .slider__track::before, .slider__track::after { background-color: var(--ow-selected) !important; }
+  .slider__thumb { background-color: var(--ow-text) !important; }
+  .slider__thumb__value { color: var(--ow-text) !important; }
+  .slider--active .slider__thumb { box-shadow: 0 0 0.25rem black !important; }
+  .text-list { border-top: 0.125rem solid var(--ow-border) !important; }
+  .text-list__textbox.textbox { border-bottom: 0.0625rem solid var(--ow-border) !important; border-left: 0.125rem solid var(--ow-border) !important; border-right: 0.125rem solid var(--ow-border) !important; border-top: none !important; }
+  .text-list__textbox.textbox:last-child { border-bottom: 0.125rem solid var(--ow-border) !important; }
+  .text-list::-webkit-scrollbar-thumb { border-left: 0.5rem solid var(--ow-bg) !important; }
+  .textbox { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-secondary) !important; outline: none !important; }
+  .textbox:hover, .textbox:focus { background-color: var(--ow-selected) !important; }
+  .textbox:focus { color: var(--ow-text) !important; }
+  .textbox::placeholder { color: var(--ow-secondary) !important; }
+  .time-range-picker__input { background-color: var(--ow-bg) !important; }
+  .time-range-picker__input--start { border-right: none !important; }
+  .time-range-picker__input--end { border-left: 0.0625rem solid var(--ow-border) !important; }
+  .toggle { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-text) !important; }
+  .toggle__btn:hover:not(.toggle__btn--active) { background-color: var(--ow-selected) !important; }
+  .toggle::before { background-color: var(--ow-border) !important; }
+  .updown__icon::before, .updown__icon::after { background-color: var(--ow-text) !important; }
+  .updown__button--disabled:hover, .updown__button--disabled:active { background-color: var(--ow-bg) !important; }
+  .updown__button--disabled .updown__icon::before, .updown__button--disabled .updown__icon::after { background-color: var(--ow-border) !important; }
+  .track { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; }
+  .track:hover { background-color: var(--ow-selected) !important; }
+  .track__value { background-color: var(--ow-border) !important; }
+  .track__label { color: var(--ow-text) !important; }
+  .hsb-picker__hue-cursor, .hsb-picker__sb-cursor { box-shadow: 0 0 0 0.125rem var(--ow-text) !important; }
+  .color-picker__wrapper { background-color: var(--ow-bg) !important; }
+  .color-picker--focused .color-picker__wrapper { border: 0.125rem solid var(--ow-border) !important; }
+  .color-picker__input { background-color: var(--ow-border) !important; border: none !important; color: var(--ow-text) !important; }
+  .color-picker--focused .color-picker__hsb-line { border-color: var(--ow-border) !important; }
+  html { background-color: var(--ow-bg) !important; color: var(--ow-secondary) !important; }
+  ::-moz-selection { background-color: var(--ow-accent) !important; color: var(--ow-bg) !important; }
+  ::selection { background-color: var(--ow-accent) !important; color: var(--ow-bg) !important; }
+  ::-webkit-scrollbar { background-color: var(--ow-bg) !important; }
+  ::-webkit-scrollbar-thumb { background-color: var(--ow-selected) !important; }
+  ::-webkit-scrollbar-thumb:hover { background-color: var(--ow-selected) !important; }
+  ::-webkit-scrollbar-thumb:active { background-color: var(--ow-border) !important; }
+  ::-webkit-scrollbar-corner { background-color: var(--ow-bg) !important; }
+  .settings-tab-panel__button { border: none !important; box-shadow: none !important; color: var(--ow-secondary) !important; }
+  .settings-tab-panel__button--active { color: var(--ow-accent) !important; }
+  .editor { background-color: var(--ow-bg) !important; border: 0.125rem solid var(--ow-border) !important; color: var(--ow-secondary) !important; outline: none !important; }
+  .editor::placeholder { color: var(--ow-secondary) !important; }
+  .editor:hover { background-color: var(--ow-bg) !important; }
+  .editor:hover::-webkit-scrollbar, .editor:hover::-webkit-scrollbar-corner { background-color: var(--ow-bg) !important; }
+  .editor:focus { background-color: var(--ow-bg) !important; color: var(--ow-secondary) !important; }
+  .editor:focus::-webkit-scrollbar, .editor:focus::-webkit-scrollbar-corner { background-color: var(--ow-bg) !important; }
+  .error-text { color: var(--ow-red) !important; }
+  .description a { color: var(--ow-secondary) !important; }
+  .message-box { border: 0.125rem solid var(--ow-border) !important; }
+  .config-editor-per-site__url { border: none !important; color: var(--ow-secondary) !important; }
+  .config-editor-per-site__url--active { color: var(--ow-accent) !important; }
+}
+
+/* Its short animations get stuck on the old colors when the mode changes while a page is open */
+@-moz-document regexp("moz-extension://[^/]+/ui/(popup|options|devtools|stylesheet-editor)/index\\.html.*") {
+  *, ::before, ::after { transition: none !important; }
+}
+
+/* The check mark is a white image, which needs a darker background in light mode */
+@media (prefers-color-scheme: light) {
+  @-moz-document regexp("moz-extension://[^/]+/ui/(popup|options)/index\\.html.*") {
+    .check-button .checkbox__input:checked ~ .checkbox__checkmark { background-color: var(--ow-accent) !important; }
+  }
+}
+/* END Dark Reader */

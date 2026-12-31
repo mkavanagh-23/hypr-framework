@@ -312,7 +312,9 @@ The dark and light themes are in 'zen/', and Zen switches between them while it 
 ~/.dotfiles/zen/setup.sh
 ```
 
-Zen's own theme has to be 'System theme — auto' in 'about:addons', which is the default. Mods, extensions and the workspace colors are not included.
+Zen's own theme has to be 'System theme — auto' in 'about:addons', which is the default. Mods, the extensions themselves and the workspace colors are not included.
+
+The Bitwarden, Dark Reader, SponsorBlock, Tampermonkey, uBlock Origin and Zen Internet extensions are themed too, if they're installed. Set Bitwarden's theme to System in its settings, under Appearance, and keep Tampermonkey's layout on Default.
 
 ### Unraid
 
